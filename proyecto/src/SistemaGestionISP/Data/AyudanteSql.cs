@@ -32,6 +32,26 @@ namespace SistemaGestionISP.Data
             return comando;
         }
 
+        /// <summary>
+        /// Deshace la transacción después de un error (recuperación hacia atrás: la base vuelve al
+        /// estado anterior a la operación). Si el propio rollback falla, por ejemplo porque se cayó
+        /// la conexión, MySQL descarta igualmente lo no confirmado; ese segundo error se adjunta a
+        /// la excepción original en lugar de ocultarla.
+        /// </summary>
+        /// <param name="transaccion">Transacción abierta que no llegó a confirmarse.</param>
+        /// <param name="causa">Excepción que provocó el rollback.</param>
+        public static void Deshacer(MySqlTransaction transaccion, Exception causa)
+        {
+            try
+            {
+                transaccion.Rollback();
+            }
+            catch (Exception errorRollback) when (errorRollback is MySqlException or InvalidOperationException)
+            {
+                causa.Data["ErrorRollback"] = errorRollback.Message;
+            }
+        }
+
         /// <summary>Lee una columna de texto por nombre; si es NULL devuelve el valor por defecto.</summary>
         public static string LeerTexto(this MySqlDataReader lector, string columna, string porDefecto = "")
         {

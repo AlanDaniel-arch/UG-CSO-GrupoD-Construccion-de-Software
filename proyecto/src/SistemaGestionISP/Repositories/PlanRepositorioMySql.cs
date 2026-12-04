@@ -15,6 +15,7 @@ namespace SistemaGestionISP.Repositories
     {
         private readonly IConexionBD db;
 
+        /// <summary>Recibe el proveedor de conexiones por constructor (inyección de dependencias).</summary>
         /// <param name="db">Proveedor de conexiones a la base de datos.</param>
         public PlanRepositorioMySql(IConexionBD db)
         {
@@ -25,8 +26,7 @@ namespace SistemaGestionISP.Repositories
         public List<PlanInternet> Listar()
         {
             var planes = new List<PlanInternet>();
-            using var conn = db.ObtenerConexion();
-            conn.Open();
+            using var conn = db.AbrirConexion(); // reintentos + tiempo límite (tolerancia a fallos)
 
             using var cmd = AyudanteSql.Crear(conn, null,
                 @"SELECT id_plan, codigo_plan, nombre_plan, velocidad, precio_mensual, descripcion, estado
