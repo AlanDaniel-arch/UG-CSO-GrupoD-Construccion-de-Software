@@ -6,4 +6,4 @@ Versión 17.11.2 (x64) de VSTest
 Iniciando la ejecución de pruebas, espere...
 1 archivos de prueba en total coincidieron con el patrón especificado.
 
-Correctas! - Con error:     0, Superado:    90, Omitido:     0, Total:    90, Duración: 6 s - SistemaGestionISP.Tests.dll (net8.0)
+Correctas! - Con error:     0, Superado:   112, Omitido:     0, Total:   112, Duración: 6 s - SistemaGestionISP.Tests.dll (net8.0)

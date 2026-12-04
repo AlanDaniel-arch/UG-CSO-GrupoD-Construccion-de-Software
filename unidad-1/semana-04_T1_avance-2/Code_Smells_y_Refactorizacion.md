@@ -1,94 +1,132 @@
-# Code Smells y Refactorización — Avance 2 (U1 · S4)
+# Code Smells y Refactorización — ISP Manager (Grupo D)
 
 **Proyecto:** Sistema de Gestión de Clientes, Planes y Facturación para ISP · **Grupo D** · Construcción de Software (611)
-**Fecha de revisión:** 25/11/2026 · **Responsable:** Gutiérrez Muñoz Alan Daniel (`@AlanDaniel-arch`)
-**Documento base:** [Diseño Detallado v2 (documento maestro)](Diseno_Detallado_GrupoD_v2.pdf), §7.3, Tabla 20. Este archivo amplía esa tabla con evidencia y con lo aplicado en el código.
-**Referencias:** Fowler, *Refactoring* (2.ª ed.) · Martin, *Clean Code* · Principios SOLID.
 
-> **Para el equipo.** La Tabla 20 del V2 lista 8 olores del prototipo. Aquí se conservan con la misma redacción (códigos **V2-1 … V2-8**), se agregan los hallazgos propios de la revisión (**E**: código C#, **J**: prototipo, **D**: base de datos) y se indica qué se corrigió ya en el repositorio.
+**Revisiones:**
+- **25/11/2026:** Avance 2, por Gutiérrez Muñoz Alan Daniel (`@AlanDaniel-arch`).
+- **03/12/2026:** cierre de la Unidad 1, con el estado actualizado después de las fases de compilación, tolerancia a fallos, pruebas e implementación de módulos.
 
-## 1. Alcance de la revisión
+**Documento base:** [Diseño Detallado v2](Diseno_Detallado_GrupoD_v2.pdf) (documento maestro), §7.3, Tabla 20. Este archivo amplía esa tabla con evidencia y con lo aplicado en el código.
 
-| Componente | Ubicación | Autor |
-|---|---|---|
-| Prototipo web (Avance 1) | `proyecto/src/prototipo-web/` (`index.html`, `js/app.js`, `js/forms.js`, `js/auth.js`) | Grupo; separación en tres scripts: Monge Dorado Esther (PR #2) |
-| Capa de datos C# (inicio de la implementación objetivo) | `proyecto/src/SistemaGestionISP/` | Castillo Torres Aaron (base); realineada al V2 por Gutiérrez Muñoz Alan el 25/11/2026 |
-| Base de datos única | `proyecto/database/base_datos_isp.sql` | Equipo de diseño (V2 Anexo B) |
+**Referencias:** Fowler (2018), *Refactoring* (2.ª ed.) · Martin (2012), *Código limpio* · principios SOLID.
 
-## 2. Catálogo de olores de la Tabla 20 del V2 y su estado real
+> **Cómo leer este documento.**
+> - **Códigos:** los olores de la Tabla 20 del V2 conservan su redacción (**V2-1 … V2-8**). Los hallazgos propios se marcan **E** (C#), **J** (prototipo) y **D** (base de datos); los detectados en esta revisión, **N**.
+> - **Columna «25/11»:** el estado que se publicó en el Avance 2.
+> - **Columna «03/12»:** el estado actual, con la técnica de Fowler aplicada y su evidencia.
 
-| Código | Code smell | Evidencia | Técnica | Estado V2 | Estado en el repositorio |
-|:-:|---|---|---|:-:|---|
-| V2-1 | Clase o archivo grande (*Large Class*) | Toda la lógica estaba en `index.html`; `app.js` genera el HTML de cinco vistas (567 líneas) | *Extract Class*, *Move Function*; una vista y un controlador por módulo en MVC | Parcial | **Parcial.** Scripts separados (PR #2). En C# se evitó el problema desde el inicio: un repositorio por tabla |
-| V2-2 | Datos globales (*Global Data*) | `state` y `currentUser` globales, modificados por tres scripts | *Encapsulate Variable*; repositorios y sesión del servidor | Pendiente | **Pendiente** (se resuelve en ASP.NET) |
-| V2-3 | Obsesión por primitivos | Estados `'Activo'`, `'Pendiente'`, `'Pagada'`… escritos 37 veces como cadenas | *Replace Primitive with Object*: enumeraciones | Pendiente | **Aplicado en C#:** `EstadoPlan`, `EstadoContrato`, `EstadoServicio` (con `AEstadoContrato()`, regla RN-07). Falta `EstadoFactura` y `EstadoTicket`. Prototipo: pendiente |
-| V2-4 | Código duplicado | Los modales de cliente, plan, equipo, factura y ticket repiten el marcado de campos | *Extract Function* / vistas parciales Razor | Pendiente | **Pendiente** |
-| V2-5 | Excepciones silenciadas | Cinco bloques `catch (e) {}` vacíos en `auth.js` y `app.js` | Registrar el error y avisar; excepciones propias (§9) | Pendiente | **Pendiente, entrega S6.** En C# no hay catch vacíos: `Program.cs` distingue error 1062 (RN-01) de los demás |
-| V2-6 | Datos sensibles en el cliente | Usuarios y contraseñas de demostración en texto plano en `auth.js` | *Move Field* a `usuarios.clave_hash` | Parcial | **Parcial** (la tabla ya modela `clave_hash`; la validación sigue en el cliente) |
-| V2-7 | Lógica frágil de códigos | Códigos calculados con `length + 1` | *Substitute Algorithm*: AUTO_INCREMENT | Pendiente | **Aplicado en C#:** `RegistrarConContrato` genera el código desde el `AUTO_INCREMENT` dentro de una transacción. Prototipo: pendiente |
-| V2-8 | Dato redundante | `pagos.id_cliente` deducible de `facturas.id_cliente` | Reestructuración de datos | Pendiente | **Pendiente** (decisión en Unidad 2) |
+## 1. Catálogo de la Tabla 20 del V2
 
-## 3. Hallazgos adicionales de la revisión
+| Código | Code smell | Técnica (Fowler) | 25/11 | 03/12 — estado actual y evidencia |
+|:-:|---|---|:-:|---|
+| V2-1 | Clase o archivo grande (*Large Class*): `app.js` genera cinco vistas | *Extract Class*, *Move Function* | Parcial | **Parcial.** En C#, una clase por responsabilidad: 8 repositorios, 8 servicios, `EntradaConsola` separada de `MenuConsola`. El prototipo `app.js` sigue grande (703 líneas tras agregar `escaparHtml` y `registrarFallo`); se resuelve con una vista Razor por módulo (U2) |
+| V2-2 | Datos globales (`state`, `currentUser`) | *Encapsulate Variable* | Pendiente | **Pendiente en el prototipo** (se reemplaza por la sesión del servidor en MVC). En C# no hay estado global: la sesión vive en `MenuConsola.sesion` y las dependencias se inyectan |
+| V2-3 | Obsesión por primitivos (estados como cadenas, 37 veces) | *Replace Primitive with Object* | Pendiente | ✅ **Corregido en C#.** Enums `EstadoContrato`, `EstadoPlan`, `EstadoServicio`, **`EstadoFactura`**, **`EstadoTicket`**, `EstadoEquipo`, `MetodoPago` y `RolUsuario`. `TextoBaseDatos` traduce los valores con espacios o tildes («En proceso», «Depósito») sin cadenas mágicas. Prototipo: pendiente |
+| V2-4 | Código duplicado en los modales | *Extract Function* / vistas parciales | Pendiente | **Pendiente** (vistas parciales Razor en U2) |
+| V2-5 | Excepciones silenciadas (5 `catch (e) {}`) | Registrar y avisar; excepciones propias | Pendiente | ✅ **Corregido.** Los 5 bloques usan `registrarFallo()`, que registra y avisa. En C# no hay ningún `catch` vacío. Verificación: el `grep` de catch vacíos devuelve 0 (ver [`Tolerancia_a_Fallos.md`](../semana-06_T1_entrega-parcial/Tolerancia_a_Fallos.md)) |
+| V2-6 | Contraseñas en texto plano en `auth.js` | *Move Field* a `usuarios.clave_hash` | Parcial | **Corregido en C#; parcial en el prototipo.** C# valida contra `clave_hash` con PBKDF2 y sal. El prototipo conserva las claves de demostración visibles a propósito (V2 Tabla 27) |
+| V2-7 | Códigos con `length + 1` | *Substitute Algorithm* | Pendiente | ✅ **Corregido en C#** para contratos, servicios, facturas, pagos, equipos y solicitudes: el código se deriva del AUTO_INCREMENT (`AyudanteSql.AsignarCodigo`). Además se corrigió el truncamiento de `LPAD` desde el id 1000 (INC-02). Prototipo: pendiente |
+| V2-8 | Dato redundante `pagos.id_cliente` | Reestructuración de datos | Pendiente | **Mitigado.** La columna se mantiene (cambiar el esquema es decisión de U2), pero `FacturaRepositorioMySql.RegistrarPago` copia el cliente desde la factura. Una prueba de integración verifica 0 pagos incoherentes |
+
+## 2. Hallazgos propios
+
+| Código | Code smell | Técnica | Estado al 03/12 |
+|:-:|---|---|:-:|
+| E1 | Dependencia de clase concreta (`new ConexionBD()`) | *Extract Interface* `IConexionBD` | ✅ |
+| E2 | Secreto en el código (`Pwd=root`) | Variable de entorno | ✅ Completo: se eliminó también la cadena por defecto. Sin `ISP_DB_CONNECTION` la app explica cómo configurarla |
+| E3 | *Large Class* `GestionISPService` | *Extract Class* (un repositorio por tabla) | ✅ |
+| E4 | *Long Method* `Main` / número mágico | *Extract Method*; tabla de despacho | ✅ |
+| E5 | Código duplicado en comandos SQL | `AyudanteSql.Crear` / `LeerTexto` | ✅ |
+| E6 | Varias clases en un archivo | *Move Class* | ✅ (se mantuvo también en las excepciones y los modelos nuevos) |
+| E7 | Esquema distinto al diseño | Adopción de `isp_gestion_db` | ✅ |
+| J1 | XSS: `innerHTML` sin escapar | `escaparHtml()` | ✅ 90 interpolaciones escapadas y 2 pruebas `seguridad:` |
+| J2 | *Long Method* (`exportPDF`, `renderDashboard`) | *Extract Method* | ⏳ Pendiente |
+| J3 | Datos personales en `CONTACTO` y en el script SQL | Datos genéricos | ⏳ Se corrige en el PR de repositorio profesional (fase 6). Ojo: siguen en el historial de Git |
+| J4 | Nombres de archivo erróneos | *Rename* | ✅ |
+| D1 | Dos esquemas | Script único | ✅ |
+| D2 | `SHA2` sin sal | PBKDF2-SHA256 con sal (`VerificadorClavePbkdf2`) | ✅ |
+| D3 | Bloqueo de cuentas no modelado | Cambio CC-01 | ✅ Aplicado en `base_datos_isp.sql` |
+
+## 3. Olores nuevos detectados en esta revisión
 
 | Código | Code smell | Dónde | Técnica | Estado |
 |:-:|---|---|---|:-:|
-| E1 | Dependencia de clase concreta (DIP) | El servicio original creaba `new ConexionBD()` | *Extract Interface* `IConexionBD`; repositorios reciben la conexión por constructor | ✅ Aplicado |
-| E2 | Hard-coded secret | `Pwd=root` en el código | Variable de entorno `ISP_DB_CONNECTION` | ✅ Aplicado |
-| E3 | Large Class | `GestionISPService` mezclaba clientes, planes y estados | *Extract Class*: `ClienteRepositorioMySql`, `PlanRepositorioMySql`, `ServicioRepositorioMySql` | ✅ Aplicado |
-| E4 | Long Method / Magic Number | `Main` con menú, lectura y SQL; opción de salida `5` | *Extract Method*; menú de 6 opciones por métodos | ✅ Aplicado |
-| E5 | Duplicated Code | Creación de comandos y lectura de columnas repetida | *Extract Method*: `AyudanteSql.Crear` y `LeerTexto` | ✅ Aplicado |
-| E6 | Varias clases en un archivo | `Entidades.cs` | *Move Class*: un archivo por clase | ✅ Aplicado |
-| E7 | Esquema distinto al diseño | La app C# usaba `isp_gestion` (5 tablas, `cedula`, tickets sin tabla de equipos) | Se adoptó `isp_gestion_db` del V2 y se reescribieron modelos y repositorios | ✅ Aplicado |
-| J1 | Cross-Site Scripting | `innerHTML` con datos del usuario sin escapar | `escapeHtml()` / `textContent` | ⏳ **Prioridad alta** |
-| J2 | Long Method | `exportPDF` (~80 líneas), `renderDashboard`, `renderSoporte` | *Extract Method* | ⏳ Pendiente |
-| J3 | Datos personales en el código | Teléfono y correo de un integrante en `CONTACTO` (`app.js`) y en el seed SQL, en repositorio público | Datos genéricos; decisión del grupo | ⏳ Pendiente |
-| J4 | Nombres de archivo erróneos | `index.html.html`, `base_datos_isp..sql` | *Rename* | ✅ Aplicado |
-| D1 | Dos esquemas para el mismo alcance | `isp_gestion` vs `isp_gestion_db` | Un único script oficial en `proyecto/database/` | ✅ Aplicado |
-| D2 | Contraseñas con `SHA2` sin sal | `usuarios.clave_hash` en el seed | bcrypt/Argon2 en la implementación | ⏳ Pendiente |
-| D3 | Bloqueo de cuentas no modelado | Sin contador de intentos | Cambio **CC-01** en `proyecto/database/cambios/` | ⏳ Se aplica en S6 |
+| N1 | Código duplicado: la generación del código visible (`CONCAT` + `LPAD` + lectura) se repetía en 5 repositorios | `*RepositorioMySql` | *Extract Function* → `AyudanteSql.AsignarCodigo` | ✅ Aplicado |
+| N2 | *Long Parameter List*: la función extraída necesitaba 7 cadenas | `AsignarCodigo` | *Introduce Parameter Object* → `FormatoCodigo` (record con una instancia por tabla) | ✅ Aplicado |
+| N3 | *Switch Statements*: el menú crecía con un `switch` de 17 casos | `MenuConsola.Despachar` | *Replace Conditional with Polymorphism* (tabla de despacho `Dictionary<OpcionMenu, Action>`) | ✅ Aplicado |
+| N4 | *Large Class*: la consola concentra 17 opciones (≈400 líneas) | `MenuConsola` | *Extract Class* (`EntradaConsola`); el resto se divide en un controlador por módulo en ASP.NET Core MVC | ⚠️ Parcial |
+| N5 | Excepciones de dominio casi idénticas (`ClienteDuplicadoException` y `RegistroDuplicadoException`) | `Excepciones/` | Se mantienen separadas a propósito: RN-01 tiene un mensaje propio para el foro y la consola | Aceptado |
 
-**Resumen:** de los 8 olores del V2, 2 se corrigieron en la capa C# (V2-3 parcial, V2-7), 2 están parciales (V2-1, V2-6) y 4 siguen pendientes por diseño. Además se resolvieron 9 hallazgos propios.
+## 4. Antes y después (fragmentos)
 
-## 4. Refactorizaciones aplicadas (código)
+**V2-5 · Excepciones silenciadas** (`app.js`, `saveState`):
 
-**Capa de datos (SRP + DIP).** Cada tabla tiene su repositorio detrás de una interfaz; todos reciben `IConexionBD`:
+```js
+// Antes
+try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 
-```csharp
-public class ServicioRepositorioMySql : IServicioRepositorio
-{
-    private readonly IConexionBD _conexion;
-    public ServicioRepositorioMySql(IConexionBD conexion) => _conexion = conexion;
-    public List<ServicioResumen> Listar() { /* ... */ }
-    public void CambiarEstado(int idServicio, EstadoServicio nuevo) { /* transacción */ }
+// Después: se registra y se avisa una sola vez; la app sigue en memoria (degradación controlada)
+try {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+} catch (e) {
+  registrarFallo('No se pudo guardar en localStorage', e,
+    'No se pudieron guardar los cambios en este navegador; se mantendrán solo hasta cerrar la página.');
 }
 ```
 
-*Por qué:* con una clase por tabla, cada módulo crece sin editar a los demás (SRP/OCP), y las pruebas de la S5 pueden sustituir la conexión por un doble (DIP, V2 Tabla 19).
+**J1 · XSS** (`app.js`, `renderClientes`):
 
-**Enumeración con regla de negocio (V2-3).** `EstadoServicio.AEstadoContrato()` centraliza RN-07 (servicio Activo → contrato Activo; cualquier otro → Suspendido). `CambiarEstado` actualiza servicio y contrato en **una transacción**, de modo que no quedan estados inconsistentes.
+```js
+// Antes:   <p class="font-medium">${c.nombre}</p>
+// Después: <p class="font-medium">${escaparHtml(c.nombre)}</p>
+```
 
-**Códigos sin `length + 1` (V2-7).** `RegistrarConContrato` crea cliente, contrato y servicio en una transacción y genera los códigos con el `AUTO_INCREMENT` (`CONCAT` + `LPAD`), por lo que dos altas simultáneas no repiten código.
+**N1 + N2 · Generación de códigos** (antes, repetido en cada repositorio):
 
-**Secretos fuera del código (E2).** `ConexionBD` lee `ISP_DB_CONNECTION`; el valor por defecto es solo para desarrollo local.
+```csharp
+// Antes (FacturaRepositorioMySql, y casi igual en Equipo, Soporte y Cliente)
+AsignarCodigo(conn, tx, "facturas", "id_factura", "codigo_factura", "FAC", idFactura, "fecha_emision");
 
-## 5. SOLID tras la revisión
+// Después: una función compartida y un objeto de parámetros
+string codigo = AyudanteSql.AsignarCodigo(conn, tx, FormatoCodigo.Factura, idFactura);
+```
 
-| Principio | Capa C# | Prototipo web |
+**V2-3 · Obsesión por primitivos** (estados de factura y de soporte):
+
+```csharp
+// Antes (prototipo): if (f.estado !== 'Pagada') ... ;  t.estado === 'Abierto' ? 'En proceso' : ...
+// Después (C#):
+if (factura.Estado == EstadoFactura.Pagada) throw new ReglaNegocioException("RN-05", "...");
+var siguiente = solicitud.Estado.Siguiente() ?? throw new ReglaNegocioException("RN-06", "...");
+```
+
+**E2 · Secreto en el código** (`ConexionBD`):
+
+```csharp
+// Antes: private const string CadenaPorDefecto = "Server=localhost;...;Uid=root;Pwd=root;";
+// Después: sin valor por defecto; si falta ISP_DB_CONNECTION se lanza ConexionBDException con instrucciones.
+```
+
+## 5. SOLID después de la revisión
+
+| Principio | Capa C# (03/12/2026) | Prototipo web |
 |---|---|---|
-| **S** | ✅ un repositorio por tabla; `Program` solo interactúa | ⚠️ `app.js` mezcla estado, vistas y PDF |
-| **O** | ✅ enums de estado; módulos nuevos = clases nuevas | ⚠️ `badge()` y `can()` se editan por cada estado/rol |
-| **L** | n/a por ahora (sin herencia) | n/a |
-| **I** | ✅ interfaces pequeñas por repositorio | n/a |
-| **D** | ✅ se depende de `IConexionBD` y de interfaces de repositorio | ⚠️ acceso directo a `state` global |
+| **S** | ✅ Un servicio por módulo (`ClienteService`, `FacturaService`, `EquipoService`, `SoporteService`, `CatalogoService`, `AuthService`); repositorios solo con SQL; `Program` solo compone | ⚠️ `app.js` mezcla estado, vistas y PDF |
+| **O** | ✅ Una regla nueva o un estado nuevo = un valor de enum o una clase nueva. `IVerificadorClave` permite cambiar el algoritmo de hash sin tocar `AuthService` | ⚠️ `badge()` y `can()` se editan por cada estado o rol |
+| **L** | ✅ Los dobles en memoria (`Dobles/`) sustituyen a los repositorios MySQL en 112 pruebas unitarias sin cambiar el comportamiento de los servicios | n/a |
+| **I** | ✅ `IConsultaFacturas` (lectura) separada de `IRegistroFacturas` (escritura), como pide el V2 (Tabla 19) | n/a |
+| **D** | ✅ Servicios y repositorios reciben interfaces por constructor; `Program.Componer` es la raíz de composición | ⚠️ Acceso directo a `state` global |
 
 ## 6. Verificación
 
-- [x] `node --test proyecto/tests/prototipo.test.cjs` → 16/16 aprobadas.
-- [x] Sintaxis de los archivos `.cs` revisada con un analizador (tree-sitter) y del SQL con `sqlglot` (dialecto MySQL).
-- [ ] **Compilar y ejecutar `SistemaGestionISP` con `dotnet build`/`dotnet run`.** El entorno donde se escribió no tenía el SDK de .NET; el código **no ha sido compilado**. Debe hacerlo un integrante antes de la entrega.
+- [x] `node --test proyecto/tests/` → **26/26** (`evidencias/pruebas/03_node_test_prototipo.txt`).
+- [x] `dotnet build proyecto/SistemaGestionISP.sln` → **0 errores, 0 advertencias**, con documentación XML obligatoria.
+- [x] `dotnet test` → **126/126** (112 unitarias + 14 de integración contra MySQL), cobertura de líneas **69,3 %** (`evidencias/pruebas/`).
+- [x] Regresión después de la refactorización N1/N2: la misma batería completa sigue aprobada.
 
-## 7. Siguiente paso
+## 7. Pendientes para la Unidad 2 (mantenimiento perfectivo y preventivo)
 
-1. Compilar y probar la capa C# contra MySQL (Alan, 26/11).
-2. S6: excepciones propias y CC-01; corregir los catch vacíos (V2-5) y el XSS (J1).
-3. Implementación ASP.NET Core MVC por módulos M1 → M4 con un PR por refactorización pendiente.
+1. V2-1, V2-2, V2-4 y N4: reingeniería del prototipo a ASP.NET Core MVC, con un controlador y vistas Razor por módulo (V2 §6.3).
+2. J2: *Extract Method* en `exportPDF` y en las funciones de render.
+3. V2-8: decidir si se elimina `pagos.id_cliente` (reestructuración de datos, con su CC-NN).
+4. V2-6 y V2-7 en el prototipo: quedan como referencia de demostración hasta su retiro.
