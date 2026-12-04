@@ -5,6 +5,9 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- V2 §7.1: cada método público lleva comentario de propósito; el compilador avisa (CS1591) si falta. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>SistemaGestionISP</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

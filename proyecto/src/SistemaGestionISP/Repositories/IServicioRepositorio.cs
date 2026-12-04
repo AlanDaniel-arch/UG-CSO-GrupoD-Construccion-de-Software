@@ -1,3 +1,7 @@
+// Archivo:   Repositories/IServicioRepositorio.cs
+// Propósito: Contrato de acceso a datos del estado del servicio (M4).
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System.Collections.Generic;
 using SistemaGestionISP.Models;
 
