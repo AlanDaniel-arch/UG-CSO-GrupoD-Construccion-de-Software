@@ -21,3 +21,6 @@ obj/
 
 # Registro de errores de la aplicación (V2 §9; puede contener nombres de usuario)
 logs/
+
+# Python (generadores de documentos)
+__pycache__/
