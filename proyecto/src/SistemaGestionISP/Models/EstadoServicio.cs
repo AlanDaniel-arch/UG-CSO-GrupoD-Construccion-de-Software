@@ -1,3 +1,7 @@
+// Archivo:   Models/EstadoServicio.cs
+// Propósito: Estados del servicio y regla RN-07 de sincronización con el estado del contrato.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 namespace SistemaGestionISP.Models
 {
     /// <summary>
@@ -6,8 +10,11 @@ namespace SistemaGestionISP.Models
     /// </summary>
     public enum EstadoServicio
     {
+        /// <summary>Vigente / operativo.</summary>
         Activo,
+        /// <summary>Suspendido temporalmente (por ejemplo, por falta de pago).</summary>
         Suspendido,
+        /// <summary>Pendiente de instalación o activación.</summary>
         Pendiente
     }
 

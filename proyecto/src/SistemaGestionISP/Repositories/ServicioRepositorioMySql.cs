@@ -1,3 +1,7 @@
+// Archivo:   Repositories/ServicioRepositorioMySql.cs
+// Propósito: Implementación MySQL del repositorio de servicios: consulta y cambio de estado con RN-07.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System;
 using System.Collections.Generic;
 using MySql.Data.MySqlClient;
