@@ -1,26 +1,52 @@
-*.class
-target/
-build/
-out/
-__pycache__/
-*.pyc
-.venv/
-.idea/
-.vscode/
-*.iml
-.DS_Store
-Thumbs.db
-~$*
-.env
+# .gitignore — Archivos que no se versionan (compilados, dependencias, secretos y basura del sistema).
 
-# C# / .NET / Visual Studio
+# --- Secretos y configuración local (la conexión va en ISP_DB_CONNECTION, nunca en el repositorio)
+.env
+.env.*
+appsettings.*.local.json
+*.pfx
+*.key
+
+# --- C# / .NET / Visual Studio
 bin/
 obj/
 .vs/
 *.user
+*.suo
+*.rsuser
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+*.coverage
+*.coveragexml
 
-# Registro de errores de la aplicación (V2 §9; puede contener nombres de usuario)
+# --- Node.js
+node_modules/
+npm-debug.log*
+
+# --- Python (generadores de documentos)
+__pycache__/
+*.pyc
+.venv/
+
+# --- Registro de errores de la aplicación (V2 §9; puede contener nombres de usuario)
 logs/
 
-# Python (generadores de documentos)
-__pycache__/
+# --- Java (proyectos antiguos de la asignatura)
+*.class
+target/
+build/
+out/
+
+# --- IDE
+.idea/
+.vscode/
+*.iml
+
+# --- Sistema operativo y Office
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
