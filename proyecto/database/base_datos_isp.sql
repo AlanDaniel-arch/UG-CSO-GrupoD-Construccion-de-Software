@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS usuarios (
   clave_hash VARCHAR(255) NOT NULL,
   rol ENUM('Administrador', 'Gerente', 'Secretario', 'Cajero', 'Técnico') NOT NULL,
   estado ENUM('Activo', 'Inactivo') NOT NULL DEFAULT 'Activo',
+  -- CC-01 (aplicado el 03/12/2026): bloqueo de cuentas tras 3 intentos fallidos (RNF-05, V2 §9.3)
+  intentos_fallidos TINYINT NOT NULL DEFAULT 0,
+  bloqueada BOOLEAN NOT NULL DEFAULT FALSE,
   fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -150,12 +153,15 @@ CREATE TABLE IF NOT EXISTS configuracion_contacto (
 -- Datos Iniciales (Sincronizados con la aplicación web)
 -- ============================================================================
 
+-- clave_hash: PBKDF2-SHA256 con sal aleatoria y 100 000 iteraciones (RNF-03), generado con
+--   dotnet run --project proyecto/src/SistemaGestionISP -- --generar-hash <clave>
+-- Las claves de demostración son las del prototipo (V2 Tabla 27: <usuario>123), solo para uso académico.
 INSERT INTO usuarios (usuario, nombre_completo, correo, clave_hash, rol) VALUES
-('admin',      'Administrador del Sistema', 'admin@ispmanager.ec',             SHA2('admin123', 256),      'Administrador'),
-('gerente',    'Gerente General',           'gerente@ispmanager.ec',           SHA2('gerente123', 256),    'Gerente'),
-('secretario', 'Secretaría',                'secretario@ispmanager.ec',        SHA2('secretario123', 256), 'Secretario'),
-('cajero',     'Caja y Cobranza',           'cajero@ispmanager.ec',            SHA2('cajero123', 256),     'Cajero'),
-('tecnico',    'Soporte Técnico',           'belinda.tenegusnaytib@ug.edu.ec', SHA2('tecnico123', 256),    'Técnico');
+('admin',      'Administrador del Sistema', 'admin@ispmanager.ec',             'pbkdf2-sha256$100000$QI3Wy9M4VxgK6CGwWoeybA==$yPYNXdjeEgMPG7XOrAIFqLctQ5AIOa7FXrT3vEEcsxQ=',      'Administrador'),
+('gerente',    'Gerente General',           'gerente@ispmanager.ec',           'pbkdf2-sha256$100000$//vlnZ3itvLP+RnmzDR8aA==$yTjjxgASBala2KNLHFoLwEfY/A0auTJ7XsOFoaHNvJ8=',    'Gerente'),
+('secretario', 'Secretaría',                'secretario@ispmanager.ec',        'pbkdf2-sha256$100000$ilQz3oWqifuL5EdZNeKTOg==$A/1Tf4DkgZ8NQipnXFpn9SLpB5/LuUZAWLRuXJRD3/4=', 'Secretario'),
+('cajero',     'Caja y Cobranza',           'cajero@ispmanager.ec',            'pbkdf2-sha256$100000$4DpxbTyOB50o4cPbw6hQYA==$vU5/mSizRspEpK9AaFwx/cN3upE0CBh32252PBb3tdo=',     'Cajero'),
+('tecnico',    'Soporte Técnico',           'belinda.tenegusnaytib@ug.edu.ec', 'pbkdf2-sha256$100000$YeAX4Bl1JzaC3+/CrEwUWg==$zTlB+ESh8OQOzku9V9m589YHD9bPlSG4iRqGI/L4Sic=',    'Técnico');
 
 INSERT INTO configuracion_contacto (telefono_visible, whatsapp_numero, correo_soporte, horario_atencion, mensaje_whatsapp) VALUES
 ('0978834917 (+593 97 883 4917)', '593978834917', 'belinda.tenegusnaytib@ug.edu.ec', 'Lun - Sáb · 08:00 a 20:00', 'Hola, necesito soporte técnico con mi servicio de internet.');
