@@ -1,3 +1,7 @@
+// Archivo:   Program.cs
+// Propósito: Punto de entrada de la consola de verificación: compone las dependencias y presenta el menú.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System;
 using MySql.Data.MySqlClient;
 using SistemaGestionISP.Data;
@@ -14,6 +18,9 @@ namespace SistemaGestionISP
     /// </summary>
     internal static class Program
     {
+        /// <summary>Marca de orden de bytes (BOM, U+FEFF) escrita como número para que se vea en el código.</summary>
+        private const char MarcaBom = (char)0xFEFF;
+
         /// <summary>Opciones del menú. Los valores coinciden con los números que se muestran.</summary>
         private enum OpcionMenu
         {
@@ -43,16 +50,21 @@ namespace SistemaGestionISP
 
                 if (opcion != OpcionMenu.Salir)
                 {
-                    Console.WriteLine("\nPresione cualquier tecla para continuar...");
-                    Console.ReadKey();
+                    Pausar();
                 }
             } while (opcion != OpcionMenu.Salir);
         }
 
-        /// <summary>Limpia la pantalla y dibuja el menú principal.</summary>
+        /// <summary>
+        /// Limpia la pantalla y dibuja el menú principal. La limpieza solo se hace en una consola
+        /// real: con la salida redirigida (scripts, CI, evidencias) Console.Clear() lanza IOException.
+        /// </summary>
         private static void MostrarMenu()
         {
-            Console.Clear();
+            if (!Console.IsOutputRedirected)
+            {
+                Console.Clear();
+            }
             Console.WriteLine("================================================");
             Console.WriteLine("   ISP MANAGER - GRUPO D (consola de verificación)");
             Console.WriteLine("================================================");
@@ -65,10 +77,19 @@ namespace SistemaGestionISP
             Console.Write("\nSeleccione una opción: ");
         }
 
-        /// <summary>Lee la opción escrita; si no es un número del menú devuelve <see cref="OpcionMenu.Invalida"/>.</summary>
+        /// <summary>
+        /// Lee la opción escrita; si no es un número del menú devuelve <see cref="OpcionMenu.Invalida"/>.
+        /// Si la entrada terminó (fin de archivo en una ejecución redirigida) devuelve
+        /// <see cref="OpcionMenu.Salir"/> para no quedar en un bucle infinito.
+        /// </summary>
         private static OpcionMenu LeerOpcion()
         {
-            bool esNumero = int.TryParse(Console.ReadLine(), out int valor);
+            string? linea = Console.ReadLine();
+            if (linea is null)
+            {
+                return OpcionMenu.Salir;
+            }
+            bool esNumero = int.TryParse(Normalizar(linea), out int valor);
             return esNumero && Enum.IsDefined(typeof(OpcionMenu), valor)
                 ? (OpcionMenu)valor
                 : OpcionMenu.Invalida;
@@ -207,11 +228,33 @@ namespace SistemaGestionISP
                 : "\n[ERROR] No existe un servicio con ese ID.");
         }
 
+        /// <summary>
+        /// Espera una tecla antes de volver al menú. Con la entrada redirigida no hay teclado
+        /// (Console.ReadKey lanzaría InvalidOperationException), así que solo se separa la salida.
+        /// </summary>
+        private static void Pausar()
+        {
+            Console.WriteLine("\nPresione cualquier tecla para continuar...");
+            if (!Console.IsInputRedirected)
+            {
+                Console.ReadKey(intercept: true);
+            }
+        }
+
         /// <summary>Muestra un mensaje y devuelve lo que el usuario escribe (nunca nulo).</summary>
         private static string LeerTexto(string mensaje)
         {
             Console.Write(mensaje);
-            return Console.ReadLine() ?? string.Empty;
+            return Normalizar(Console.ReadLine() ?? string.Empty);
+        }
+
+        /// <summary>
+        /// Quita espacios y la marca BOM (U+FEFF) que algunas consolas anteponen a la entrada
+        /// redirigida; sin esto, la primera opción leída desde un archivo se trataría como inválida.
+        /// </summary>
+        private static string Normalizar(string texto)
+        {
+            return texto.Trim().Trim(MarcaBom).Trim();
         }
     }
 }
