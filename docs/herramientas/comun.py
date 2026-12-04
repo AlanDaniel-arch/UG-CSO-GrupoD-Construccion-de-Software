@@ -81,6 +81,17 @@ def _sombrear(celda, color_hex):
     tcPr.append(shd)
 
 
+def _bordes(tabla):
+    """Dibuja bordes simples en una tabla cuando el documento no tiene el estilo «Table Grid»."""
+    tblPr = tabla._tbl.tblPr
+    bordes = OxmlElement("w:tblBorders")
+    for lado in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        b = OxmlElement(f"w:{lado}")
+        b.set(qn("w:val"), "single"); b.set(qn("w:sz"), "4"); b.set(qn("w:space"), "0"); b.set(qn("w:color"), "8EA9C1")
+        bordes.append(b)
+    tblPr.append(bordes)
+
+
 def _campo(parrafo, instruccion):
     """Inserta un campo de Word (PAGE, NUMPAGES, TOC…) que Word calcula al abrir o exportar."""
     run = parrafo.add_run()
@@ -120,6 +131,14 @@ class Documento:
             setattr(seccion, lado, Cm(2.5))
         seccion.top_margin = seccion.bottom_margin = Cm(2.2)
         self._pie()
+
+    @classmethod
+    def abrir(cls, ruta, titulo_corto):
+        """Envuelve un .docx existente (por ejemplo, el V2) sin cambiar sus estilos, márgenes ni pies."""
+        obj = cls.__new__(cls)
+        obj.doc = Document(str(ruta))
+        obj.titulo_corto = titulo_corto
+        return obj
 
     # ------------------------------------------------------------------ estructura
     def _pie(self):
@@ -188,8 +207,22 @@ class Documento:
         self.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     # ------------------------------------------------------------------ contenido
+    def _estilo(self, nombre):
+        """Busca un estilo por nombre sin distinguir mayúsculas (algunos .docx guardan «Heading 2»
+        con otra capitalización que python-docx no encuentra por su nombre interno)."""
+        for estilo in self.doc.styles:
+            if getattr(estilo, "name", None) and estilo.name.lower() == nombre.lower():
+                return estilo
+        return None
+
     def titulo(self, texto, nivel=1):
-        return self.doc.add_heading(texto, level=nivel)
+        p = self.doc.add_paragraph(texto)
+        estilo = self._estilo(f"Heading {nivel}")
+        if estilo is not None:
+            p.style = estilo
+        else:
+            for r in p.runs: r.bold = True; r.font.color.rgb = AZUL
+        return p
 
     def _texto_con_marcado(self, parrafo, texto, tam=None, color=None):
         """Escribe texto con **negrita**, *cursiva* y `código`."""
@@ -219,9 +252,14 @@ class Documento:
         return self._texto_con_marcado(p, texto, color=ROJO)
 
     def lista(self, elementos, numerada=False):
-        estilo = "List Number" if numerada else "List Bullet"
-        for e in elementos:
-            self._texto_con_marcado(self.doc.add_paragraph(style=estilo), e)
+        estilo = self._estilo("List Number" if numerada else "List Bullet")
+        for i, e in enumerate(elementos, 1):
+            if estilo is not None:
+                self._texto_con_marcado(self.doc.add_paragraph(style=estilo), e)
+            else:  # documento sin estilos de lista: viñeta o número escritos
+                p = self.doc.add_paragraph(); p.paragraph_format.left_indent = Cm(0.8)
+                p.paragraph_format.first_line_indent = Cm(-0.5)
+                self._texto_con_marcado(p, (f"{i}. " if numerada else "• ") + e)
 
     def codigo(self, texto):
         for linea in texto.strip("\n").split("\n"):
@@ -239,7 +277,11 @@ class Documento:
             r = p.add_run(f"Tabla {numero}"); r.bold = True; r.font.size = Pt(10)
             p = self.doc.add_paragraph(); r = p.add_run(nombre); r.italic = True; r.font.size = Pt(10)
         t = self.doc.add_table(rows=1, cols=len(encabezados))
-        t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        try:
+            t.style = "Table Grid"
+        except KeyError:
+            _bordes(t)  # documentos ajenos (el V2) no traen el estilo «Table Grid»
         for i, e in enumerate(encabezados):
             celda = t.rows[0].cells[i]; celda.text = ""
             self._texto_con_marcado(celda.paragraphs[0], str(e), tam=tam, color=RGBColor(0xFF, 0xFF, 0xFF))

@@ -7,10 +7,14 @@
 #
 # Uso:
 #   powershell -File docs/herramientas/docx_a_pdf.ps1 ruta1.docx [ruta2.docx ...]
+#   powershell -File docs/herramientas/docx_a_pdf.ps1 -ActualizarDocx generado.docx   (guarda también el .docx
+#        con el índice actualizado; usar SOLO con documentos generados por docs/herramientas, nunca con
+#        documentos escritos por los integrantes)
 #   powershell -File docs/herramientas/docx_a_pdf.ps1 -ADocx plantillas/archivo.doc
 # Proyecto: ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 param(
     [switch]$ADocx,
+    [switch]$ActualizarDocx,
     [Parameter(Mandatory = $true, ValueFromRemainingArguments = $true)][string[]]$Rutas
 )
 
@@ -37,7 +41,7 @@ try {
                 foreach ($seccion in $documento.Sections) {
                     foreach ($pie in $seccion.Footers) { $pie.Range.Fields.Update() | Out-Null }
                 }
-                $documento.Save()
+                if ($ActualizarDocx) { $documento.Save() }  # sin el modificador, el .docx original no se toca
                 $destino = [IO.Path]::ChangeExtension($origen, '.pdf')
                 $documento.SaveAs2($destino, $formatoPdf)
             }
