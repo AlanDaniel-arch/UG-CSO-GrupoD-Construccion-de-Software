@@ -1,4 +1,4 @@
-// Archivo:   Unitarias/ClienteServicioTests.cs
+// Archivo:   Unitarias/ClienteServiceTests.cs
 // Propósito: Pruebas del servicio de clientes: valida antes de persistir y propaga las excepciones del dominio.
 // Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 
@@ -9,8 +9,8 @@ using SistemaGestionISP.Tests.Dobles;
 
 namespace SistemaGestionISP.Tests.Unitarias
 {
-    /// <summary>Pruebas de <see cref="ClienteServicio"/> con un repositorio en memoria (RF-04, RN-01).</summary>
-    public class ClienteServicioTests
+    /// <summary>Pruebas de <see cref="ClienteService"/> con un repositorio en memoria (RF-04, RN-01).</summary>
+    public class ClienteServiceTests
     {
         private static Cliente Cliente(string identificacion = "0912345675") => new()
         {
@@ -25,7 +25,7 @@ namespace SistemaGestionISP.Tests.Unitarias
         public void Registrar_DatosValidos_DevuelveElCodigoDelContrato()
         {
             var repo = new ClienteRepositorioEnMemoria();
-            var servicio = new ClienteServicio(repo);
+            var servicio = new ClienteService(repo);
 
             string codigo = servicio.Registrar(Cliente(), idPlan: 1);
 
@@ -38,7 +38,7 @@ namespace SistemaGestionISP.Tests.Unitarias
         {
             var repo = new ClienteRepositorioEnMemoria();
 
-            Assert.Throws<ValidacionException>(() => new ClienteServicio(repo).Registrar(Cliente("123"), 1));
+            Assert.Throws<ValidacionException>(() => new ClienteService(repo).Registrar(Cliente("123"), 1));
             Assert.Equal(0, repo.LlamadasRegistrar); // prevención: la base de datos nunca se toca
         }
 
@@ -49,7 +49,7 @@ namespace SistemaGestionISP.Tests.Unitarias
         {
             var repo = new ClienteRepositorioEnMemoria();
 
-            var ex = Assert.Throws<ValidacionException>(() => new ClienteServicio(repo).Registrar(Cliente(), idPlan));
+            var ex = Assert.Throws<ValidacionException>(() => new ClienteService(repo).Registrar(Cliente(), idPlan));
             Assert.Equal("Plan", ex.Campo);
             Assert.Equal(0, repo.LlamadasRegistrar);
         }
@@ -57,7 +57,7 @@ namespace SistemaGestionISP.Tests.Unitarias
         [Fact]
         public void Registrar_IdentificacionRepetida_LanzaClienteDuplicadoException()
         {
-            var servicio = new ClienteServicio(new ClienteRepositorioEnMemoria());
+            var servicio = new ClienteService(new ClienteRepositorioEnMemoria());
             servicio.Registrar(Cliente(), 1);
 
             var ex = Assert.Throws<ClienteDuplicadoException>(() => servicio.Registrar(Cliente(), 2));
@@ -67,7 +67,7 @@ namespace SistemaGestionISP.Tests.Unitarias
         [Fact]
         public void Registrar_PlanInexistente_LanzaRegistroNoEncontradoException()
         {
-            var servicio = new ClienteServicio(new ClienteRepositorioEnMemoria());
+            var servicio = new ClienteService(new ClienteRepositorioEnMemoria());
 
             var ex = Assert.Throws<RegistroNoEncontradoException>(() => servicio.Registrar(Cliente(), 99));
             Assert.Equal(99, ex.Id);
