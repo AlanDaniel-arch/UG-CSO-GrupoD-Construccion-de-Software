@@ -87,7 +87,8 @@ def verificar_catch():
 
 
 def verificar_secretos():
-    salida = subprocess.run(["git", "grep", "-n", "-I", "-i", "-E", "pwd=|password"], cwd=RAIZ,
+    salida = subprocess.run(["git", "grep", "-n", "-I", "-i", "-E", "pwd=|password", "--", ".",
+                             ":(exclude)docs/herramientas/verificar_repositorio.py"], cwd=RAIZ,  # este script contiene el patrón
                             capture_output=True, text=True, encoding="utf-8").stdout.splitlines()
     reales, permitidos = [], []
     for linea in salida:
