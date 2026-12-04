@@ -1,0 +1,27 @@
+* 7e6a9f4 2026-11-25 Alan Daniel Gutiérrez Muñoz Alinear todo el repositorio con el documento maestro V2
+* ed49b63 2026-11-25 Alan Daniel Gutiérrez Muñoz refactor: organiza codigo, aplica refactorizaciones y entrega avance 2 (U1-S4)
+*   8be02d6 2026-11-25 Alan Daniel Gutiérrez Muñoz Merge remote-tracking branch 'origin/aaron/u1-s3-avance-1' into alan/u1-s4-avance-2
+|\  
+* \   724eab5 2026-11-25 esthermonge1515-beep Merge pull request #4 from AlanDaniel-arch/pruebas-forms
+|\ \  
+| * | 7dfff05 2026-11-25 Esther Monge Documentar pruebas funcionales de formularios
+* | | c79870e 2026-11-25 esthermonge1515-beep Merge pull request #3 from AlanDaniel-arch/pruebas-prototipo
+|\| | 
+| * | 92d0e23 2026-11-25 Esther Monge Agregar plan y pruebas unitarias del prototipo
+|/ /  
+* |   c764334 2026-11-25 esthermonge1515-beep Merge pull request #2 from AlanDaniel-arch/refactorizando-js
+|\ \  
+| * | 4ab73a1 2026-11-25 Esther Monge Refactorizar JavaScript del prototipo en archivos separados
+|/ /  
+* | c0903f9 2026-11-25 JxstinAlvarado Add files via upload
+* | 7a42032 2026-11-25 JxstinAlvarado Add files via upload
+| | * 31fefbf 2026-11-25 JeyDevs docs: bitacora BIT_06 de la entrega parcial U1-S6
+| | * 41d907a 2026-11-25 JeyDevs feat: el servicio valida y reintenta la conexion, y el menu captura las excepciones
+| | * 2b36a20 2026-11-25 JeyDevs chore: ignorar las carpetas bin y obj del proyecto
+| | * a44232f 2026-11-25 JeyDevs feat: reintentos y tiempo limite al abrir la conexion a la BD
+| | * 380628a 2026-11-25 JeyDevs feat: excepciones y validacion de datos del cliente
+| |/  
+| * e8a5dd9 2026-11-25 aaron castillo fix: correcciones de revision PR #1 en README, bitacora y articulo
+| * 67a0ded 2026-11-25 aaron castillo feat: avance 1 proyecto ISP, articulo y bitacora U1-S3
+|/  
+* 016b18f 2026-11-18 Alan Daniel Gutiérrez Muñoz docs: estructura del repositorio organizada por unidad, semana y actividad

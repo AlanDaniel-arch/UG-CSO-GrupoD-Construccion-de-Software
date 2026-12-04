@@ -1,0 +1,9 @@
+﻿  Determining projects to restore...
+  Restored C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\SistemaGestionISP.csproj (in 13,37 sec).
+  SistemaGestionISP -> C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\bin\Debug\net8.0\SistemaGestionISP.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:17.79
