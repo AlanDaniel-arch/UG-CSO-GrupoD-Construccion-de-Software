@@ -106,7 +106,7 @@ Instrucciones probadas para Windows con Visual Studio Code (documento maestro §
 
 ### B. Base de datos MySQL (`proyecto/database`)
 
-4. En MySQL Workbench: `File → Open SQL Script…` → `proyecto/database/base_datos_isp.sql` → botón del rayo. Debe quedar el esquema `isp_gestion_db` con **10 tablas**. Más detalle en [`proyecto/database/README.md`](proyecto/database/README.md).
+4. En MySQL Workbench: `File → Open SQL Script…` → `proyecto/database/base_datos_isp.sql` → botón del rayo. Debe quedar el esquema `isp_gestion_db` con **10 tablas**. El script es **repetible**: cada ejecución borra y recrea la base con los datos de demostración. Más detalle en [`proyecto/database/README.md`](proyecto/database/README.md).
 
 ### C. Pruebas unitarias del prototipo
 
@@ -122,13 +122,12 @@ Instrucciones probadas para Windows con Visual Studio Code (documento maestro §
 
 6. Si tu usuario/contraseña de MySQL no son `root`/`root`, define la variable de entorno **antes** de abrir el IDE (así la contraseña no queda en el código):
    - *PowerShell:* `$env:ISP_DB_CONNECTION = "Server=localhost;Database=isp_gestion_db;Uid=root;Pwd=TU_CLAVE;"`
-7. Ejecutar la consola de verificación:
+7. Compilar la solución y ejecutar la consola de verificación (desde la raíz del repositorio):
    ```bash
-   cd proyecto/src/SistemaGestionISP
-   dotnet restore
-   dotnet run
+   dotnet build proyecto/SistemaGestionISP.sln
+   dotnet run --project proyecto/src/SistemaGestionISP
    ```
-   *(En Visual Studio 2022: abrir `SistemaGestionISP.csproj` y pulsar `F5`.)* Menú: registrar cliente con contrato, listar clientes, consultar planes, ver y cambiar el estado del servicio.
+   *(En VS Code con C# Dev Kit: abrir la carpeta y elegir la solución `proyecto/SistemaGestionISP.sln` en el *Solution Explorer*. En Visual Studio 2022: `Archivo → Abrir → Proyecto o solución` → `proyecto/SistemaGestionISP.sln` y pulsar `F5`.)* Menú: registrar cliente con contrato, listar clientes, consultar planes, ver y cambiar el estado del servicio.
 
 | Problema frecuente | Causa y solución |
 | :--- | :--- |

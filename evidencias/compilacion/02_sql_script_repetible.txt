@@ -1,0 +1,19 @@
+﻿# base_datos_isp.sql ejecutado dos veces seguidas (MySQL 8.0.44, 03/12/2026 19:12)
+== Ejecucion 1
+codigo de salida = 0
+== Ejecucion 2
+codigo de salida = 0
++------------------------+-------+
+| tabla                  | filas |
++------------------------+-------+
+| clientes               |     3 |
+| configuracion_contacto |     1 |
+| contratos              |     3 |
+| equipos                |     4 |
+| facturas               |     3 |
+| pagos                  |     1 |
+| planes                 |     3 |
+| servicios              |     3 |
+| soporte_tecnico        |     2 |
+| usuarios               |     5 |
++------------------------+-------+

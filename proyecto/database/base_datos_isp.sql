@@ -4,7 +4,12 @@
 -- Sincronizado con los módulos, roles y datos de contacto de la interfaz web
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS isp_gestion_db
+-- Script REPETIBLE: cada ejecución borra y recrea la base completa con los datos de
+-- demostración. ATENCIÓN: se pierden los datos que se hayan registrado después de crearla.
+-- (Antes del 03/12/2026 la segunda ejecución fallaba con ERROR 1062 en los INSERT.)
+DROP DATABASE IF EXISTS isp_gestion_db;
+
+CREATE DATABASE isp_gestion_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
