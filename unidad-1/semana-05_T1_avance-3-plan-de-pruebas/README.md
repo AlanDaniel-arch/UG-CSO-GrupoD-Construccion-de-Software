@@ -3,31 +3,36 @@
 
 | | |
 |---|---|
-| Cierre en el aula virtual | jueves 17 de diciembre de 2026, 05:09 |
+| Cierre en el aula virtual | jueves 17 de diciembre de 2026, 05:09 (cierre interno: 15/12/2026) |
 | Tiempo estimado | 7 horas por integrante |
-| Estado | ⏳ Pendiente |
-| Tag de la entrega | _se crea al cerrar la entrega_ |
+| Estado | 🔍 Material completo en el repositorio. Pendiente: ajustar el plan a la **plantilla oficial del docente** (no está en `plantillas/`) y la verificación humana |
+| Tag de la entrega | `U1-S05-avance-3` (comando en el [informe final](../../docs/informe/INFORME_FINAL_GrupoD.md)) |
 
 ### Qué pide la actividad (lista de control)
 
-- [ ] **PLAN DE PRUEBAS** del proyecto, con la plantilla del docente → `Plan_de_Pruebas_GrupoD.docx` + `.pdf`
-- [ ] Pruebas unitarias en [`/proyecto/tests`](../../proyecto/tests) y evidencia de su ejecución (capturas)
-- [ ] Código fuente **comentado**, en [`/proyecto/src`](../../proyecto/src)
-- [ ] Instrucciones detalladas para abrir el proyecto en el IDE elegido (sección «Cómo abrir el proyecto» del [README principal](../../README.md#cómo-abrir-y-ejecutar-el-proyecto))
-- [ ] Bitácora de actividades del grupo indicando los módulos/componentes implementados y su **porcentaje de avance**, en [`/bitacoras`](../../bitacoras)
-
-### Ya disponible en el repositorio (punto de partida)
-
-- Plan de pruebas funcionales del prototipo: [`proyecto/tests/plan_de_pruebas.md`](../../proyecto/tests/plan_de_pruebas.md) (27 casos: AUTH, CLI, PLA, EQU, FAC, SOP) y 16 pruebas unitarias en [`prototipo.test.cjs`](../../proyecto/tests/prototipo.test.cjs).
-- Estrategia, matriz requerimientos → pruebas y criterios de entrada/salida: documento maestro V2 §8 ([PDF](../semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf)).
-- **Falta:** trasladar todo a la plantilla del docente (`Plan_de_Pruebas_GrupoD.docx`), las capturas de ejecución y las pruebas unitarias de la implementación en C# (xUnit/MSTest). La capa `Repositories` ya depende de interfaces para poder sustituirla en las pruebas.
+- [x] **PLAN DE PRUEBAS** del proyecto → [`Plan_de_Pruebas_GrupoD.pdf`](Plan_de_Pruebas_GrupoD.pdf) · [`.docx`](Plan_de_Pruebas_GrupoD.docx), versión 1.0, con la estructura IEEE 829 / ISO/IEC/IEEE 29119-3. Incluye:
+  - los 27 casos funcionales;
+  - los casos automatizados en C# y los de tolerancia a fallos;
+  - la matriz de trazabilidad RF → casos.
+- [ ] Ajustar el plan a la **plantilla oficial** del docente. ⚠️ *Bloqueo: la plantilla no está en el repositorio. Responsable: Martínez Tomalá Marcos Williams.*
+- [x] Pruebas automatizadas que el plan describe:
+  - [`proyecto/tests/SistemaGestionISP.Tests`](../../proyecto/tests/SistemaGestionISP.Tests) (xUnit);
+  - [`prototipo.test.cjs`](../../proyecto/tests/prototipo.test.cjs).
+- [x] Detalle de los casos funcionales → [`proyecto/tests/plan_de_pruebas.md`](../../proyecto/tests/plan_de_pruebas.md)
+- [x] Evidencias de ejecución → [`evidencias/pruebas/`](../../evidencias/pruebas/)
+- [x] Código fuente **comentado**, en [`/proyecto/src`](../../proyecto/src)
+- [x] Instrucciones para abrir el proyecto en el IDE → [README principal](../../README.md#cómo-abrir-y-ejecutar-el-proyecto)
+- [x] Bitácora con el **porcentaje de avance** → [`BIT_04_GRUPO-D_03122026`](../../bitacoras/BIT_04_GRUPO-D_03122026.pdf). *Faltan la fecha real, las horas, la asistencia y las firmas (Requelme).*
 
 ### Responsables
 
 | Parte | Integrante(s) | Estado |
 |---|---|---|
-| Plan de pruebas y pruebas unitarias | Martínez Tomalá Marcos Williams · Ordoñez Zeas Luis Alberto | ⏳ Por iniciar la plantilla; base lista |
+| Plan de pruebas y plantilla oficial | Martínez Tomalá Marcos Williams (V2 §12.1) | 🔍 Plan listo; falta la plantilla oficial |
+| Ejecución de pruebas, cobertura y evidencias | Ordoñez Zeas Luis Alberto (V2 §12.1) | 🔍 Verificar las cifras (issue) |
+| Casos funcionales en Chrome y Edge | Monge Dorado Esther Betzabeth | 🔍 Ejecutar en Edge (issue) |
 
 ### Archivos de esta entrega
 
-_Se listan aquí con enlace cuando se suban._
+- [`Plan_de_Pruebas_GrupoD.pdf`](Plan_de_Pruebas_GrupoD.pdf) · [`.docx`](Plan_de_Pruebas_GrupoD.docx)
+- [`/bitacoras/BIT_04_GRUPO-D_03122026`](../../bitacoras/BIT_04_GRUPO-D_03122026.pdf)
