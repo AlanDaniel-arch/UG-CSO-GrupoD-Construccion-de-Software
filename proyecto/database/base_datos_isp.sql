@@ -161,8 +161,9 @@ INSERT INTO usuarios (usuario, nombre_completo, correo, clave_hash, rol) VALUES
 ('gerente',    'Gerente General',           'gerente@ispmanager.ec',           'pbkdf2-sha256$100000$//vlnZ3itvLP+RnmzDR8aA==$yTjjxgASBala2KNLHFoLwEfY/A0auTJ7XsOFoaHNvJ8=',    'Gerente'),
 ('secretario', 'Secretaría',                'secretario@ispmanager.ec',        'pbkdf2-sha256$100000$ilQz3oWqifuL5EdZNeKTOg==$A/1Tf4DkgZ8NQipnXFpn9SLpB5/LuUZAWLRuXJRD3/4=', 'Secretario'),
 ('cajero',     'Caja y Cobranza',           'cajero@ispmanager.ec',            'pbkdf2-sha256$100000$4DpxbTyOB50o4cPbw6hQYA==$vU5/mSizRspEpK9AaFwx/cN3upE0CBh32252PBb3tdo=',     'Cajero'),
-('tecnico',    'Soporte Técnico',           'soporte@ispmanager.ec', 'pbkdf2-sha256$100000$YeAX4Bl1JzaC3+/CrEwUWg==$zTlB+ESh8OQOzku9V9m589YHD9bPlSG4iRqGI/L4Sic=',    'Técnico');
+('tecnico',    'Soporte Técnico',           'tecnico@ispmanager.ec',           'pbkdf2-sha256$100000$YeAX4Bl1JzaC3+/CrEwUWg==$zTlB+ESh8OQOzku9V9m589YHD9bPlSG4iRqGI/L4Sic=',    'Técnico');
 
+-- Contacto genérico de demostración (CC-12): no se publican datos personales en el repositorio público.
 INSERT INTO configuracion_contacto (telefono_visible, whatsapp_numero, correo_soporte, horario_atencion, mensaje_whatsapp) VALUES
 ('0990000000 (+593 99 000 0000)', '593990000000', 'soporte@ispmanager.ec', 'Lun - Sáb · 08:00 a 20:00', 'Hola, necesito soporte técnico con mi servicio de internet.');
 
