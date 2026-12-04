@@ -1,0 +1,34 @@
+✔ auth: inicio de sesión y permisos de admin (3.612ms)
+✔ auth: inicio de sesión y permisos de gerente (2.6604ms)
+✔ auth: inicio de sesión y permisos de secretario (1.1031ms)
+✔ auth: inicio de sesión y permisos de cajero (0.9053ms)
+✔ auth: inicio de sesión y permisos de tecnico (0.9082ms)
+✔ auth: rechaza contraseñas incorrectas y usuarios inexistentes (2.0855ms)
+✔ auth: restaura la sesión y elimina sus permisos al salir (1.2213ms)
+✔ app: recupera datos persistidos y guarda los cambios (1.3121ms)
+✔ app: usa una copia de los datos iniciales si el almacenamiento está dañado (1.7075ms)
+✔ forms: crea y actualiza un cliente sin duplicar su servicio (4.1195ms)
+✔ forms: registra un plan con precio numérico y actualiza el mismo registro (1.8694ms)
+✔ forms: registra y edita un equipo asociado a un contrato (1.3587ms)
+✔ forms: emite una factura pendiente vinculada al contrato del cliente (1.2014ms)
+✔ forms: registra el pago por el valor de la factura y la marca pagada (1.7492ms)
+✔ forms: crea un ticket abierto y recorta su descripción (2.5211ms)
+✔ forms: al cancelar se elimina el manejador del formulario (1.0546ms)
+✔ seguridad: escaparHtml neutraliza los caracteres especiales de HTML (0.1447ms)
+✔ seguridad: la tabla de clientes muestra como texto un nombre con HTML malicioso (1.1676ms)
+✔ tolerancia: datos dañados se registran, se avisa al usuario y se cargan los iniciales (1.8314ms)
+✔ tolerancia: si el navegador bloquea el guardado, se registra y se avisa una sola vez (1.4822ms)
+✔ auth: lanza una excepción propia distinta para cada caso de ingreso (1.4105ms)
+✔ auth: bloquea la cuenta al tercer intento fallido aunque luego la clave sea correcta (1.2137ms)
+✔ auth: usuario inexistente y contraseña incorrecta muestran el mismo mensaje (V2 §9.3) (1.1512ms)
+✔ auth: un ingreso correcto reinicia el contador y el desbloqueo libera la cuenta (1.4242ms)
+✔ auth: el bloqueo persiste en localStorage (sobrevive a recargar la página) (1.7875ms)
+✔ auth: si sessionStorage falla, se registra el fallo y la sesión sigue funcionando (2.1001ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.8932

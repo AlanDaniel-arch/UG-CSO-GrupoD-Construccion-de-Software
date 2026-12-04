@@ -1,0 +1,9 @@
+# Carga del prototipo en Google Chrome (modo headless) despues de los cambios de la S6
+# Fecha: 03/12/2026 · Comando:
+#   chrome --headless=new --virtual-time-budget=8000 --dump-dom file:///.../proyecto/src/prototipo-web/index.html
+# Resultado (comprobaciones sobre el DOM generado, 91 772 bytes):
+#   - Tarjetas de perfiles generadas por auth.js (con escaparHtml): admin, cajero, gerente, secretario, tecnico -> OK
+#   - Tablas de app.js dibujadas con los datos de demostracion ("Carlos Mendoza Vera" aparece 4 veces) -> OK
+#   - Mensaje de error de ingreso presente y oculto hasta un intento fallido -> OK
+# Conclusion: los tres scripts cargan y se ejecutan sin errores fatales en un navegador real.
+# La verificacion manual completa (27 casos en Chrome y Edge) queda asignada a Esther Monge (issue de verificacion).
