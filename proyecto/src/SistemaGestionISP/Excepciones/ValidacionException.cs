@@ -38,6 +38,7 @@ namespace SistemaGestionISP.Excepciones
         /// <summary>Crea la excepción indicando qué campo corregir.</summary>
         /// <param name="campo">Campo que falló.</param>
         /// <param name="mensaje">Qué debe corregir el usuario.</param>
+        /// <param name="interna">Excepción que originó el problema, si la hay.</param>
         public ValidacionException(string campo, string mensaje, Exception? interna = null)
             : base($"[{campo}] {mensaje}", interna)
         {
