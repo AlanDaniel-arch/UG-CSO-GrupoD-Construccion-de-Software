@@ -1,4 +1,10 @@
-﻿const assert = require('node:assert/strict');
+﻿/**
+ * prototipo.test.cjs — Pruebas unitarias del prototipo web (node:test, sin dependencias).
+ * Cada script (app.js, auth.js, forms.js) se carga en un contexto aislado de node:vm con un
+ * DOM y un almacenamiento simulados; las funciones de los otros scripts se reemplazan por dobles.
+ * Ejecutar desde la raíz del repositorio: node --test proyecto/tests/
+ */
+const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -36,14 +42,28 @@ function loadScript(file, dependencies = {}) {
     if (!elements.has(id)) elements.set(id, createElement());
     return elements.get(id);
   }
+  // Avisos que los scripts escriben con console.warn (los fallos ya no se silencian).
+  const avisos = [];
   const context = vm.createContext({
     document: { getElementById: element, querySelectorAll: () => [], addEventListener() {} },
     window: {},
+    console: { warn: (...a) => avisos.push(a.map(String).join(' ')), error: (...a) => avisos.push(a.map(String).join(' ')), log() {} },
+    setTimeout: () => 0,
+    clearTimeout() {},
     ...dependencies
   });
   const filename = path.join(__dirname, '..', 'src', 'prototipo-web', 'js', file);
   vm.runInContext(readFileSync(filename, 'utf8'), context, { filename });
-  return { context, element, evaluate: code => vm.runInContext(code, context) };
+  return { context, element, avisos, evaluate: code => vm.runInContext(code, context) };
+}
+
+// escaparHtml real de app.js: auth.js y forms.js lo usan al construir HTML.
+const { escaparHtml } = loadScript('app.js', { localStorage: memoryStorage() }).context;
+
+/** Doble de registrarFallo (app.js) que anota cada fallo para comprobarlo en las pruebas. */
+function registroDeFallos() {
+  const fallos = [];
+  return { fallos, registrarFallo: (contexto, error, mensaje) => fallos.push({ contexto, error, mensaje }) };
 }
 
 const roles = [
@@ -56,9 +76,13 @@ const roles = [
 
 const sessionKey = 'ug_isp_grupoD_session_v1';
 
-function loadAuth(sessionStorage = memoryStorage()) {
+function loadAuth(sessionStorage = memoryStorage(), localStorage = memoryStorage()) {
+  const { fallos, registrarFallo } = registroDeFallos();
   const app = loadScript('auth.js', {
     sessionStorage,
+    localStorage,
+    escaparHtml,
+    registrarFallo,
     setupContacto() {},
     renderAll() {},
     switchView() {},
@@ -69,7 +93,7 @@ function loadAuth(sessionStorage = memoryStorage()) {
     app.element('login-pass').value = password;
     app.element('login-form').emit('submit');
   }
-  return { ...app, login, sessionStorage };
+  return { ...app, login, sessionStorage, localStorage, fallos };
 }
 
 for (const [user, role, visible, editable] of roles) {
@@ -133,6 +157,7 @@ function loadForms(initialState = {}) {
   const calls = { save: 0, render: 0 };
   const { context, element } = loadScript('forms.js', {
     state,
+    escaparHtml,
     todayISO: () => '2026-11-25',
     getClientName: id => id,
     saveState: () => { calls.save++; },
@@ -236,3 +261,108 @@ test('forms: al cancelar se elimina el manejador del formulario', () => {
   assert.deepEqual(calls, { save: 0, render: 0 });
 });
 
+// ---------------------------------------------------------------------------
+//  Tolerancia a fallos y seguridad (entrega parcial U1-S6)
+// ---------------------------------------------------------------------------
+
+test('seguridad: escaparHtml neutraliza los caracteres especiales de HTML', () => {
+  assert.equal(escaparHtml('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+  assert.equal(escaparHtml("O'Brien & Cía"), 'O&#39;Brien &amp; Cía');
+  assert.equal(escaparHtml(null), '');
+  assert.equal(escaparHtml(25.5), '25.5');
+});
+
+test('seguridad: la tabla de clientes muestra como texto un nombre con HTML malicioso', () => {
+  const datos = { planes: [], clientes: [{ id: 'C-1', nombre: '<script>alert(1)</script>', telefono: '09', correo: 'a@b.ec',
+    direccion: 'x', contrato: 'CTR-1', fechaInicio: '2026-11-25', planId: 'PLN-01', estadoContrato: 'Activo' }],
+    equipos: [], facturas: [], pagos: [], tickets: [] };
+  const { context, element } = loadScript('app.js', { localStorage: memoryStorage([[storageKey, JSON.stringify(datos)]]) });
+  element('search-clients').value = '';
+  element('filter-contract-status').value = 'ALL';
+  context.renderClientes();
+  const html = element('clients-tbody').innerHTML;
+  assert.ok(!html.includes('<script>'), 'el HTML no debe contener la etiqueta sin escapar');
+  assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+});
+
+test('tolerancia: datos dañados se registran, se avisa al usuario y se cargan los iniciales', () => {
+  const { context, element, avisos } = loadScript('app.js', { localStorage: memoryStorage([[storageKey, '{dañado']]) });
+  assert.ok(context.loadState().planes.length > 0);
+  assert.ok(avisos.some(a => a.includes('dañados')), 'el fallo debe quedar en la consola');
+  assert.match(element('toast-msg').textContent, /datos de demostración/);
+});
+
+test('tolerancia: si el navegador bloquea el guardado, se registra y se avisa una sola vez', () => {
+  const bloqueado = { getItem: () => null, setItem() { throw new Error('QuotaExceededError'); }, removeItem() {} };
+  const { evaluate, element, avisos } = loadScript('app.js', { localStorage: bloqueado });
+  assert.doesNotThrow(() => evaluate('saveState(); saveState();'));
+  assert.equal(avisos.filter(a => a.includes('No se pudo guardar')).length, 2);
+  assert.match(element('toast-msg').textContent, /No se pudieron guardar/);
+  assert.equal(evaluate('avisosMostrados.size'), 1);
+});
+
+test('auth: lanza una excepción propia distinta para cada caso de ingreso', () => {
+  const { context } = loadAuth();
+  assert.throws(() => context.autenticar('nadie', 'x'), e => e.name === 'UsuarioNoExistenteError');
+  assert.throws(() => context.autenticar('cajero', 'mala'), e => e.name === 'ContrasenaIncorrectaError' && e.intentosRestantes === 2);
+  assert.throws(() => context.autenticar('cajero', 'mala'), e => e.name === 'ContrasenaIncorrectaError' && e.intentosRestantes === 1);
+  assert.throws(() => context.autenticar('cajero', 'mala'), e => e.name === 'CuentaBloqueadaError');
+});
+
+test('auth: bloquea la cuenta al tercer intento fallido aunque luego la clave sea correcta', () => {
+  const { element, login, sessionStorage } = loadAuth();
+  for (let i = 0; i < 2; i++) {
+    login('cajero', 'incorrecta');
+    assert.equal(element('login-error').textContent, 'Usuario o contraseña incorrectos.');
+  }
+  login('cajero', 'incorrecta');
+  assert.match(element('login-error').textContent, /bloqueada por tres intentos fallidos/);
+  login('cajero', 'cajero123');
+  assert.match(element('login-error').textContent, /bloqueada/);
+  assert.equal(sessionStorage.getItem(sessionKey), null);
+});
+
+test('auth: usuario inexistente y contraseña incorrecta muestran el mismo mensaje (V2 §9.3)', () => {
+  const { element, login, avisos } = loadAuth();
+  login('desconocido', 'x');
+  const mensajeInexistente = element('login-error').textContent;
+  login('admin', 'x');
+  assert.equal(element('login-error').textContent, mensajeInexistente);
+  assert.ok(avisos.some(a => a.includes('UsuarioNoExistenteError')), 'el detalle queda en la consola');
+  assert.ok(avisos.some(a => a.includes('ContrasenaIncorrectaError')));
+});
+
+test('auth: un ingreso correcto reinicia el contador y el desbloqueo libera la cuenta', () => {
+  const { context, login, element, sessionStorage } = loadAuth();
+  login('tecnico', 'x'); login('tecnico', 'x');
+  login('tecnico', 'tecnico123');
+  assert.equal(sessionStorage.getItem(sessionKey), 'tecnico');
+  assert.throws(() => context.autenticar('tecnico', 'x'), e => e.intentosRestantes === 2);
+  context.autenticar('tecnico', 'tecnico123');
+  for (let i = 0; i < 3; i++) assert.throws(() => context.autenticar('gerente', 'x'));
+  assert.throws(() => context.autenticar('gerente', 'gerente123'), e => e.name === 'CuentaBloqueadaError');
+  context.desbloquearCuentas();
+  assert.equal(context.autenticar('gerente', 'gerente123').rol, 'Gerente');
+  assert.equal(element('login-screen').classList.contains('hidden'), true);
+});
+
+test('auth: el bloqueo persiste en localStorage (sobrevive a recargar la página)', () => {
+  const almacen = memoryStorage();
+  const primera = loadAuth(memoryStorage(), almacen);
+  for (let i = 0; i < 3; i++) primera.login('secretario', 'x');
+  const recargada = loadAuth(memoryStorage(), almacen);
+  assert.throws(() => recargada.context.autenticar('secretario', 'secretario123'), e => e.name === 'CuentaBloqueadaError');
+});
+
+test('auth: si sessionStorage falla, se registra el fallo y la sesión sigue funcionando', () => {
+  const roto = { getItem() { throw new Error('bloqueado'); }, setItem() { throw new Error('bloqueado'); }, removeItem() { throw new Error('bloqueado'); } };
+  const { context, login, fallos, element } = loadAuth(roto);
+  login('admin', 'admin123');
+  assert.equal(context.can('clientes'), true);
+  element('btn-logout').emit('click');
+  assert.equal(context.can('clientes'), false);
+  // Al arrancar sin sesión guardada se muestra el login (que también intenta borrar la sesión).
+  assert.deepEqual(fallos.map(f => f.contexto), [
+    'No se pudo leer la sesión guardada', 'No se pudo borrar la sesión guardada',
+    'No se pudo recordar la sesión', 'No se pudo borrar la sesión guardada']);
+});

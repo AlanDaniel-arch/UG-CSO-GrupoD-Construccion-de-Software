@@ -16,6 +16,42 @@
     // Clave con la que el estado completo se guarda en localStorage (versionada: v1).
     const STORAGE_KEY = 'ug_isp_grupoD_state_v1';
 
+    // =====================================================
+    //  SEGURIDAD Y MANEJO DE ERRORES (V2 §7.1 y §9)
+    // =====================================================
+    // Caracteres con significado especial en HTML y su entidad segura.
+    const ENTIDADES_HTML = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+    /**
+     * Escapa un valor antes de insertarlo en HTML con innerHTML (prevención de XSS).
+     * Todo dato que escribe un usuario (nombres, direcciones, descripciones…) pasa por
+     * aquí; así un texto como `<img src=x onerror=…>` se muestra como texto y no se ejecuta.
+     * @param {*} valor dato a mostrar (null/undefined se convierten en cadena vacía)
+     * @returns {string} texto seguro para HTML y para atributos entre comillas
+     */
+    function escaparHtml(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, c => ENTIDADES_HTML[c]);
+    }
+
+    // Avisos ya mostrados al usuario (cada aviso de almacenamiento se muestra una sola vez).
+    const avisosMostrados = new Set();
+
+    /**
+     * Registra un fallo controlado en la consola del navegador y, si corresponde, avisa al
+     * usuario una sola vez. Reemplaza a los cinco bloques catch vacíos que había (code smell V2-5):
+     * ningún error se silencia, pero la aplicación sigue funcionando (degradación controlada).
+     * @param {string} contexto qué operación falló
+     * @param {Error} error excepción capturada
+     * @param {string} [mensajeUsuario] aviso para el usuario (omitir si no le afecta)
+     */
+    function registrarFallo(contexto, error, mensajeUsuario) {
+      console.warn(`[ISP Manager] ${contexto}:`, error);
+      if (mensajeUsuario && !avisosMostrados.has(mensajeUsuario)) {
+        avisosMostrados.add(mensajeUsuario);
+        showToast(mensajeUsuario);
+      }
+    }
+
     // Datos de demostración. Reflejan los mismos registros que el script SQL
     // proyecto/database/base_datos_isp.sql (mantener ambos sincronizados). Contiene una
     // colección por cada tabla de negocio: planes, clientes (con su contrato y
@@ -70,26 +106,43 @@
     let state = loadState();
 
     /**
-     * Recupera el estado guardado en localStorage.
-     * Si no existe o el JSON es inválido (tolerancia a fallos), devuelve una copia
-     * profunda de DEFAULT_STATE para no modificar la constante original.
+     * Recupera el estado guardado en localStorage (recuperación hacia atrás, V2 §9.2).
+     * Si no existe, si el navegador bloquea el almacenamiento o si el JSON está dañado,
+     * registra el fallo, avisa al usuario y devuelve una copia profunda de DEFAULT_STATE
+     * para no modificar la constante original.
      * @returns {object} estado de la aplicación
      */
     function loadState() {
+      let raw = null;
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
+        raw = localStorage.getItem(STORAGE_KEY);
+      } catch (e) {
+        registrarFallo('No se pudo leer localStorage', e,
+          'El navegador no permite guardar datos (¿modo privado?): los cambios se perderán al cerrar la página.');
+      }
+      if (raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          registrarFallo('Los datos guardados están dañados (JSON inválido)', e,
+            'Los datos guardados estaban dañados; se cargaron los datos de demostración.');
+        }
+      }
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
     /**
-     * Guarda el estado actual en localStorage.
-     * El error se ignora a propósito: si el navegador bloquea el almacenamiento
-     * (modo privado, cuota llena) la aplicación sigue funcionando sin persistir.
+     * Guarda el estado actual en localStorage. Si el navegador bloquea el almacenamiento
+     * (modo privado, cuota llena) la aplicación sigue funcionando en memoria, pero el
+     * fallo se registra y se avisa al usuario (degradación controlada, sin catch vacío).
      */
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        registrarFallo('No se pudo guardar en localStorage', e,
+          'No se pudieron guardar los cambios en este navegador; se mantendrán solo hasta cerrar la página.');
+      }
     }
 
     /**
@@ -131,7 +184,7 @@
         'Inactivo': 'bg-slate-100 text-slate-600 border-slate-200'
       };
       const cls = map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
-      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${cls}">${status}</span>`;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${cls}">${escaparHtml(status)}</span>`;
     }
 
     // --- Funciones de consulta sobre el estado (búsqueda por identificador) ---
@@ -139,7 +192,7 @@
     /** Nombre y velocidad del plan; si no existe devuelve el propio identificador. */
     function getPlanName(planId) {
       const p = state.planes.find(x => x.id === planId);
-      return p ? `${p.nombre} (${p.velocidad})` : planId;
+      return p ? `${p.nombre} (${p.velocidad})` : planId; // texto plano: quien lo inserte en HTML debe escaparlo
     }
 
     /** Nombre del cliente; si no existe devuelve el propio identificador. */
@@ -246,8 +299,8 @@
         pendEl.innerHTML = pendientes.slice(0, 5).map(f => `
           <div class="px-5 py-3 flex items-center justify-between gap-2">
             <div>
-              <p class="font-medium text-slate-800">${getClientName(f.clienteId)}</p>
-              <p class="text-xs text-slate-500">${f.id} · Vence: ${f.vencimiento}</p>
+              <p class="font-medium text-slate-800">${escaparHtml(getClientName(f.clienteId))}</p>
+              <p class="text-xs text-slate-500">${escaparHtml(f.id)} · Vence: ${escaparHtml(f.vencimiento)}</p>
             </div>
             <div class="flex items-center gap-2">
               <span class="font-semibold text-slate-900">$${Number(f.valor).toFixed(2)}</span>
@@ -265,8 +318,8 @@
         tickEl.innerHTML = openTickets.slice(0, 5).map(t => `
           <div class="px-5 py-3 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <p class="font-medium text-slate-800 truncate">${getClientName(t.clienteId)} <span class="text-xs text-slate-400">(${t.id})</span></p>
-              <p class="text-xs text-slate-500 truncate">${t.descripcion}</p>
+              <p class="font-medium text-slate-800 truncate">${escaparHtml(getClientName(t.clienteId))} <span class="text-xs text-slate-400">(${escaparHtml(t.id)})</span></p>
+              <p class="text-xs text-slate-500 truncate">${escaparHtml(t.descripcion)}</p>
             </div>
             ${badge(t.estado)}
           </div>
@@ -290,20 +343,20 @@
       }
       tbody.innerHTML = list.map(c => `
         <tr class="hover:bg-slate-50">
-          <td class="px-4 py-3 font-mono text-xs text-slate-700">${c.id}</td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-700">${escaparHtml(c.id)}</td>
           <td class="px-4 py-3">
-            <p class="font-medium text-slate-900">${c.nombre}</p>
-            <p class="text-xs text-slate-500">${c.telefono} · ${c.correo}</p>
-            <p class="text-xs text-slate-400">${c.direccion}</p>
+            <p class="font-medium text-slate-900">${escaparHtml(c.nombre)}</p>
+            <p class="text-xs text-slate-500">${escaparHtml(c.telefono)} · ${escaparHtml(c.correo)}</p>
+            <p class="text-xs text-slate-400">${escaparHtml(c.direccion)}</p>
           </td>
           <td class="px-4 py-3">
-            <p class="font-medium text-slate-800">${c.contrato}</p>
-            <p class="text-xs text-slate-500">Inicio: ${c.fechaInicio}</p>
+            <p class="font-medium text-slate-800">${escaparHtml(c.contrato)}</p>
+            <p class="text-xs text-slate-500">Inicio: ${escaparHtml(c.fechaInicio)}</p>
           </td>
-          <td class="px-4 py-3 text-slate-700">${getPlanName(c.planId)}</td>
+          <td class="px-4 py-3 text-slate-700">${escaparHtml(getPlanName(c.planId))}</td>
           <td class="px-4 py-3">${badge(c.estadoContrato)}</td>
           <td class="px-4 py-3 text-right">
-            <button type="button" data-edit-client="${c.id}" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1 rounded-md hover:bg-sky-50 transition">Editar</button>
+            <button type="button" data-edit-client="${escaparHtml(c.id)}" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1 rounded-md hover:bg-sky-50 transition">Editar</button>
           </td>
         </tr>
       `).join('');
@@ -317,19 +370,19 @@
           <div>
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="text-xs font-mono text-slate-400">${p.id}</span>
-                <h3 class="text-base font-bold text-slate-900">${p.nombre}</h3>
+                <span class="text-xs font-mono text-slate-400">${escaparHtml(p.id)}</span>
+                <h3 class="text-base font-bold text-slate-900">${escaparHtml(p.nombre)}</h3>
               </div>
               ${badge(p.estado)}
             </div>
-            <p class="text-2xl font-bold text-[#1e3a5f] mt-3">$${Number(p.precio).toFixed(2)} <span class="text-xs font-normal text-slate-500">/ mes · ${p.velocidad}</span></p>
-            <p class="text-xs text-slate-600 mt-2">${p.descripcion}</p>
+            <p class="text-2xl font-bold text-[#1e3a5f] mt-3">$${Number(p.precio).toFixed(2)} <span class="text-xs font-normal text-slate-500">/ mes · ${escaparHtml(p.velocidad)}</span></p>
+            <p class="text-xs text-slate-600 mt-2">${escaparHtml(p.descripcion)}</p>
           </div>
           <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-            <button type="button" data-toggle-plan="${p.id}" class="text-xs font-medium text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded hover:bg-slate-100">
+            <button type="button" data-toggle-plan="${escaparHtml(p.id)}" class="text-xs font-medium text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded hover:bg-slate-100">
               ${p.estado === 'Activo' ? 'Desactivar' : 'Activar'}
             </button>
-            <button type="button" data-edit-plan="${p.id}" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1 rounded hover:bg-sky-50">Editar</button>
+            <button type="button" data-edit-plan="${escaparHtml(p.id)}" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1 rounded hover:bg-sky-50">Editar</button>
           </div>
         </div>
       `).join('');
@@ -337,16 +390,16 @@
       const eqBody = document.getElementById('equipos-tbody');
       eqBody.innerHTML = state.equipos.map(e => `
         <tr class="hover:bg-slate-50">
-          <td class="px-4 py-3 font-mono text-xs">${e.id}</td>
+          <td class="px-4 py-3 font-mono text-xs">${escaparHtml(e.id)}</td>
           <td class="px-4 py-3">
-            <p class="font-medium text-slate-900">${e.tipo}</p>
-            <p class="text-xs text-slate-500">${e.marcaModelo}</p>
+            <p class="font-medium text-slate-900">${escaparHtml(e.tipo)}</p>
+            <p class="text-xs text-slate-500">${escaparHtml(e.marcaModelo)}</p>
           </td>
-          <td class="px-4 py-3 font-mono text-xs text-slate-600">${e.serie}</td>
-          <td class="px-4 py-3 text-slate-700">${e.contrato}</td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-600">${escaparHtml(e.serie)}</td>
+          <td class="px-4 py-3 text-slate-700">${escaparHtml(e.contrato)}</td>
           <td class="px-4 py-3">${badge(e.estado)}</td>
           <td class="px-4 py-3 text-right">
-            <button type="button" data-edit-equip="${e.id}" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1 rounded hover:bg-sky-50">Editar</button>
+            <button type="button" data-edit-equip="${escaparHtml(e.id)}" class="text-xs font-medium text-sky-700 hover:text-sky-900 px-2.5 py-1 rounded hover:bg-sky-50">Editar</button>
           </td>
         </tr>
       `).join('');
@@ -362,20 +415,20 @@
       } else {
         tbody.innerHTML = list.map(f => `
           <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 font-mono text-xs font-medium">${f.id}</td>
+            <td class="px-4 py-3 font-mono text-xs font-medium">${escaparHtml(f.id)}</td>
             <td class="px-4 py-3">
-              <p class="font-medium text-slate-900">${getClientName(f.clienteId)}</p>
-              <p class="text-xs text-slate-500">${f.contrato}</p>
+              <p class="font-medium text-slate-900">${escaparHtml(getClientName(f.clienteId))}</p>
+              <p class="text-xs text-slate-500">${escaparHtml(f.contrato)}</p>
             </td>
             <td class="px-4 py-3 text-xs text-slate-600">
-              <p>Emisión: ${f.emision}</p>
-              <p>Vence: ${f.vencimiento}</p>
+              <p>Emisión: ${escaparHtml(f.emision)}</p>
+              <p>Vence: ${escaparHtml(f.vencimiento)}</p>
             </td>
             <td class="px-4 py-3 font-semibold text-slate-900">$${Number(f.valor).toFixed(2)}</td>
             <td class="px-4 py-3">${badge(f.estado)}</td>
             <td class="px-4 py-3 text-right">
               ${f.estado !== 'Pagada'
-                ? `<button type="button" data-pay-invoice="${f.id}" class="text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg transition">Registrar Pago</button>`
+                ? `<button type="button" data-pay-invoice="${escaparHtml(f.id)}" class="text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg transition">Registrar Pago</button>`
                 : `<span class="text-xs text-slate-400">Liquidada</span>`}
             </td>
           </tr>
@@ -388,11 +441,11 @@
       } else {
         pBody.innerHTML = state.pagos.map(p => `
           <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 font-mono text-xs">${p.id}</td>
-            <td class="px-4 py-3 font-mono text-xs text-slate-600">${p.facturaId}</td>
-            <td class="px-4 py-3 font-medium text-slate-800">${getClientName(p.clienteId)}</td>
-            <td class="px-4 py-3 text-xs text-slate-600">${p.fecha}</td>
-            <td class="px-4 py-3 text-slate-700">${p.metodo}</td>
+            <td class="px-4 py-3 font-mono text-xs">${escaparHtml(p.id)}</td>
+            <td class="px-4 py-3 font-mono text-xs text-slate-600">${escaparHtml(p.facturaId)}</td>
+            <td class="px-4 py-3 font-medium text-slate-800">${escaparHtml(getClientName(p.clienteId))}</td>
+            <td class="px-4 py-3 text-xs text-slate-600">${escaparHtml(p.fecha)}</td>
+            <td class="px-4 py-3 text-slate-700">${escaparHtml(p.metodo)}</td>
             <td class="px-4 py-3 text-right font-semibold text-emerald-700">$${Number(p.valor).toFixed(2)}</td>
           </tr>
         `).join('');
@@ -408,16 +461,16 @@
       const sBody = document.getElementById('servicios-tbody');
       sBody.innerHTML = state.clientes.map(c => `
         <tr class="hover:bg-slate-50">
-          <td class="px-4 py-3 font-mono text-xs">${c.servicioId}</td>
+          <td class="px-4 py-3 font-mono text-xs">${escaparHtml(c.servicioId)}</td>
           <td class="px-4 py-3">
-            <p class="font-medium text-slate-900">${c.nombre}</p>
-            <p class="text-xs text-slate-500">${c.contrato}</p>
+            <p class="font-medium text-slate-900">${escaparHtml(c.nombre)}</p>
+            <p class="text-xs text-slate-500">${escaparHtml(c.contrato)}</p>
           </td>
-          <td class="px-4 py-3 text-slate-700">${getPlanName(c.planId)}</td>
-          <td class="px-4 py-3 text-xs text-slate-500">${c.fechaActualizacion}</td>
+          <td class="px-4 py-3 text-slate-700">${escaparHtml(getPlanName(c.planId))}</td>
+          <td class="px-4 py-3 text-xs text-slate-500">${escaparHtml(c.fechaActualizacion)}</td>
           <td class="px-4 py-3">${badge(c.estadoServicio)}</td>
           <td class="px-4 py-3 text-right">
-            <select data-change-service="${c.id}" class="text-xs border border-slate-300 rounded-md px-2 py-1 bg-white">
+            <select data-change-service="${escaparHtml(c.id)}" class="text-xs border border-slate-300 rounded-md px-2 py-1 bg-white">
               <option value="Activo" ${c.estadoServicio === 'Activo' ? 'selected' : ''}>Activo</option>
               <option value="Suspendido" ${c.estadoServicio === 'Suspendido' ? 'selected' : ''}>Suspendido</option>
               <option value="Pendiente" ${c.estadoServicio === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
@@ -434,14 +487,14 @@
           const next = t.estado === 'Abierto' ? 'En proceso' : (t.estado === 'En proceso' ? 'Resuelto' : null);
           return `
             <tr class="hover:bg-slate-50">
-              <td class="px-4 py-3 font-mono text-xs">${t.id}</td>
-              <td class="px-4 py-3 font-medium text-slate-900">${getClientName(t.clienteId)}</td>
-              <td class="px-4 py-3 text-slate-700 max-w-xs">${t.descripcion}</td>
-              <td class="px-4 py-3 text-xs text-slate-500">${t.fecha}</td>
+              <td class="px-4 py-3 font-mono text-xs">${escaparHtml(t.id)}</td>
+              <td class="px-4 py-3 font-medium text-slate-900">${escaparHtml(getClientName(t.clienteId))}</td>
+              <td class="px-4 py-3 text-slate-700 max-w-xs">${escaparHtml(t.descripcion)}</td>
+              <td class="px-4 py-3 text-xs text-slate-500">${escaparHtml(t.fecha)}</td>
               <td class="px-4 py-3">${badge(t.estado)}</td>
               <td class="px-4 py-3 text-right">
                 ${next
-                  ? `<button type="button" data-advance-ticket="${t.id}" class="text-xs font-medium text-sky-700 hover:bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200 transition">Pasar a ${next}</button>`
+                  ? `<button type="button" data-advance-ticket="${escaparHtml(t.id)}" class="text-xs font-medium text-sky-700 hover:bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200 transition">Pasar a ${next}</button>`
                   : `<span class="text-xs text-slate-400">Cerrado</span>`}
               </td>
             </tr>
@@ -508,8 +561,9 @@
     document.getElementById('btn-reset-demo').addEventListener('click', () => {
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       saveState();
+      desbloquearCuentas(); // auth.js: el Administrador también restablece las cuentas bloqueadas
       renderAll();
-      showToast('Datos de demostración restaurados.');
+      showToast('Datos de demostración restaurados y cuentas desbloqueadas.');
     });
 
     // Exportar el estado completo como archivo JSON descargable.

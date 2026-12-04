@@ -39,36 +39,36 @@
     function openClientModal(existingId = null) {
       const c = existingId ? state.clientes.find(x => x.id === existingId) : null;
       const planOptions = state.planes.map(p =>
-        `<option value="${p.id}" ${c && c.planId === p.id ? 'selected' : ''}>${p.nombre} — $${Number(p.precio).toFixed(2)}</option>`
+        `<option value="${escaparHtml(p.id)}" ${c && c.planId === p.id ? 'selected' : ''}>${escaparHtml(p.nombre)} — $${Number(p.precio).toFixed(2)}</option>`
       ).join('');
       const nextNum = String(state.clientes.length + 1).padStart(3, '0');
       openModal(c ? 'Editar Cliente y Contrato' : 'Registrar Cliente y Contrato', `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Cédula / RUC</label>
-            <input name="id" required value="${c ? c.id : ''}" ${c ? 'readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-lg"' : 'class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"'} placeholder="09XXXXXXXX" />
+            <input name="id" required value="${escaparHtml(c ? c.id : '')}" ${c ? 'readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-lg"' : 'class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"'} placeholder="09XXXXXXXX" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Código de Contrato</label>
-            <input name="contrato" required value="${c ? c.contrato : 'CTR-2026-' + nextNum}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="contrato" required value="${escaparHtml(c ? c.contrato : 'CTR-2026-' + nextNum)}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Nombres y Apellidos</label>
-          <input name="nombre" required value="${c ? c.nombre : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          <input name="nombre" required value="${escaparHtml(c ? c.nombre : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Dirección de Instalación</label>
-          <input name="direccion" required value="${c ? c.direccion : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          <input name="direccion" required value="${escaparHtml(c ? c.direccion : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Teléfono</label>
-            <input name="telefono" required value="${c ? c.telefono : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="telefono" required value="${escaparHtml(c ? c.telefono : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Correo Electrónico</label>
-            <input name="correo" type="email" required value="${c ? c.correo : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="correo" type="email" required value="${escaparHtml(c ? c.correo : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -122,26 +122,26 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Código</label>
-            <input name="id" required value="${p ? p.id : nextId}" ${p ? 'readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-lg"' : 'class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"'} />
+            <input name="id" required value="${escaparHtml(p ? p.id : nextId)}" ${p ? 'readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-lg"' : 'class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"'} />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Velocidad</label>
-            <input name="velocidad" required value="${p ? p.velocidad : ''}" placeholder="Ej: 150 Mbps" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="velocidad" required value="${escaparHtml(p ? p.velocidad : '')}" placeholder="Ej: 150 Mbps" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Nombre del Plan</label>
-            <input name="nombre" required value="${p ? p.nombre : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="nombre" required value="${escaparHtml(p ? p.nombre : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Precio Mensual ($)</label>
-            <input name="precio" type="number" step="0.01" min="1" required value="${p ? p.precio : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="precio" type="number" step="0.01" min="1" required value="${escaparHtml(p ? p.precio : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Descripción</label>
-          <textarea name="descripcion" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">${p ? p.descripcion : ''}</textarea>
+          <textarea name="descripcion" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">${escaparHtml(p ? p.descripcion : '')}</textarea>
         </div>
       `, (fd) => {
         const rec = {
@@ -170,27 +170,27 @@
       const e = existingId ? state.equipos.find(x => x.id === existingId) : null;
       const nextId = 'EQ-' + String(state.equipos.length + 1).padStart(3, '0');
       const ctrOptions = `<option value="Sin asignar">Sin asignar</option>` + state.clientes.map(c =>
-        `<option value="${c.contrato}" ${e && e.contrato === c.contrato ? 'selected' : ''}>${c.contrato} (${c.nombre})</option>`
+        `<option value="${escaparHtml(c.contrato)}" ${e && e.contrato === c.contrato ? 'selected' : ''}>${escaparHtml(c.contrato)} (${escaparHtml(c.nombre)})</option>`
       ).join('');
       openModal(e ? 'Editar Equipo' : 'Registrar Equipo CPE/ONT', `
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Código Equipo</label>
-            <input name="id" required value="${e ? e.id : nextId}" ${e ? 'readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-lg"' : 'class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"'} />
+            <input name="id" required value="${escaparHtml(e ? e.id : nextId)}" ${e ? 'readonly class="w-full px-3 py-2 text-sm border border-slate-200 bg-slate-100 rounded-lg"' : 'class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"'} />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Tipo</label>
-            <input name="tipo" required value="${e ? e.tipo : 'ONT Fibra'}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="tipo" required value="${escaparHtml(e ? e.tipo : 'ONT Fibra')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Marca y Modelo</label>
-            <input name="marcaModelo" required value="${e ? e.marcaModelo : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="marcaModelo" required value="${escaparHtml(e ? e.marcaModelo : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Número de Serie</label>
-            <input name="serie" required value="${e ? e.serie : ''}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input name="serie" required value="${escaparHtml(e ? e.serie : '')}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -234,7 +234,7 @@
       const nextId = 'FAC-2026-' + (101 + state.facturas.length);
       const clientOpts = state.clientes.map(c => {
         const p = state.planes.find(x => x.id === c.planId);
-        return `<option value="${c.id}" data-val="${p ? p.precio : 25}">${c.nombre} (${c.contrato}) — $${p ? p.precio.toFixed(2) : '25.00'}</option>`;
+        return `<option value="${escaparHtml(c.id)}" data-val="${escaparHtml(p ? p.precio : 25)}">${escaparHtml(c.nombre)} (${escaparHtml(c.contrato)}) — $${p ? p.precio.toFixed(2) : '25.00'}</option>`;
       }).join('');
       openModal('Emitir Nueva Factura', `
         <div>
@@ -287,8 +287,8 @@
       const nextPay = 'PAG-2026-' + String(51 + state.pagos.length).padStart(3, '0');
       openModal(`Registrar Pago — ${f.id}`, `
         <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs space-y-1">
-          <p><span class="font-semibold">Cliente:</span> ${getClientName(f.clienteId)}</p>
-          <p><span class="font-semibold">Contrato:</span> ${f.contrato}</p>
+          <p><span class="font-semibold">Cliente:</span> ${escaparHtml(getClientName(f.clienteId))}</p>
+          <p><span class="font-semibold">Contrato:</span> ${escaparHtml(f.contrato)}</p>
           <p><span class="font-semibold">Monto a pagar:</span> $${Number(f.valor).toFixed(2)}</p>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -329,7 +329,7 @@
     /** Módulo 4: registra una solicitud de soporte técnico en estado «Abierto». */
     function openTicketModal() {
       const nextId = 'SOP-' + String(state.tickets.length + 1).padStart(3, '0');
-      const clientOpts = state.clientes.map(c => `<option value="${c.id}">${c.nombre} (${c.contrato})</option>`).join('');
+      const clientOpts = state.clientes.map(c => `<option value="${escaparHtml(c.id)}">${escaparHtml(c.nombre)} (${escaparHtml(c.contrato)})</option>`).join('');
       openModal('Nueva Solicitud de Soporte Técnico', `
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -445,19 +445,19 @@
       const cuerpoDefault = `Hola,\n\nTe comparto el reporte PDF recién descargado (${pdfFilename}) del Sistema de Gestión de Clientes, Planes y Facturación para ISP.\n\nPor favor revisa el archivo adjunto.\n\nSaludos,\n${currentUser ? currentUser.nombre : 'ISP Manager'}`;
       openModal('Enviar reporte PDF por correo', `
         <div class="p-3 bg-sky-50 border border-sky-200 rounded-lg text-xs text-sky-900">
-          El archivo <strong>${pdfFilename}</strong> ya se descargó en tu equipo. Indica el destinatario para abrir tu correo listo para adjuntarlo y enviarlo.
+          El archivo <strong>${escaparHtml(pdfFilename)}</strong> ya se descargó en tu equipo. Indica el destinatario para abrir tu correo listo para adjuntarlo y enviarlo.
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Correo del destinatario</label>
-          <input name="to" type="email" required value="${CONTACTO.correo}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="destinatario@correo.com" />
+          <input name="to" type="email" required value="${escaparHtml(CONTACTO.correo)}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" placeholder="destinatario@correo.com" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Asunto</label>
-          <input name="subject" required value="${asuntoDefault}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          <input name="subject" required value="${escaparHtml(asuntoDefault)}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Mensaje</label>
-          <textarea name="body" rows="4" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">${cuerpoDefault}</textarea>
+          <textarea name="body" rows="4" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">${escaparHtml(cuerpoDefault)}</textarea>
         </div>
       `, (fd) => {
         const to = encodeURIComponent(fd.get('to').trim());
