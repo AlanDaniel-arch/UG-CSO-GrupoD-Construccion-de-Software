@@ -1,4 +1,4 @@
-// Archivo:   Servicios/ClienteServicio.cs
+// Archivo:   Servicios/ClienteService.cs
 // Propósito: Reglas de negocio del Módulo 1 (clientes y contratos), separadas del acceso a datos (SRP y DIP).
 // Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 // Autoría:   la secuencia «validar → registrar → traducir el duplicado» viene del GestionISPService de
@@ -14,13 +14,13 @@ namespace SistemaGestionISP.Servicios
     /// Servicio de clientes (RF-04, RF-05). Valida antes de persistir (prevención de fallos) y
     /// delega el SQL al repositorio, del que solo conoce la interfaz.
     /// </summary>
-    public class ClienteServicio
+    public class ClienteService
     {
         private readonly IClienteRepositorio clientes;
 
         /// <summary>Recibe el repositorio por constructor (inyección de dependencias).</summary>
         /// <param name="clientes">Repositorio de clientes.</param>
-        public ClienteServicio(IClienteRepositorio clientes)
+        public ClienteService(IClienteRepositorio clientes)
         {
             this.clientes = clientes ?? throw new ArgumentNullException(nameof(clientes));
         }

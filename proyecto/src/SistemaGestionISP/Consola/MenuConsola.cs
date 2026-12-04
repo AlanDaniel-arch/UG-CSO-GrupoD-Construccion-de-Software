@@ -1,65 +1,79 @@
 // Archivo:   Consola/MenuConsola.cs
-// Propósito: Menú de la consola de verificación: interacción con el usuario y captura de excepciones por niveles.
+// Propósito: Menú de la consola de verificación: coordina las opciones y captura las excepciones por niveles.
 // Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 // Autoría:   la cadena de catch por niveles (validación → duplicado → no encontrado → sin conexión →
 //            IspException → Exception) viene del Program.cs de Jefferson Olvera (rama
-//            jefferson/u1-s6-tolerancia-fallos), ampliada con el inicio de sesión y el log.
+//            jefferson/u1-s6-tolerancia-fallos), ampliada con el inicio de sesión, las reglas de negocio y el log.
 
-using System.Text;
 using SistemaGestionISP.Excepciones;
 using SistemaGestionISP.Infraestructura;
 using SistemaGestionISP.Models;
-using SistemaGestionISP.Repositories;
 using SistemaGestionISP.Servicios;
+using static SistemaGestionISP.Consola.EntradaConsola;
 
 namespace SistemaGestionISP.Consola
 {
     /// <summary>
-    /// Consola de verificación de la capa de negocio y datos, mientras se construye la aplicación
-    /// ASP.NET Core MVC (V2 §6.2). Solo interactúa con el usuario: las reglas están en los servicios
-    /// y el SQL en los repositorios. Ninguna excepción cierra la aplicación: cada una se captura en el
-    /// nivel que sabe qué decirle al usuario y su detalle técnico queda en el log (V2 §9).
+    /// Consola de verificación de las capas de negocio y datos, mientras se construye la aplicación
+    /// ASP.NET Core MVC (V2 §6.2). Solo habla con servicios: las reglas están en <c>Servicios/</c> y el SQL
+    /// en <c>Repositories/</c>. Ninguna excepción cierra la aplicación: cada una se captura en el nivel
+    /// que sabe qué decirle al usuario y su detalle técnico queda en el log (V2 §9).
     /// </summary>
     public class MenuConsola
     {
         /// <summary>Opciones del menú. Los valores coinciden con los números que se muestran.</summary>
         private enum OpcionMenu
         {
-            Invalida = -1,
-            Salir = 0,
-            RegistrarCliente = 1,      // RF-04
-            ListarClientes = 2,        // RF-05
-            ConsultarPlanes = 3,       // RF-09 (consulta)
-            VerServicios = 4,          // RF-19
-            CambiarEstadoServicio = 5, // RF-20 / RN-07
-            IniciarSesion = 6,         // RF-01 / RNF-05 (foro S6)
-            DesbloquearCuenta = 7,     // solo Administrador
-            CerrarSesion = 8           // RF-03
+            Invalida = -1, Salir = 0,
+            RegistrarCliente = 1, ListarClientes = 2, ConsultarPlanes = 3, VerServicios = 4, CambiarEstadoServicio = 5,
+            IniciarSesion = 6, DesbloquearCuenta = 7, CerrarSesion = 8,
+            VerFacturas = 9, EmitirFactura = 10, RegistrarPago = 11, HistorialPagos = 12,
+            VerEquipos = 13, RegistrarEquipo = 14,
+            VerSolicitudes = 15, RegistrarSolicitud = 16, AvanzarSolicitud = 17
         }
 
-        private const char MarcaBom = (char)0xFEFF;
-
         private readonly AuthService auth;
-        private readonly ClienteServicio clientes;
-        private readonly IPlanRepositorio planes;
-        private readonly IServicioRepositorio servicios;
+        private readonly ClienteService clientes;
+        private readonly CatalogoService catalogo;
+        private readonly FacturaService facturas;
+        private readonly EquipoService equipos;
+        private readonly SoporteService soporte;
         private readonly IRegistroErrores registro;
+        private readonly Dictionary<OpcionMenu, Action> acciones;
         private Usuario? sesion;
 
         /// <summary>Recibe todas sus dependencias por constructor (la raíz de composición es Program).</summary>
         /// <param name="auth">Servicio de autenticación.</param>
-        /// <param name="clientes">Servicio de clientes.</param>
-        /// <param name="planes">Repositorio de planes.</param>
-        /// <param name="servicios">Repositorio de servicios.</param>
+        /// <param name="clientes">Servicio de clientes (M1).</param>
+        /// <param name="catalogo">Planes (M2) y estado del servicio (M4).</param>
+        /// <param name="facturas">Servicio de facturación (M3).</param>
+        /// <param name="equipos">Servicio de equipos (M2).</param>
+        /// <param name="soporte">Servicio de soporte técnico (M4).</param>
         /// <param name="registro">Registro de eventos y errores.</param>
-        public MenuConsola(AuthService auth, ClienteServicio clientes, IPlanRepositorio planes,
-            IServicioRepositorio servicios, IRegistroErrores registro)
+        public MenuConsola(AuthService auth, ClienteService clientes, CatalogoService catalogo, FacturaService facturas,
+            EquipoService equipos, SoporteService soporte, IRegistroErrores registro)
         {
             this.auth = auth;
             this.clientes = clientes;
-            this.planes = planes;
-            this.servicios = servicios;
+            this.catalogo = catalogo;
+            this.facturas = facturas;
+            this.equipos = equipos;
+            this.soporte = soporte;
             this.registro = registro;
+            // Tabla de despacho: reemplaza un switch largo (Replace Conditional with Polymorphism, Fowler).
+            acciones = new()
+            {
+                [OpcionMenu.RegistrarCliente] = RegistrarCliente, [OpcionMenu.ListarClientes] = ListarClientes,
+                [OpcionMenu.ConsultarPlanes] = MostrarPlanes, [OpcionMenu.VerServicios] = MostrarServicios,
+                [OpcionMenu.CambiarEstadoServicio] = CambiarEstadoServicio, [OpcionMenu.IniciarSesion] = IniciarSesion,
+                [OpcionMenu.DesbloquearCuenta] = DesbloquearCuenta, [OpcionMenu.CerrarSesion] = CerrarSesion,
+                [OpcionMenu.VerFacturas] = VerFacturas, [OpcionMenu.EmitirFactura] = EmitirFactura,
+                [OpcionMenu.RegistrarPago] = RegistrarPago, [OpcionMenu.HistorialPagos] = HistorialPagos,
+                [OpcionMenu.VerEquipos] = VerEquipos, [OpcionMenu.RegistrarEquipo] = RegistrarEquipo,
+                [OpcionMenu.VerSolicitudes] = VerSolicitudes, [OpcionMenu.RegistrarSolicitud] = RegistrarSolicitud,
+                [OpcionMenu.AvanzarSolicitud] = AvanzarSolicitud,
+                [OpcionMenu.Salir] = () => { }
+            };
         }
 
         /// <summary>Bucle principal: muestra el menú y ejecuta opciones hasta que el usuario sale.</summary>
@@ -69,7 +83,9 @@ namespace SistemaGestionISP.Consola
             do
             {
                 MostrarMenu();
-                opcion = LeerOpcion();
+                int? leida = LineaDeOpcion();
+                opcion = leida is null ? OpcionMenu.Salir
+                    : Enum.IsDefined(typeof(OpcionMenu), leida.Value) ? (OpcionMenu)leida.Value : OpcionMenu.Invalida;
                 EjecutarConCaptura(opcion);
                 if (opcion != OpcionMenu.Salir)
                 {
@@ -79,14 +95,15 @@ namespace SistemaGestionISP.Consola
         }
 
         /// <summary>
-        /// Captura por niveles: primero los errores del dominio que el usuario puede corregir, luego
-        /// los del entorno y al final cualquier fallo no previsto. Ninguno queda silenciado.
+        /// Captura por niveles: primero los errores del dominio que el usuario puede corregir, luego los
+        /// del entorno y al final cualquier fallo no previsto. Ninguno queda silenciado.
         /// </summary>
         private void EjecutarConCaptura(OpcionMenu opcion)
         {
             try
             {
-                Despachar(opcion);
+                if (acciones.TryGetValue(opcion, out var accion)) accion();
+                else Console.WriteLine("\n[AVISO] Opción no válida. Elija un número del menú.");
             }
             catch (ValidacionException ex)
             {
@@ -96,9 +113,17 @@ namespace SistemaGestionISP.Consola
             {
                 Console.WriteLine($"\n[DUPLICADO] {ex.Message}");
             }
+            catch (RegistroDuplicadoException ex)
+            {
+                Console.WriteLine($"\n[DUPLICADO] {ex.Message}");
+            }
             catch (RegistroNoEncontradoException ex)
             {
                 Console.WriteLine($"\n[NO ENCONTRADO] {ex.Message}");
+            }
+            catch (ReglaNegocioException ex)
+            {
+                Console.WriteLine($"\n[REGLA DE NEGOCIO] {ex.Message}");
             }
             catch (AccesoDenegadoException ex)
             {
@@ -124,38 +149,22 @@ namespace SistemaGestionISP.Consola
             }
         }
 
-        private void Despachar(OpcionMenu opcion)
-        {
-            switch (opcion)
-            {
-                case OpcionMenu.RegistrarCliente: RegistrarCliente(); break;
-                case OpcionMenu.ListarClientes: ListarClientes(); break;
-                case OpcionMenu.ConsultarPlanes: MostrarPlanes(); break;
-                case OpcionMenu.VerServicios: MostrarServicios(); break;
-                case OpcionMenu.CambiarEstadoServicio: CambiarEstadoServicio(); break;
-                case OpcionMenu.IniciarSesion: IniciarSesion(); break;
-                case OpcionMenu.DesbloquearCuenta: DesbloquearCuenta(); break;
-                case OpcionMenu.CerrarSesion: CerrarSesion(); break;
-                case OpcionMenu.Salir: break;
-                default: Console.WriteLine("\n[AVISO] Opción no válida. Elija un número del menú."); break;
-            }
-        }
-
+        // ------------------------------------------------------------------ acceso
         /// <summary>
-        /// RF-01 y foro de la semana 6: inicio de sesión con las tres excepciones propias. Según la
-        /// decisión de seguridad del V2 §9.3, el usuario inexistente y la contraseña incorrecta muestran
-        /// el mismo mensaje (no se revela qué cuentas existen); la excepción concreta queda en el log.
-        /// La cuenta bloqueada sí se informa, porque el usuario debe pedir el desbloqueo.
+        /// RF-01 y foro de la semana 6: inicio de sesión con las tres excepciones propias. Según la decisión
+        /// de seguridad del V2 §9.3, el usuario inexistente y la contraseña incorrecta muestran el mismo
+        /// mensaje (no se revela qué cuentas existen); la excepción concreta queda en el log. La cuenta
+        /// bloqueada sí se informa, porque el usuario debe pedir el desbloqueo.
         /// </summary>
         private void IniciarSesion()
         {
-            string usuario = LeerTexto("\nUsuario: ");
-            string clave = LeerClave("Contraseña: ");
+            string usuario = Texto("\nUsuario: ");
+            string clave = Clave("Contraseña: ");
             try
             {
                 sesion = auth.Autenticar(usuario, clave);
-                registro.Informacion($"Ingreso correcto de '{sesion.NombreUsuario}' ({sesion.Rol})");
-                Console.WriteLine($"\n[OK] Bienvenido, {sesion.NombreCompleto} ({sesion.Rol}).");
+                registro.Informacion($"Ingreso correcto de '{sesion.NombreUsuario}' ({sesion.Rol.ABaseDeDatos()})");
+                Console.WriteLine($"\n[OK] Bienvenido, {sesion.NombreCompleto} ({sesion.Rol.ABaseDeDatos()}).");
             }
             catch (CuentaBloqueadaException ex)
             {
@@ -173,7 +182,7 @@ namespace SistemaGestionISP.Consola
         private void DesbloquearCuenta()
         {
             var actual = ExigirSesion();
-            string cuenta = LeerTexto("\nCuenta a desbloquear: ");
+            string cuenta = Texto("\nCuenta a desbloquear: ");
             auth.Desbloquear(actual, cuenta);
             registro.Informacion($"'{actual.NombreUsuario}' desbloqueó la cuenta '{cuenta}'");
             Console.WriteLine($"\n[OK] La cuenta '{cuenta}' quedó desbloqueada y su contador en cero.");
@@ -186,25 +195,21 @@ namespace SistemaGestionISP.Consola
             sesion = null;
         }
 
+        // ------------------------------------------------------------------ M1 y M4 (servicio)
         /// <summary>RF-04: pide los datos del cliente y el plan, y registra el cliente con su contrato.</summary>
         private void RegistrarCliente()
         {
-            Permisos.Exigir(ExigirSesion(), Modulo.Clientes, editar: true);
-            MostrarPlanes(exigirPermiso: false);
-
+            Exigir(Modulo.Clientes, editar: true);
+            ImprimirPlanes();
             var cliente = new Cliente
             {
-                Identificacion = LeerTexto("\nCédula o RUC: "),
-                NombresApellidos = LeerTexto("Nombres y apellidos: "),
-                Direccion = LeerTexto("Dirección de instalación: "),
-                Telefono = LeerTexto("Teléfono (solo dígitos): "),
-                Correo = LeerTexto("Correo electrónico: ")
+                Identificacion = Texto("\nCédula o RUC: "),
+                NombresApellidos = Texto("Nombres y apellidos: "),
+                Direccion = Texto("Dirección de instalación: "),
+                Telefono = Texto("Teléfono (solo dígitos): "),
+                Correo = Texto("Correo electrónico: ")
             };
-            if (!int.TryParse(LeerTexto("ID del plan contratado: "), out int idPlan))
-            {
-                throw new ValidacionException("Plan", "El ID del plan debe ser un número entero.");
-            }
-
+            int idPlan = Entero("ID del plan contratado: ", "Plan");
             string codigoContrato = clientes.Registrar(cliente, idPlan); // valida (RNF-02) y registra en una transacción
             Console.WriteLine($"\n[OK] Cliente registrado con el contrato {codigoContrato}.");
         }
@@ -212,7 +217,7 @@ namespace SistemaGestionISP.Consola
         /// <summary>RF-05: muestra los clientes con su plan y el estado de su contrato.</summary>
         private void ListarClientes()
         {
-            Permisos.Exigir(ExigirSesion(), Modulo.Clientes, editar: false);
+            Exigir(Modulo.Clientes, editar: false);
             Console.WriteLine("\n--- CLIENTES ---");
             foreach (var c in clientes.Listar())
             {
@@ -221,60 +226,156 @@ namespace SistemaGestionISP.Consola
         }
 
         /// <summary>Módulo 2: muestra el catálogo de planes de Internet.</summary>
-        private void MostrarPlanes(bool exigirPermiso = true)
+        private void MostrarPlanes()
         {
-            if (exigirPermiso)
-            {
-                Permisos.Exigir(ExigirSesion(), Modulo.PlanesEquipos, editar: false);
-            }
-            Console.WriteLine("\n--- PLANES DE INTERNET ---");
-            foreach (var p in planes.Listar())
-            {
-                Console.WriteLine($"ID: {p.IdPlan} | {p.CodigoPlan} | {p.NombrePlan} ({p.Velocidad}) - ${p.PrecioMensual} | {p.Estado}");
-            }
+            Exigir(Modulo.PlanesEquipos, editar: false);
+            ImprimirPlanes();
         }
 
         /// <summary>RF-19: muestra el estado del servicio de cada contrato.</summary>
         private void MostrarServicios()
         {
-            Permisos.Exigir(ExigirSesion(), Modulo.Soporte, editar: false);
+            Exigir(Modulo.Soporte, editar: false);
             ImprimirServicios();
         }
 
         /// <summary>RF-20: cambia el estado de un servicio y sincroniza el contrato (RN-07).</summary>
         private void CambiarEstadoServicio()
         {
-            Permisos.Exigir(ExigirSesion(), Modulo.Soporte, editar: true);
+            Exigir(Modulo.Soporte, editar: true);
             ImprimirServicios();
-
-            if (!int.TryParse(LeerTexto("\nID del servicio: "), out int idServicio))
-            {
-                throw new ValidacionException("Servicio", "El ID del servicio debe ser un número entero.");
-            }
-            EstadoServicio estado = ValidadorCliente.ValidarEstadoServicio(
-                LeerTexto("Nuevo estado (Activo / Suspendido / Pendiente): "));
-
-            if (!servicios.CambiarEstado(idServicio, estado))
-            {
-                throw new RegistroNoEncontradoException("el servicio", idServicio);
-            }
+            int idServicio = Entero("\nID del servicio: ", "Servicio");
+            EstadoServicio estado = ValidadorCliente.ValidarEstadoServicio(Texto("Nuevo estado (Activo / Suspendido / Pendiente): "));
+            catalogo.CambiarEstadoServicio(idServicio, estado);
             Console.WriteLine("\n[OK] Estado del servicio actualizado y contrato sincronizado (RN-07).");
+        }
+
+        // ------------------------------------------------------------------ M3 facturación
+        /// <summary>RF-14: lista las facturas (con el vencimiento RN-04 ya aplicado).</summary>
+        private void VerFacturas()
+        {
+            Exigir(Modulo.Facturacion, editar: false);
+            Console.WriteLine("\n--- FACTURAS ---");
+            foreach (var f in facturas.Listar())
+            {
+                Console.WriteLine($"ID: {f.IdFactura} | {f.CodigoFactura} | {f.NombreCliente} | {f.CodigoContrato} | emisión {f.FechaEmision:yyyy-MM-dd} | vence {f.FechaVencimiento:yyyy-MM-dd} | ${f.ValorTotal} | {f.Estado.ATexto()}");
+            }
+        }
+
+        /// <summary>RF-13: emite una factura Pendiente para un contrato.</summary>
+        private void EmitirFactura()
+        {
+            Exigir(Modulo.Facturacion, editar: true);
+            ImprimirServicios(); // muestra los contratos vigentes
+            int idContrato = Entero("\nID del contrato (ver «contrato ID» en la lista): ", "Contrato");
+            decimal valor = Decimal("Valor total (USD): ", "Valor");
+            DateTime emision = Fecha("Fecha de emisión AAAA-MM-DD (vacío = hoy): ", "Emisión", DateTime.Today);
+            DateTime vencimiento = Fecha("Fecha de vencimiento AAAA-MM-DD (vacío = 15 días): ", "Vencimiento", emision.AddDays(15));
+            string codigo = facturas.Emitir(idContrato, valor, emision, vencimiento);
+            Console.WriteLine($"\n[OK] Factura {codigo} emitida en estado Pendiente.");
+        }
+
+        /// <summary>RF-15 y RF-16: registra el pago total de una factura.</summary>
+        private void RegistrarPago()
+        {
+            Exigir(Modulo.Facturacion, editar: true);
+            int idFactura = Entero("\nID de la factura: ", "Factura");
+            DateTime fecha = Fecha("Fecha del pago AAAA-MM-DD (vacío = hoy): ", "Fecha de pago", DateTime.Today);
+            MetodoPago metodo = Opcion<MetodoPago>("Método (Efectivo / Transferencia / Tarjeta / Depósito): ", "Método de pago");
+            string codigo = facturas.RegistrarPago(idFactura, fecha, metodo);
+            Console.WriteLine($"\n[OK] Pago {codigo} registrado; la factura quedó Pagada.");
+        }
+
+        /// <summary>RF-17: historial de pagos.</summary>
+        private void HistorialPagos()
+        {
+            Exigir(Modulo.Facturacion, editar: false);
+            Console.WriteLine("\n--- HISTORIAL DE PAGOS ---");
+            foreach (var p in facturas.HistorialPagos())
+            {
+                Console.WriteLine($"{p.CodigoPago} | {p.CodigoFactura} | {p.NombreCliente} | {p.FechaPago:yyyy-MM-dd} | ${p.ValorPagado} | {p.Metodo.ATexto()}");
+            }
+        }
+
+        // ------------------------------------------------------------------ M2 equipos
+        /// <summary>RF-12: inventario de equipos.</summary>
+        private void VerEquipos()
+        {
+            Exigir(Modulo.PlanesEquipos, editar: false);
+            Console.WriteLine("\n--- EQUIPOS ---");
+            foreach (var e in equipos.Listar())
+            {
+                Console.WriteLine($"ID: {e.IdEquipo} | {e.CodigoEquipo} | {e.TipoEquipo} | {e.MarcaModelo} | serie {e.NumeroSerie} | {e.CodigoContrato} | {e.Estado.ATexto()}");
+            }
+        }
+
+        /// <summary>RF-11: registra un equipo (RN-03: sin contrato no puede estar Asignado).</summary>
+        private void RegistrarEquipo()
+        {
+            Exigir(Modulo.PlanesEquipos, editar: true);
+            var equipo = new Equipo
+            {
+                TipoEquipo = Texto("\nTipo (ONT, router…): "),
+                MarcaModelo = Texto("Marca y modelo: "),
+                NumeroSerie = Texto("Número de serie: "),
+                IdContrato = EnteroOpcional("ID del contrato (vacío = en bodega): ", "Contrato")
+            };
+            equipo.Estado = Opcion<EstadoEquipo>("Estado (Asignado / Disponible / En mantenimiento): ", "Estado");
+            Console.WriteLine($"\n[OK] Equipo {equipos.Registrar(equipo)} registrado.");
+        }
+
+        // ------------------------------------------------------------------ M4 soporte
+        /// <summary>RF-22: lista las solicitudes de soporte.</summary>
+        private void VerSolicitudes()
+        {
+            Exigir(Modulo.Soporte, editar: false);
+            Console.WriteLine("\n--- SOLICITUDES DE SOPORTE ---");
+            foreach (var s in soporte.Listar())
+            {
+                Console.WriteLine($"ID: {s.IdSoporte} | {s.CodigoSolicitud} | {s.NombreCliente} | {s.FechaRegistro:yyyy-MM-dd} | {s.Estado.ATexto()} | {s.Descripcion}");
+            }
+        }
+
+        /// <summary>RF-21: registra una solicitud de soporte Abierta.</summary>
+        private void RegistrarSolicitud()
+        {
+            Exigir(Modulo.Soporte, editar: true);
+            int idCliente = Entero("\nID del cliente: ", "Cliente");
+            string descripcion = Texto("Descripción del problema: ");
+            Console.WriteLine($"\n[OK] Solicitud {soporte.Registrar(idCliente, descripcion)} registrada en estado Abierto.");
+        }
+
+        /// <summary>RF-22 y RN-06: avanza una solicitud al estado siguiente.</summary>
+        private void AvanzarSolicitud()
+        {
+            Exigir(Modulo.Soporte, editar: true);
+            int idSoporte = Entero("\nID de la solicitud: ", "Solicitud");
+            Console.WriteLine($"\n[OK] La solicitud pasó a «{soporte.Avanzar(idSoporte).ATexto()}».");
+        }
+
+        // ------------------------------------------------------------------ apoyo
+        private void ImprimirPlanes()
+        {
+            Console.WriteLine("\n--- PLANES DE INTERNET ---");
+            foreach (var p in catalogo.ListarPlanes())
+            {
+                Console.WriteLine($"ID: {p.IdPlan} | {p.CodigoPlan} | {p.NombrePlan} ({p.Velocidad}) - ${p.PrecioMensual} | {p.Estado}");
+            }
         }
 
         private void ImprimirServicios()
         {
             Console.WriteLine("\n--- ESTADO DE LOS SERVICIOS ---");
-            foreach (var s in servicios.Listar())
+            foreach (var s in catalogo.ListarServicios())
             {
-                Console.WriteLine($"ID: {s.IdServicio} | {s.CodigoServicio} | {s.NombreCliente} | {s.CodigoContrato} | {s.EstadoServicio} | {s.FechaActualizacion:yyyy-MM-dd}");
+                Console.WriteLine($"ID: {s.IdServicio} | {s.CodigoServicio} | {s.NombreCliente} | contrato ID {s.IdContrato} {s.CodigoContrato} | {s.EstadoServicio} | {s.FechaActualizacion:yyyy-MM-dd}");
             }
         }
 
-        /// <summary>V2 §4.6: todo usuario debe autenticarse antes de operar el sistema.</summary>
-        private Usuario ExigirSesion()
-        {
-            return sesion ?? throw new AccesoDenegadoException("Inicie sesión primero (opción 6).");
-        }
+        /// <summary>V2 §4.6: hay que iniciar sesión, y el rol debe tener el permiso (Tabla 10, RNF-04).</summary>
+        private void Exigir(Modulo modulo, bool editar) => Permisos.Exigir(ExigirSesion(), modulo, editar);
+
+        private Usuario ExigirSesion() => sesion ?? throw new AccesoDenegadoException("Inicie sesión primero (opción 6).");
 
         /// <summary>Limpia la pantalla (solo en una consola real) y dibuja el menú principal.</summary>
         private void MostrarMenu()
@@ -286,82 +387,15 @@ namespace SistemaGestionISP.Consola
             Console.WriteLine("================================================");
             Console.WriteLine("   ISP MANAGER - GRUPO D (consola de verificación)");
             Console.WriteLine("================================================");
-            Console.WriteLine(sesion is null ? "Sesión: (ninguna)" : $"Sesión: {sesion.NombreUsuario} ({sesion.Rol})");
-            Console.WriteLine("1. [M1] Registrar cliente con contrato");
-            Console.WriteLine("2. [M1] Listar clientes");
-            Console.WriteLine("3. [M2] Consultar planes de Internet");
-            Console.WriteLine("4. [M4] Ver estado de los servicios");
-            Console.WriteLine("5. [M4] Cambiar estado de un servicio");
-            Console.WriteLine("6. Iniciar sesión");
-            Console.WriteLine("7. Desbloquear cuenta (Administrador)");
-            Console.WriteLine("8. Cerrar sesión");
-            Console.WriteLine("0. Salir");
+            Console.WriteLine(sesion is null ? "Sesión: (ninguna)" : $"Sesión: {sesion.NombreUsuario} ({sesion.Rol.ABaseDeDatos()})");
+            Console.WriteLine(" M1  1. Registrar cliente con contrato    2. Listar clientes");
+            Console.WriteLine(" M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo");
+            Console.WriteLine(" M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos");
+            Console.WriteLine(" M4  4. Ver servicios   5. Cambiar estado del servicio");
+            Console.WriteLine("    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud");
+            Console.WriteLine(" Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión");
+            Console.WriteLine("  0. Salir");
             Console.Write("\nSeleccione una opción: ");
         }
-
-        /// <summary>
-        /// Lee la opción escrita. Fin de la entrada (ejecución redirigida) equivale a Salir, para no
-        /// quedar en un bucle infinito; un texto que no es una opción devuelve Invalida.
-        /// </summary>
-        private static OpcionMenu LeerOpcion()
-        {
-            string? linea = Console.ReadLine();
-            if (linea is null)
-            {
-                return OpcionMenu.Salir;
-            }
-            bool esNumero = int.TryParse(Normalizar(linea), out int valor);
-            return esNumero && Enum.IsDefined(typeof(OpcionMenu), valor) && valor != (int)OpcionMenu.Invalida
-                ? (OpcionMenu)valor
-                : OpcionMenu.Invalida;
-        }
-
-        /// <summary>Espera una tecla (solo con teclado real; con entrada redirigida ReadKey lanzaría excepción).</summary>
-        private static void Pausar()
-        {
-            Console.WriteLine("\nPresione cualquier tecla para continuar...");
-            if (!Console.IsInputRedirected)
-            {
-                Console.ReadKey(intercept: true);
-            }
-        }
-
-        /// <summary>Muestra un mensaje y devuelve lo que el usuario escribe (nunca nulo).</summary>
-        private static string LeerTexto(string mensaje)
-        {
-            Console.Write(mensaje);
-            return Normalizar(Console.ReadLine() ?? string.Empty);
-        }
-
-        /// <summary>Lee la contraseña mostrando asteriscos; con la entrada redirigida la lee como texto.</summary>
-        private static string LeerClave(string mensaje)
-        {
-            Console.Write(mensaje);
-            if (Console.IsInputRedirected)
-            {
-                return Console.ReadLine() ?? string.Empty;
-            }
-
-            var clave = new StringBuilder();
-            ConsoleKeyInfo tecla;
-            while ((tecla = Console.ReadKey(intercept: true)).Key != ConsoleKey.Enter)
-            {
-                if (tecla.Key == ConsoleKey.Backspace && clave.Length > 0)
-                {
-                    clave.Length--;
-                    Console.Write("\b \b");
-                }
-                else if (!char.IsControl(tecla.KeyChar))
-                {
-                    clave.Append(tecla.KeyChar);
-                    Console.Write('*');
-                }
-            }
-            Console.WriteLine();
-            return clave.ToString();
-        }
-
-        /// <summary>Quita espacios y la marca BOM que algunas consolas anteponen a la entrada redirigida.</summary>
-        private static string Normalizar(string texto) => texto.Trim().Trim(MarcaBom).Trim();
     }
 }

@@ -19,6 +19,8 @@ namespace SistemaGestionISP.Models
         public string CodigoServicio { get; set; } = string.Empty;
         /// <summary>Nombres y apellidos del titular del servicio.</summary>
         public string NombreCliente { get; set; } = string.Empty;
+        /// <summary>Identificador del contrato (contratos.id_contrato), para facturar o asignar equipos.</summary>
+        public int IdContrato { get; set; }
         /// <summary>Código visible del contrato (CTR-AAAA-NNN).</summary>
         public string CodigoContrato { get; set; } = string.Empty;
         /// <summary>Estado operativo actual del servicio.</summary>
