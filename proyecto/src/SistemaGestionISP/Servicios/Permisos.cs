@@ -2,6 +2,7 @@
 // Propósito: Matriz de permisos por rol del V2 (Tabla 10), aplicada en el servidor (RF-02, RNF-04).
 // Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 
+using System.ComponentModel;
 using SistemaGestionISP.Excepciones;
 using SistemaGestionISP.Models;
 
@@ -11,13 +12,13 @@ namespace SistemaGestionISP.Servicios
     public enum Modulo
     {
         /// <summary>M1 · Clientes y Contratos.</summary>
-        Clientes,
+        [Description("Clientes y Contratos")] Clientes,
         /// <summary>M2 · Planes y Equipos.</summary>
-        PlanesEquipos,
+        [Description("Planes y Equipos")] PlanesEquipos,
         /// <summary>M3 · Facturación y Pagos.</summary>
-        Facturacion,
+        [Description("Facturación y Pagos")] Facturacion,
         /// <summary>M4 · Servicio y Soporte.</summary>
-        Soporte
+        [Description("Servicio y Soporte")] Soporte
     }
 
     /// <summary>
@@ -59,7 +60,7 @@ namespace SistemaGestionISP.Servicios
             if (!permitido)
             {
                 string accion = editar ? "modificar" : "consultar";
-                throw new AccesoDenegadoException($"El rol {usuario.Rol} no puede {accion} el módulo {modulo}.");
+                throw new AccesoDenegadoException($"El rol {usuario.Rol.ABaseDeDatos()} no puede {accion} el módulo {modulo.ATexto()}.");
             }
         }
 

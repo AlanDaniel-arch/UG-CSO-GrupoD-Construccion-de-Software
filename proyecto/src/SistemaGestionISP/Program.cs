@@ -65,11 +65,16 @@ namespace SistemaGestionISP
                 Console.WriteLine($"[AVISO] MySQL no responde (intento {intento} de {ConexionBD.MaxIntentos}); reintentando...");
             });
 
-            var usuarios = new UsuarioRepositorioMySql(conexion);
-            var auth = new AuthService(usuarios, new VerificadorClavePbkdf2());
-            var clientes = new ClienteServicio(new ClienteRepositorioMySql(conexion));
-            return new MenuConsola(auth, clientes, new PlanRepositorioMySql(conexion),
-                new ServicioRepositorioMySql(conexion), registro);
+            // Un solo repositorio implementa las dos interfaces segregadas de facturación (V2 §7.2 «I»).
+            var repositorioFacturas = new FacturaRepositorioMySql(conexion);
+            return new MenuConsola(
+                new AuthService(new UsuarioRepositorioMySql(conexion), new VerificadorClavePbkdf2()),
+                new ClienteService(new ClienteRepositorioMySql(conexion)),
+                new CatalogoService(new PlanRepositorioMySql(conexion), new ServicioRepositorioMySql(conexion)),
+                new FacturaService(repositorioFacturas, repositorioFacturas),
+                new EquipoService(new EquipoRepositorioMySql(conexion)),
+                new SoporteService(new SoporteRepositorioMySql(conexion)),
+                registro);
         }
 
         /// <summary>Imprime el hash PBKDF2 de la contraseña recibida (utilidad para los datos iniciales).</summary>

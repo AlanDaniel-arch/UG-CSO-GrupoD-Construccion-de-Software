@@ -29,7 +29,7 @@ namespace SistemaGestionISP.Repositories
             using var conn = db.AbrirConexion(); // reintentos + tiempo límite (tolerancia a fallos)
 
             using var cmd = AyudanteSql.Crear(conn, null,
-                @"SELECT s.id_servicio, s.codigo_servicio, c.nombres_apellidos, ct.codigo_contrato,
+                @"SELECT s.id_servicio, s.codigo_servicio, c.nombres_apellidos, s.id_contrato, ct.codigo_contrato,
                          s.estado_servicio, s.fecha_actualizacion
                   FROM servicios s
                   JOIN clientes c ON c.id_cliente = s.id_cliente
@@ -44,6 +44,7 @@ namespace SistemaGestionISP.Repositories
                     IdServicio = lector.GetInt32("id_servicio"),
                     CodigoServicio = lector.LeerTexto("codigo_servicio"),
                     NombreCliente = lector.LeerTexto("nombres_apellidos"),
+                    IdContrato = lector.GetInt32("id_contrato"),
                     CodigoContrato = lector.LeerTexto("codigo_contrato"),
                     EstadoServicio = Enum.Parse<EstadoServicio>(lector.GetString("estado_servicio")),
                     FechaActualizacion = lector.GetDateTime("fecha_actualizacion")
