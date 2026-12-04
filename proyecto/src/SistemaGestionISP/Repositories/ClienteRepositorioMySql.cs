@@ -1,3 +1,7 @@
+// Archivo:   Repositories/ClienteRepositorioMySql.cs
+// Propósito: Implementación MySQL del repositorio de clientes: registro transaccional cliente + contrato + servicio.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System;
 using System.Collections.Generic;
 using MySql.Data.MySqlClient;
@@ -43,7 +47,8 @@ namespace SistemaGestionISP.Repositories
 
             // 2. Contrato. El código definitivo (CTR-AAAA-NNN) se deriva del identificador
             //    autoincremental, para que nunca se repita (a diferencia de «length + 1», V2 §7.3).
-            //    Mientras tanto se usa un código temporal único.
+            //    Mientras tanto se usa un código temporal único. GREATEST evita que LPAD trunque
+            //    los identificadores de 4 o más cifras (LPAD(1000, 3) devolvería «100»).
             long idContrato;
             using (var cmd = AyudanteSql.Crear(conn, tx,
                 @"INSERT INTO contratos (codigo_contrato, id_cliente, id_plan, fecha_inicio, estado_contrato)
@@ -59,7 +64,7 @@ namespace SistemaGestionISP.Repositories
 
             using (var cmd = AyudanteSql.Crear(conn, tx,
                 @"UPDATE contratos
-                  SET codigo_contrato = CONCAT('CTR-', YEAR(fecha_inicio), '-', LPAD(id_contrato, 3, '0'))
+                  SET codigo_contrato = CONCAT('CTR-', YEAR(fecha_inicio), '-', LPAD(id_contrato, GREATEST(3, CHAR_LENGTH(id_contrato)), '0'))
                   WHERE id_contrato = @id",
                 ("@id", idContrato)))
             {
@@ -81,7 +86,7 @@ namespace SistemaGestionISP.Repositories
             }
 
             using (var cmd = AyudanteSql.Crear(conn, tx,
-                "UPDATE servicios SET codigo_servicio = CONCAT('SRV-', LPAD(id_servicio, 3, '0')) WHERE id_servicio = @id",
+                "UPDATE servicios SET codigo_servicio = CONCAT('SRV-', LPAD(id_servicio, GREATEST(3, CHAR_LENGTH(id_servicio)), '0')) WHERE id_servicio = @id",
                 ("@id", idServicio)))
             {
                 cmd.ExecuteNonQuery();
