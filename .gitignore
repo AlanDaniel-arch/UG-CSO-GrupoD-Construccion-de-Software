@@ -50,3 +50,6 @@ Thumbs.db
 desktop.ini
 ~$*
 *.tmp
+
+# --- Salida de dotnet publish (CI y pruebas locales)
+publicacion-web/

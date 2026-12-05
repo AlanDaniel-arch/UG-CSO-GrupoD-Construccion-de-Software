@@ -1,0 +1,61 @@
+@* Archivo: Views/Shared/_Layout.cshtml · Propósito: diseño común: barra con los módulos del rol (RF-02), usuario y cierre de sesión (RF-03). *@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · ISP Manager</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-isp mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-semibold" asp-controller="Inicio" asp-action="Index">ISP Manager</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                            aria-controls="menu-principal" aria-expanded="false" aria-label="Mostrar el menú">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="menu-principal">
+                        <ul class="navbar-nav me-auto">
+                            @foreach (var entrada in Navegacion.Visibles(User))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="@entrada.Controlador" asp-action="Index">@entrada.Texto</a>
+                                </li>
+                            }
+                            @if (User.IsInRole(nameof(RolUsuario.Administrador)))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Cuenta" asp-action="Desbloquear">Desbloquear cuentas</a>
+                                </li>
+                            }
+                        </ul>
+                        <span class="navbar-text text-white-50 me-3" id="usuario-sesion">
+                            @User.NombreParaMostrar() · <span class="badge text-bg-light">@User.Rol()?.ABaseDeDatos()</span>
+                        </span>
+                        <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-light btn-sm" id="btn-salir">Cerrar sesión</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+    <div class="container pb-5">
+        <main role="main">
+            <partial name="_Mensajes" />
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="border-top bg-white py-3 text-muted small">
+        <div class="container">ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil</div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

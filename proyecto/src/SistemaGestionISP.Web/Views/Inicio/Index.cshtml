@@ -1,0 +1,25 @@
+@* Archivo: Views/Inicio/Index.cshtml · Propósito: inicio con los módulos visibles para el rol (RF-02). *@
+@{
+    ViewData["Title"] = "Inicio";
+    var rol = User.Rol();
+}
+<h1 class="h3 mb-1">Bienvenido, @User.NombreParaMostrar()</h1>
+<p class="text-muted">Rol: <strong id="rol-actual">@rol?.ABaseDeDatos()</strong></p>
+
+<div class="row g-3" id="modulos-del-rol">
+    @foreach (var modulo in Enum.GetValues<Modulo>().Where(m => User.PuedeVer(m)))
+    {
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h6">@modulo.ATexto()</h2>
+                    <p class="small text-muted mb-2">@(User.PuedeEditar(modulo) ? "Consulta y edición" : "Solo consulta")</p>
+                    @foreach (var entrada in Navegacion.Visibles(User).Where(e => e.Modulo == modulo))
+                    {
+                        <a class="btn btn-sm btn-outline-primary me-1 mb-1" asp-controller="@entrada.Controlador" asp-action="Index">@entrada.Texto</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
