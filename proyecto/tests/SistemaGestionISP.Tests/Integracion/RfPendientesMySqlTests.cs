@@ -28,7 +28,7 @@ namespace SistemaGestionISP.Tests.Integracion
         /// <summary>Registra un cliente nuevo con una cédula válida que no se repite entre pruebas.</summary>
         private (int IdCliente, int IdContrato) NuevoCliente(string nombre)
         {
-            string cedula = CedulaUnica();
+            string cedula = DatosUnicos.Cedula();
             Clientes().Registrar(new Cliente
             {
                 Identificacion = cedula,
@@ -40,21 +40,6 @@ namespace SistemaGestionISP.Tests.Integracion
             int idCliente = Convert.ToInt32(bd.Escalar("SELECT id_cliente FROM clientes WHERE identificacion = @i", ("@i", cedula)));
             int idContrato = Convert.ToInt32(bd.Escalar("SELECT id_contrato FROM contratos WHERE id_cliente = @c", ("@c", idCliente)));
             return (idCliente, idContrato);
-        }
-
-        private static int secuencia = 100;
-
-        /// <summary>Cédula de Guayas (09) con dígito verificador módulo 10 válido.</summary>
-        private static string CedulaUnica()
-        {
-            string baseNueve = "09" + Interlocked.Increment(ref secuencia).ToString("0000000");
-            int suma = 0;
-            for (int i = 0; i < 9; i++)
-            {
-                int v = (baseNueve[i] - '0') * (i % 2 == 0 ? 2 : 1);
-                suma += v > 9 ? v - 9 : v;
-            }
-            return baseNueve + ((10 - suma % 10) % 10);
         }
 
         [HechoIntegracion]
@@ -110,7 +95,7 @@ namespace SistemaGestionISP.Tests.Integracion
         [HechoIntegracion]
         public void Rf09Rf10_RegistrarEditarYAlternarPlan()
         {
-            string codigo = "PLN-" + (900 + Interlocked.Increment(ref secuencia) % 99);
+            string codigo = "PLN-" + (900 + DatosUnicos.Siguiente() % 99);
             int id = Catalogo().RegistrarPlan(new PlanInternet
             {
                 CodigoPlan = codigo, NombrePlan = "Plan Integración", Velocidad = "300 Mbps", PrecioMensual = 30.10m, Descripcion = "QA"

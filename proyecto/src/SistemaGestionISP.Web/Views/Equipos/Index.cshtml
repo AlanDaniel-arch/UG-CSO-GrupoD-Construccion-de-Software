@@ -1,0 +1,43 @@
+@* Archivo: Views/Equipos/Index.cshtml · Propósito: inventario de equipos con su contrato y estado (RF-12). *@
+@model List<Equipo>
+@{
+    ViewData["Title"] = "Equipos";
+    bool editar = User.PuedeEditar(Modulo.PlanesEquipos);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Equipos CPE/ONT</h1>
+    @if (editar)
+    {
+        <a class="btn btn-primary" asp-action="Crear" id="btn-nuevo-equipo">Registrar equipo</a>
+    }
+</div>
+<div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table mb-0" id="tabla-equipos">
+        <thead class="table-light">
+            <tr><th>Código</th><th>Tipo</th><th>Marca y modelo</th><th>Serie</th><th>Contrato</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="7" class="text-center text-muted py-4">No hay equipos registrados.</td></tr>
+            }
+            @foreach (var e in Model)
+            {
+                <tr>
+                    <td>@e.CodigoEquipo</td>
+                    <td>@e.TipoEquipo</td>
+                    <td>@e.MarcaModelo</td>
+                    <td>@e.NumeroSerie</td>
+                    <td>@(string.IsNullOrEmpty(e.CodigoContrato) ? "En bodega" : e.CodigoContrato)</td>
+                    <td>@e.Estado.ATexto()</td>
+                    <td>
+                        @if (editar)
+                        {
+                            <a class="btn btn-sm btn-outline-primary" asp-action="CambiarEstado" asp-route-id="@e.IdEquipo">Cambiar estado</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

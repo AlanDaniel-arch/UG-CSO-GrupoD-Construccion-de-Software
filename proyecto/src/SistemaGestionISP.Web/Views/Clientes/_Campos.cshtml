@@ -1,0 +1,30 @@
+@* Archivo: Views/Clientes/_Campos.cshtml · Propósito: campos comunes del formulario de cliente (alta y edición). *@
+@model ClienteFormViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Identificacion" class="form-label"></label>
+        <input asp-for="Identificacion" class="form-control" inputmode="numeric" maxlength="13" />
+        <span asp-validation-for="Identificacion" class="text-danger small"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="NombresApellidos" class="form-label"></label>
+        <input asp-for="NombresApellidos" class="form-control" maxlength="150" />
+        <span asp-validation-for="NombresApellidos" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Direccion" class="form-label"></label>
+        <input asp-for="Direccion" class="form-control" maxlength="255" />
+        <span asp-validation-for="Direccion" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" inputmode="tel" maxlength="15" />
+        <span asp-validation-for="Telefono" class="text-danger small"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="Correo" class="form-label"></label>
+        <input asp-for="Correo" class="form-control" maxlength="120" />
+        <span asp-validation-for="Correo" class="text-danger small"></span>
+    </div>
+</div>

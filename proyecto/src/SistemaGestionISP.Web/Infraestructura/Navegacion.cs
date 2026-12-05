@@ -21,7 +21,12 @@ namespace SistemaGestionISP.Web.Infraestructura
     public static class Navegacion
     {
         /// <summary>Todas las entradas, en el orden del V2 (M1 → M4).</summary>
-        public static IReadOnlyList<EntradaMenu> Entradas { get; } = new List<EntradaMenu>();
+        public static IReadOnlyList<EntradaMenu> Entradas { get; } = new List<EntradaMenu>
+        {
+            new(Modulo.Clientes, "Clientes", "Clientes", "Registrar, buscar y editar clientes y sus contratos (RF-04 a RF-08)."),
+            new(Modulo.PlanesEquipos, "Planes", "Planes", "Catálogo de planes: alta, edición y estado (RF-09, RF-10)."),
+            new(Modulo.PlanesEquipos, "Equipos", "Equipos", "Inventario de equipos y su asignación (RF-11, RF-12)."),
+        };
 
         /// <summary>Entradas que el usuario de la sesión puede ver.</summary>
         /// <param name="usuario">Usuario de la petición.</param>
