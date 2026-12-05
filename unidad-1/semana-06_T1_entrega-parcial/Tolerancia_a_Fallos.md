@@ -35,7 +35,7 @@ ISP Manager aplica las tres:
 |---|---|
 | **Falla que controla** | Errores del dominio que deben distinguirse de los fallos técnicos: usuario inexistente, contraseña incorrecta, cuenta bloqueada, cliente duplicado (RN-01), registro inexistente, acceso denegado, base de datos no disponible |
 | **Dónde** | [`Excepciones/`](../../proyecto/src/SistemaGestionISP/Excepciones): raíz `IspException`; `AutenticacionException` (abstracta) con `UsuarioNoExistenteException`, `ContrasenaIncorrectaException` y `CuentaBloqueadaException`; además `ValidacionException`, `ClienteDuplicadoException`, `RegistroNoEncontradoException`, `AccesoDenegadoException` y `ConexionBDException` |
-| **Cómo se activa** | Las lanzan los servicios (`AuthService`, `ClienteServicio`, `Permisos`) y los repositorios. Los repositorios traducen los errores de MySQL: 1062 → `ClienteDuplicadoException`; 1452 → `RegistroNoEncontradoException` |
+| **Cómo se activa** | Las lanzan los servicios (`AuthService`, `ClienteService`, `Permisos`) y los repositorios. Los repositorios traducen los errores de MySQL: 1062 → `ClienteDuplicadoException`; 1452 → `RegistroNoEncontradoException` |
 | **Diseño** | Una clase por archivo, con constructores estándar (vacío, mensaje, mensaje + excepción interna) y propiedades de contexto (`IntentosRestantes`, `Identificacion`, `Campo`, `Intentos`…). Los nombres siguen el V2 §9.3 |
 | **Verificación** | Consola: [`01_consola_login_y_excepciones.txt`](../../evidencias/tolerancia-fallos/01_consola_login_y_excepciones.txt) y log [`02_log_consola_login.txt`](../../evidencias/tolerancia-fallos/02_log_consola_login.txt) |
 
@@ -46,7 +46,7 @@ ISP Manager aplica las tres:
 | **Falla que controla** | Datos incompletos o inválidos que llegarían a la base de datos (RNF-02) |
 | **Dónde** | [`Servicios/ValidadorCliente.cs`](../../proyecto/src/SistemaGestionISP/Servicios/ValidadorCliente.cs) |
 | **Reglas** | `Validar(Cliente)`: campos obligatorios y límites de longitud de las columnas; teléfono de 7 a 15 dígitos; formato de correo; fecha de registro no futura. `TryValidarIdentificacion`: cédula de 10 dígitos (provincia 01–24 o 30, tercer dígito ≤ 5, dígito verificador módulo 10) o RUC de persona natural (cédula + `001`). `ValidarEstadoServicio`: solo `Activo`, `Suspendido` o `Pendiente` |
-| **Cómo se activa** | `ClienteServicio.Registrar()` valida **antes** de abrir la conexión. Si falla, lanza `ValidacionException` con el campo a corregir y la base no se toca |
+| **Cómo se activa** | `ClienteService.Registrar()` valida **antes** de abrir la conexión. Si falla, lanza `ValidacionException` con el campo a corregir y la base no se toca |
 | **Autoría** | Algoritmo de la cédula y estructura: Jefferson Olvera. Adaptado al modelo del V2 |
 | **Verificación** | Consola: la cédula `1234567890` se rechaza con `[DATO INVÁLIDO]` (evidencia 01) |
 
@@ -141,7 +141,7 @@ Ejecución del 03/12/2026: `dotnet test` **98/98** (90 unitarias + 8 de integrac
 | Técnica | Clase de pruebas (proyecto/tests/SistemaGestionISP.Tests) | Casos del plan |
 |---|---|---|
 | T1 Excepciones propias | `ReglasYPermisosTests.Excepciones_*`, `AuthServiceTests` | TC-TF-07, TC-AUTH-11 a TC-AUTH-18 |
-| T2 Validación defensiva | `ValidadorClienteTests`, `ClienteServicioTests.Registrar_DatoInvalido*` | TC-CLI-04, TC-CLI-05, TC-CLI-07 |
+| T2 Validación defensiva | `ValidadorClienteTests`, `ClienteServiceTests.Registrar_DatoInvalido*` | TC-CLI-04, TC-CLI-05, TC-CLI-07 |
 | T3 Reintentos y tiempo límite | `PoliticaReintentosTests`, `ConexionBDTests` (incluye un servidor inalcanzable real) | TC-TF-01 a TC-TF-05 |
 | T4 Transacción con rollback | `RepositoriosMySqlTests.RegistrarConContrato_PlanInexistente_HaceRollbackYNoDejaElCliente` (integración) | TC-INT-02 |
 | T5 Captura por niveles | Evidencias de consola 01 y 04 (la consola interactiva no tiene pruebas automatizadas) | TC-TF-M1, TC-TF-M2 |
