@@ -4,7 +4,7 @@ Hay tres baterías de pruebas, todas ejecutables con un solo comando desde la ra
 
 | Batería | Qué cubre | Comando | Resultado al 03/12/2026 |
 |---|---|---|---|
-| **Prototipo web** ([`prototipo.test.cjs`](prototipo.test.cjs)) | Inicio de sesión, permisos, **bloqueo tras 3 intentos**, persistencia, recuperación ante almacenamiento dañado o bloqueado, **escape de HTML** y formularios de los 4 módulos | `node --test proyecto/tests/` (Node.js 22+) | 26/26 aprobadas |
+| **Prototipo web** ([`prototipo.test.cjs`](prototipo.test.cjs)) | Inicio de sesión, permisos, **bloqueo tras 3 intentos**, persistencia, recuperación ante almacenamiento dañado o bloqueado, **escape de HTML** y formularios de los 4 módulos | `node --test proyecto/tests/prototipo.test.cjs` (Node.js 22+) | 26/26 aprobadas |
 | **C# unitarias** ([`SistemaGestionISP.Tests/Unitarias`](SistemaGestionISP.Tests/Unitarias)) | `AuthService` y sus 3 excepciones, hash PBKDF2, `ValidadorCliente`, servicios de los 4 módulos (RN-03 a RN-07), reintentos, conexión, permisos y log | `dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"` | 112/112 aprobadas |
 | **C# integración** ([`SistemaGestionISP.Tests/Integracion`](SistemaGestionISP.Tests/Integracion)) | Repositorios y `AuthService` contra MySQL real: transacción y **rollback**, RN-01, RN-05 (doble pago), RN-07, bloqueo persistente, equipos y soporte | `dotnet test proyecto/SistemaGestionISP.sln` con `ISP_DB_CONNECTION_PRUEBAS` definida | 14/14 aprobadas |
 

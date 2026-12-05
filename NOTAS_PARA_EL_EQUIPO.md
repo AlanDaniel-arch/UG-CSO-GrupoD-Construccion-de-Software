@@ -57,6 +57,6 @@ Partes que **solo pueden hacer las personas** (nadie puede hacerlas por ti):
 1. `git pull origin main` antes de empezar.
 2. Rama: `tunombre/tarea` (ej. `marcos/plantilla-plan-pruebas`).
 3. Comenta tu código (propósito de cada archivo y de cada método público, documento maestro §7.1) y no dejes `catch` vacíos.
-4. Antes de abrir el PR: `node --test proyecto/tests/` y `dotnet test proyecto/SistemaGestionISP.sln`.
+4. Antes de abrir el PR: `node --test proyecto/tests/prototipo.test.cjs` y `dotnet test proyecto/SistemaGestionISP.sln`.
 5. Actualiza el README de la semana (checklist y estado) en el mismo PR.
 6. Al cerrar una entrega: tag y una bitácora nueva con la tabla de avance y su cálculo.

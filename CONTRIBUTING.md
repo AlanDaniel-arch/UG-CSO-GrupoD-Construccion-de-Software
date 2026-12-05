@@ -20,7 +20,7 @@ Reglas del documento maestro (§7.1 y §10.2) aplicadas al día a día. Valen pa
 ## 3. Antes de abrir el PR
 
 ```bash
-node --test proyecto/tests/
+node --test proyecto/tests/prototipo.test.cjs
 dotnet build proyecto/SistemaGestionISP.sln
 dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"
 ```

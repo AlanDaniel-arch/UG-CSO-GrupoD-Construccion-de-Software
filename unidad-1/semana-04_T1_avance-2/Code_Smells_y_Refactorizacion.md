@@ -119,7 +119,7 @@ var siguiente = solicitud.Estado.Siguiente() ?? throw new ReglaNegocioException(
 
 ## 6. Verificación
 
-- [x] `node --test proyecto/tests/` → **26/26** (`evidencias/pruebas/03_node_test_prototipo.txt`).
+- [x] `node --test proyecto/tests/prototipo.test.cjs` → **26/26** (`evidencias/pruebas/03_node_test_prototipo.txt`).
 - [x] `dotnet build proyecto/SistemaGestionISP.sln` → **0 errores, 0 advertencias**, con documentación XML obligatoria.
 - [x] `dotnet test` → **126/126** (112 unitarias + 14 de integración contra MySQL), cobertura de líneas **69,3 %** (`evidencias/pruebas/`).
 - [x] Regresión después de la refactorización N1/N2: la misma batería completa sigue aprobada.

@@ -41,7 +41,7 @@ REEMPLAZOS = [
     ("Este mecanismo usa hoy bloques catch vacíos, que deben corregirse (sección 7.3).",
      "En la versión 3.0 los bloques catch vacíos se reemplazaron por registrarFallo(), que registra el error y avisa al usuario (§15.4)."),
     ("node --test proyecto/tests/prototipo.test.cjs. El resultado esperado es 16 pruebas aprobadas y 0 fallidas.",
-     "node --test proyecto/tests/. El resultado esperado en la versión 3.0 es 26 pruebas aprobadas y 0 fallidas."),
+     "node --test proyecto/tests/prototipo.test.cjs. El resultado esperado en la versión 3.0 es 26 pruebas aprobadas y 0 fallidas."),
     ("Estado de avance al 25 de noviembre de 2026", "Estado de avance al 03 de diciembre de 2026 (recalculado, §15.7)"),
     ("Cambio propuesto para la entrega parcial", "Cambio CC-01 (aplicado en la versión 3.0)"),
     ("Prueba unitaria por crear", "AuthServiceTests (xUnit)"),
@@ -303,7 +303,7 @@ def capitulo_15(d):
              "Base de datos: ejecutar proyecto/database/base_datos_isp.sql (es repetible: borra y recrea isp_gestion_db).",
              "Conexión: definir ISP_DB_CONNECTION, por ejemplo en PowerShell: $env:ISP_DB_CONNECTION = \"Server=localhost;Database=isp_gestion_db;Uid=USUARIO;Pwd=CLAVE;\".",
              "Compilar y ejecutar: dotnet build proyecto/SistemaGestionISP.sln y dotnet run --project proyecto/src/SistemaGestionISP; iniciar sesión con la opción 6 (perfiles de la Tabla 27).",
-             "Pruebas: node --test proyecto/tests/ y dotnet test proyecto/SistemaGestionISP.sln (las de integración necesitan ISP_DB_CONNECTION_PRUEBAS)."], numerada=True)
+             "Pruebas: node --test proyecto/tests/prototipo.test.cjs y dotnet test proyecto/SistemaGestionISP.sln (las de integración necesitan ISP_DB_CONNECTION_PRUEBAS)."], numerada=True)
 
     d.titulo("15.7  Estado de avance recalculado", 2)
     d.parrafo("Se conserva el criterio de la Tabla 32 (diseño 20 %, prototipo 30 %, pruebas 20 % e implementación 30 %). Para medir con evidencia la implementación (CC-07), el componente de 30 % se reparte entre las cuatro capas del §6.2 (vista, controlador, servicios y datos): las capas de servicios y datos están implementadas y probadas para los RF que se indican; la vista y el controlador (ASP.NET Core MVC) siguen por iniciar. Por eso: componente ASP.NET = 30 % × 2/4 capas × (RF implementados / RF del módulo).")
