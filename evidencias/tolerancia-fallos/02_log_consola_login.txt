@@ -1,0 +1,14 @@
+﻿2026-12-03 19:23:11 [INFO] Consola iniciada
+2026-12-03 19:23:11 [ADVERTENCIA] Acceso denegado a (sin sesión) | AccesoDenegadoException: Inicie sesión primero (opción 6).
+2026-12-03 19:23:11 [ADVERTENCIA] Intento de ingreso fallido para 'noexiste' | UsuarioNoExistenteException: El usuario 'noexiste' no está registrado.
+2026-12-03 19:23:11 [ADVERTENCIA] Intento de ingreso fallido para 'cajero' | ContrasenaIncorrectaException: Contraseña incorrecta. Intentos restantes: 2.
+2026-12-03 19:23:11 [ADVERTENCIA] Intento de ingreso fallido para 'cajero' | ContrasenaIncorrectaException: Contraseña incorrecta. Intentos restantes: 1.
+2026-12-03 19:23:11 [ADVERTENCIA] Ingreso rechazado: cuenta bloqueada 'cajero' | CuentaBloqueadaException: La cuenta 'cajero' está bloqueada por tres intentos fallidos.
+2026-12-03 19:23:11 [ADVERTENCIA] Ingreso rechazado: cuenta bloqueada 'cajero' | CuentaBloqueadaException: La cuenta 'cajero' está bloqueada por tres intentos fallidos.
+2026-12-03 19:23:11 [INFO] Ingreso correcto de 'tecnico' (Tecnico)
+2026-12-03 19:23:11 [ADVERTENCIA] Acceso denegado a tecnico | AccesoDenegadoException: El rol Tecnico no puede consultar el módulo Clientes.
+2026-12-03 19:23:11 [ADVERTENCIA] Acceso denegado a tecnico | AccesoDenegadoException: Solo el Administrador puede desbloquear cuentas.
+2026-12-03 19:23:11 [INFO] Ingreso correcto de 'admin' (Administrador)
+2026-12-03 19:23:11 [INFO] 'admin' desbloqueó la cuenta 'cajero'
+2026-12-03 19:23:11 [INFO] Ingreso correcto de 'cajero' (Cajero)
+2026-12-03 19:23:11 [INFO] Consola cerrada por el usuario

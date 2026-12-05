@@ -18,3 +18,6 @@ bin/
 obj/
 .vs/
 *.user
+
+# Registro de errores de la aplicación (V2 §9; puede contener nombres de usuario)
+logs/

@@ -1,10 +1,10 @@
 -- ============================================================================
 -- CC-01 · Soporte para el bloqueo de cuentas tras 3 intentos fallidos
 -- Documento maestro V2 · §6.4 «Cambio propuesto para la entrega parcial», RNF-05 y §9.3
--- ESTADO: PENDIENTE de aplicar (se aplica en la entrega parcial, semana 6).
--- Ejecutar DESPUÉS de base_datos_isp.sql y solo una vez (el ALTER falla si las
--- columnas ya existen). Cuando se apruebe, incorporar estas columnas a la
--- definición de `usuarios` en base_datos_isp.sql y borrar este archivo.
+-- ESTADO: APLICADO el 03/12/2026. Las columnas ya forman parte de la definición de
+-- `usuarios` en base_datos_isp.sql. Este archivo se conserva como registro histórico
+-- del control de cambios (V2 §10.4): NO ejecutarlo sobre una base creada con el
+-- script actual (el ALTER fallaría con «Duplicate column name»).
 -- ============================================================================
 USE isp_gestion_db;
 

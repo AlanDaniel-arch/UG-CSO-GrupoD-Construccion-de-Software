@@ -1,0 +1,63 @@
+﻿# Prueba de tolerancia: MySQL DETENIDO (mysqladmin shutdown) e intento de inicio de sesion dos veces
+# Esperado: 3 intentos con espera 0,5 s y 1 s, mensaje [SIN CONEXION] y la aplicacion sigue abierta
+# Duracion total: 16.3 s; codigo de salida: 0
+
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: [AVISO] MySQL no responde (intento 1 de 3); reintentando...
+[AVISO] MySQL no responde (intento 2 de 3); reintentando...
+[AVISO] MySQL no responde (intento 3 de 3); reintentando...
+
+[SIN CONEXIÓN] La base de datos no está disponible (se realizaron 3 intentos). Verifique que MySQL esté en ejecución. La aplicación sigue abierta: puede intentarlo de nuevo.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: [AVISO] MySQL no responde (intento 1 de 3); reintentando...
+[AVISO] MySQL no responde (intento 2 de 3); reintentando...
+[AVISO] MySQL no responde (intento 3 de 3); reintentando...
+
+[SIN CONEXIÓN] La base de datos no está disponible (se realizaron 3 intentos). Verifique que MySQL esté en ejecución. La aplicación sigue abierta: puede intentarlo de nuevo.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
