@@ -94,6 +94,13 @@ namespace SistemaGestionISP.Servicios
             return registro.RegistrarPago(idFactura, fechaPago.Date, metodo);
         }
 
+        /// <summary>Obtiene una factura (por ejemplo, para el formulario de pago).</summary>
+        /// <param name="idFactura">Identificador de la factura.</param>
+        /// <returns>La factura.</returns>
+        /// <exception cref="RegistroNoEncontradoException">La factura no existe.</exception>
+        public Factura Obtener(int idFactura) =>
+            consulta.ObtenerFactura(idFactura) ?? throw new RegistroNoEncontradoException("la factura", idFactura);
+
         /// <summary>RF-17: historial de pagos.</summary>
         /// <returns>Pagos del más reciente al más antiguo.</returns>
         public List<Pago> HistorialPagos() => consulta.HistorialPagos();

@@ -1,0 +1,31 @@
+﻿# Log de la aplicación web (logs/isp_AAAAMMDD.log) durante el recorrido de 05_recorrido_playwright.txt y 06_recorrido_mysql_detenido.txt.
+# Muestra la excepción exacta de cada intento de ingreso fallido, el bloqueo, los reintentos con MySQL detenido y el 503.
+2026-12-05 14:33:17 [ADVERTENCIA] Inicio de sesión web rechazado (2 intento(s) restante(s)) | ContrasenaIncorrectaException: Contraseña incorrecta. Intentos restantes: 2.
+2026-12-05 14:33:17 [ADVERTENCIA] Inicio de sesión web rechazado (2 intento(s) restante(s)) | ContrasenaIncorrectaException: Contraseña incorrecta. Intentos restantes: 2.
+2026-12-05 14:33:17 [ADVERTENCIA] Inicio de sesión web rechazado (1 intento(s) restante(s)) | ContrasenaIncorrectaException: Contraseña incorrecta. Intentos restantes: 1.
+2026-12-05 14:33:17 [ADVERTENCIA] Inicio de sesión web rechazado: cuenta bloqueada | CuentaBloqueadaException: La cuenta 'secretario' está bloqueada por tres intentos fallidos.
+2026-12-05 14:33:18 [INFO] Inicio de sesión web: admin (Administrador)
+2026-12-05 14:33:18 [INFO] Cuenta desbloqueada por admin: secretario
+2026-12-05 14:33:19 [INFO] Inicio de sesión web: gerente (Gerente)
+2026-12-05 14:33:20 [INFO] Inicio de sesión web: secretario (Secretario)
+2026-12-05 14:33:20 [INFO] Inicio de sesión web: cajero (Cajero)
+2026-12-05 14:33:21 [INFO] Inicio de sesión web: tecnico (Técnico)
+2026-12-05 14:33:21 [INFO] Cierre de sesión web: tecnico
+2026-12-05 14:33:46 [INFO] Inicio de sesión web: admin (Administrador)
+2026-12-05 14:34:02 [ADVERTENCIA] Intento 1 de 3 de conexión a MySQL fallido | MySqlException: Unable to connect to any of the specified MySQL hosts | causa: SocketException: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión.
+2026-12-05 14:34:05 [ADVERTENCIA] Intento 2 de 3 de conexión a MySQL fallido | MySqlException: Unable to connect to any of the specified MySQL hosts | causa: SocketException: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión.
+2026-12-05 14:34:08 [ADVERTENCIA] Intento 3 de 3 de conexión a MySQL fallido | MySqlException: Unable to connect to any of the specified MySQL hosts | causa: SocketException: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión.
+2026-12-05 14:34:08 [ERROR] Error en la web (503) · POST /Cuenta/Login · usuario anónimo · ref 0HNQJ0PR96L0U:00000004 | ConexionBDException: La base de datos no está disponible (se realizaron 3 intentos). Verifique que MySQL esté en ejecución. | causa: MySqlException: Unable to connect to any of the specified MySQL hosts
+   at SistemaGestionISP.Data.PoliticaReintentos.Ejecutar[T](Func`1 accion) in C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\Data\PoliticaReintentos.cs:line 93
+   at SistemaGestionISP.Data.ConexionBD.AbrirConexion() in C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\Data\ConexionBD.cs:line 76
+   at SistemaGestionISP.Repositories.UsuarioRepositorioMySql.BuscarPorNombre(String usuario) in C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\Repositories\UsuarioRepositorioMySql.cs:line 25
+   at SistemaGestionISP.Servicios.AuthService.Autenticar(String usuario, String clave) in C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\Servicios\AuthService.cs:line 47
+   at SistemaGestionISP.Web.Controllers.CuentaController.Login(LoginViewModel modelo, String returnUrl) in C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP.Web\Controllers\CuentaController.cs:line 71
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextExceptionFilterAsync>g__Awaited|26_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
