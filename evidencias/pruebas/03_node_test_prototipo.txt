@@ -1,0 +1,36 @@
+﻿# node --test proyecto/tests/ (prototipo web)
+
+✔ auth: inicio de sesión y permisos de admin (4.6753ms)
+✔ auth: inicio de sesión y permisos de gerente (1.8607ms)
+✔ auth: inicio de sesión y permisos de secretario (0.821ms)
+✔ auth: inicio de sesión y permisos de cajero (0.9086ms)
+✔ auth: inicio de sesión y permisos de tecnico (0.9979ms)
+✔ auth: rechaza contraseñas incorrectas y usuarios inexistentes (3.1929ms)
+✔ auth: restaura la sesión y elimina sus permisos al salir (1.0622ms)
+✔ app: recupera datos persistidos y guarda los cambios (1.3408ms)
+✔ app: usa una copia de los datos iniciales si el almacenamiento está dañado (2.1511ms)
+✔ forms: crea y actualiza un cliente sin duplicar su servicio (3.8504ms)
+✔ forms: registra un plan con precio numérico y actualiza el mismo registro (1.5143ms)
+✔ forms: registra y edita un equipo asociado a un contrato (1.2917ms)
+✔ forms: emite una factura pendiente vinculada al contrato del cliente (1.3694ms)
+✔ forms: registra el pago por el valor de la factura y la marca pagada (1.287ms)
+✔ forms: crea un ticket abierto y recorta su descripción (2.6618ms)
+✔ forms: al cancelar se elimina el manejador del formulario (1.1774ms)
+✔ seguridad: escaparHtml neutraliza los caracteres especiales de HTML (0.138ms)
+✔ seguridad: la tabla de clientes muestra como texto un nombre con HTML malicioso (1.2561ms)
+✔ tolerancia: datos dañados se registran, se avisa al usuario y se cargan los iniciales (1.0109ms)
+✔ tolerancia: si el navegador bloquea el guardado, se registra y se avisa una sola vez (1.9235ms)
+✔ auth: lanza una excepción propia distinta para cada caso de ingreso (1.8394ms)
+✔ auth: bloquea la cuenta al tercer intento fallido aunque luego la clave sea correcta (1.7431ms)
+✔ auth: usuario inexistente y contraseña incorrecta muestran el mismo mensaje (V2 §9.3) (1.2677ms)
+✔ auth: un ingreso correcto reinicia el contador y el desbloqueo libera la cuenta (2.2704ms)
+✔ auth: el bloqueo persiste en localStorage (sobrevive a recargar la página) (2.5444ms)
+✔ auth: si sessionStorage falla, se registra el fallo y la sesión sigue funcionando (1.2052ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.7678

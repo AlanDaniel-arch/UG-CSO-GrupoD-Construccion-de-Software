@@ -134,7 +134,23 @@ ISP Manager aplica las tres:
 | Configuración ausente (`ISP_DB_CONNECTION`) | Detección temprana | `ConexionBD` · `Program.Main` | Código de salida 2 con instrucciones | — → **Implementado** |
 | Código malicioso en los datos (XSS) | Escape de HTML | `escaparHtml()` | Pruebas `seguridad:` | — → **Implementado** |
 
-## 4. Cómo reproducir las pruebas
+## 4. Pruebas automatizadas que verifican cada técnica
+
+Ejecución del 03/12/2026: `dotnet test` **98/98** (90 unitarias + 8 de integración contra MySQL) y `node --test` **26/26**. Las salidas y el resultado por prueba están en [`evidencias/pruebas/`](../../evidencias/pruebas/). Los casos están documentados en el [plan de pruebas final](Plan_de_Pruebas_GrupoD_Final.pdf).
+
+| Técnica | Clase de pruebas (proyecto/tests/SistemaGestionISP.Tests) | Casos del plan |
+|---|---|---|
+| T1 Excepciones propias | `ReglasYPermisosTests.Excepciones_*`, `AuthServiceTests` | TC-TF-07, TC-AUTH-11 a TC-AUTH-18 |
+| T2 Validación defensiva | `ValidadorClienteTests`, `ClienteServicioTests.Registrar_DatoInvalido*` | TC-CLI-04, TC-CLI-05, TC-CLI-07 |
+| T3 Reintentos y tiempo límite | `PoliticaReintentosTests`, `ConexionBDTests` (incluye un servidor inalcanzable real) | TC-TF-01 a TC-TF-05 |
+| T4 Transacción con rollback | `RepositoriosMySqlTests.RegistrarConContrato_PlanInexistente_HaceRollbackYNoDejaElCliente` (integración) | TC-INT-02 |
+| T5 Captura por niveles | Evidencias de consola 01 y 04 (la consola interactiva no tiene pruebas automatizadas) | TC-TF-M1, TC-TF-M2 |
+| T6 Registro de errores | `RegistroErroresArchivoTests` | TC-TF-06 |
+| T7 Almacenamiento del prototipo | `prototipo.test.cjs`: pruebas `tolerancia:` y `auth: si sessionStorage falla…` | — |
+| T8 Bloqueo tras 3 intentos | `AuthServiceTests`, `RepositoriosMySqlTests.AuthService_ConMySql_*`, `VerificadorClavePbkdf2Tests`; prototipo: 5 pruebas `auth:` | TC-AUTH-12 a TC-AUTH-19, TC-INT-06 |
+| T9 Escape de HTML | `prototipo.test.cjs`: pruebas `seguridad:` | — |
+
+## 5. Cómo reproducir las pruebas
 
 ```powershell
 # 1. Base de datos (repetible) y variable de conexión
@@ -147,8 +163,9 @@ dotnet run --project proyecto/src/SistemaGestionISP
 #    cajero / mala (3.ª)             -> [CUENTA BLOQUEADA] ...
 #    admin / admin123, opción 7, cajero -> cuenta desbloqueada
 # 3. Detener MySQL y repetir la opción 6 -> 3 reintentos y [SIN CONEXIÓN]; la consola sigue abierta
-# 4. Pruebas del prototipo
+# 4. Pruebas automatizadas
 node --test proyecto/tests/
+dotnet test proyecto/SistemaGestionISP.sln
 ```
 
 ## Referencias
