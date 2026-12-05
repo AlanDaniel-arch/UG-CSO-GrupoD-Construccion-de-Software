@@ -1,0 +1,41 @@
+@* Archivo: Views/Servicios/Index.cshtml · Propósito: estado del servicio de cada contrato y su cambio (RF-19, RF-20, RN-07). *@
+@model List<ServicioResumen>
+@{
+    ViewData["Title"] = "Estado del servicio";
+    bool editar = User.PuedeEditar(Modulo.Soporte);
+}
+<h1 class="h3 mb-3">Estado del servicio</h1>
+<div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table mb-0" id="tabla-servicios">
+        <thead class="table-light">
+            <tr><th>Servicio</th><th>Cliente</th><th>Contrato</th><th>Estado</th><th>Actualizado</th><th>@(editar ? "Cambiar estado" : "")</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.CodigoServicio</td>
+                    <td>@s.NombreCliente</td>
+                    <td>@s.CodigoContrato</td>
+                    <td><span class="badge @(s.EstadoServicio == EstadoServicio.Activo ? "text-bg-success" : "text-bg-secondary")">@s.EstadoServicio.ATexto()</span></td>
+                    <td>@Opciones.Fecha(s.FechaActualizacion)</td>
+                    <td>
+                        @if (editar)
+                        {
+                            <form asp-action="CambiarEstado" asp-route-id="@s.IdServicio" method="post" class="d-flex gap-1">
+                                <select name="estado" class="form-select form-select-sm" aria-label="Nuevo estado">
+                                    @foreach (var o in Opciones.DeEnum(s.EstadoServicio))
+                                    {
+                                        <option value="@o.Value" selected="@o.Selected">@o.Text</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Aplicar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p class="small text-muted mt-2">RN-07: al cambiar el estado del servicio, el contrato se actualiza en la misma operación (Activo → Activo; otro estado → Suspendido).</p>

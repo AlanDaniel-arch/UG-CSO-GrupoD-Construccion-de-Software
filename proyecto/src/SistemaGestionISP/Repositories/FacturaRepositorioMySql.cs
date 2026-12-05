@@ -31,11 +31,16 @@ namespace SistemaGestionISP.Repositories
         /// <inheritdoc />
         public List<Factura> ListarFacturas(EstadoFactura? estado = null, int? idCliente = null)
         {
+            // Solo se agregan los filtros pedidos: «@p IS NULL OR col = @p» con @p = NULL provoca en MySQL 8 el
+            // error 1267 (mezcla de colaciones), según la conexión que entregue el pool.
+            var condiciones = new List<string>();
+            if (estado is not null) condiciones.Add("f.estado_factura = @estado");
+            if (idCliente is not null) condiciones.Add("f.id_cliente = @cliente");
+            string filtro = condiciones.Count == 0 ? string.Empty : " WHERE " + string.Join(" AND ", condiciones);
+
             using var conn = db.AbrirConexion(); // reintentos + tiempo límite (tolerancia a fallos)
             using var cmd = AyudanteSql.Crear(conn, null,
-                SelectFacturas + @" WHERE (@estado IS NULL OR f.estado_factura = @estado)
-                                     AND (@cliente IS NULL OR f.id_cliente = @cliente)
-                                   ORDER BY f.fecha_emision, f.id_factura",
+                SelectFacturas + filtro + " ORDER BY f.fecha_emision, f.id_factura",
                 ("@estado", estado?.ATexto()),
                 ("@cliente", idCliente));
             return LeerFacturas(cmd);

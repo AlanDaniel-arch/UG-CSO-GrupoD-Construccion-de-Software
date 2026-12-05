@@ -1,18 +1,46 @@
-@* Archivo: Views/Inicio/Index.cshtml · Propósito: inicio con los módulos visibles para el rol (RF-02). *@
+@* Archivo: Views/Inicio/Index.cshtml · Propósito: panel general con los indicadores (RF-24) y los módulos visibles para el rol (RF-02). *@
+@model IndicadoresNegocio
 @{
-    ViewData["Title"] = "Inicio";
+    ViewData["Title"] = "Panel general";
     var rol = User.Rol();
 }
 <h1 class="h3 mb-1">Bienvenido, @User.NombreParaMostrar()</h1>
 <p class="text-muted">Rol: <strong id="rol-actual">@rol?.ABaseDeDatos()</strong></p>
 
+<h2 class="h5 mt-4">Panel general</h2>
+<div class="row g-3 mb-4" id="panel-indicadores">
+    @{
+        var kpis = new (string Titulo, string Valor, string Id)[]
+        {
+            ("Clientes activos", $"{Model.ClientesActivos} de {Model.ClientesRegistrados}", "kpi-clientes"),
+            ("Recaudación", Opciones.Moneda(Model.Recaudacion), "kpi-recaudacion"),
+            ("Valores por cobrar", Opciones.Moneda(Model.ValoresPorCobrar), "kpi-por-cobrar"),
+            ("Facturas vencidas", Model.FacturasVencidas.ToString(), "kpi-vencidas"),
+            ("Soporte abierto", Model.SoporteAbierto.ToString(), "kpi-soporte"),
+            ("Servicios suspendidos", Model.ServiciosSuspendidos.ToString(), "kpi-suspendidos"),
+        };
+    }
+    @foreach (var k in kpis)
+    {
+        <div class="col-6 col-md-4 col-xl-2">
+            <div class="card border-0 shadow-sm h-100" id="@k.Id">
+                <div class="card-body">
+                    <div class="small text-muted">@k.Titulo</div>
+                    <div class="kpi-valor">@k.Valor</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2 class="h5">Sus módulos</h2>
 <div class="row g-3" id="modulos-del-rol">
     @foreach (var modulo in Enum.GetValues<Modulo>().Where(m => User.PuedeVer(m)))
     {
         <div class="col-md-6 col-lg-3">
             <div class="card h-100 border-0 shadow-sm">
                 <div class="card-body">
-                    <h2 class="h6">@modulo.ATexto()</h2>
+                    <h3 class="h6">@modulo.ATexto()</h3>
                     <p class="small text-muted mb-2">@(User.PuedeEditar(modulo) ? "Consulta y edición" : "Solo consulta")</p>
                     @foreach (var entrada in Navegacion.Visibles(User).Where(e => e.Modulo == modulo))
                     {

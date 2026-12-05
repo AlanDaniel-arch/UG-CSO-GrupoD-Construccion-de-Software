@@ -1,0 +1,7 @@
+# Recorrido automatizado de la web (Playwright 1.65.2, Chrome sin interfaz)
+2026-12-05T19:34:00.107Z | inicio | recorrido con MySQL detenido contra http://localhost:5213
+2026-12-05T19:34:08.129Z | ingreso | admin → /Cuenta/Login
+2026-12-05T19:34:08.157Z | verificado | MySQL detenido → página 503 amigable
+2026-12-05T19:34:08.159Z | verificado | la página no muestra detalles internos
+2026-12-05T19:34:08.271Z | captura | 31_mysql_detenido_503.png ← /Cuenta/Login
+2026-12-05T19:34:08.271Z | fin | recorrido terminado sin errores

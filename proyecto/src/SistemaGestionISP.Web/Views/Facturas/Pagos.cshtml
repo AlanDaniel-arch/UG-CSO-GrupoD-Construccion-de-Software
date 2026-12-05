@@ -1,0 +1,33 @@
+@* Archivo: Views/Facturas/Pagos.cshtml · Propósito: historial de pagos (RF-17). *@
+@model List<Pago>
+@{
+    ViewData["Title"] = "Historial de pagos";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Historial de pagos</h1>
+    <a class="btn btn-outline-secondary" asp-action="Index">← Facturas</a>
+</div>
+<div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table mb-0" id="tabla-pagos">
+        <thead class="table-light">
+            <tr><th>Pago</th><th>Factura</th><th>Cliente</th><th>Fecha</th><th class="text-end">Valor</th><th>Método</th></tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">No hay pagos registrados.</td></tr>
+            }
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.CodigoPago</td>
+                    <td>@p.CodigoFactura</td>
+                    <td>@p.NombreCliente</td>
+                    <td>@Opciones.Fecha(p.FechaPago)</td>
+                    <td class="text-end">@Opciones.Moneda(p.ValorPagado)</td>
+                    <td>@p.Metodo.ATexto()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
