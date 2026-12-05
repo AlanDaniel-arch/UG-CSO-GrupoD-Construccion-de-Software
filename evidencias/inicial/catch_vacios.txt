@@ -1,0 +1,5 @@
+proyecto/src/prototipo-web/js/app.js:82:      } catch (e) {}
+proyecto/src/prototipo-web/js/app.js:92:      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+proyecto/src/prototipo-web/js/auth.js:70:      try { sessionStorage.setItem(SESSION_KEY, u.usuario); } catch (e) {}
+proyecto/src/prototipo-web/js/auth.js:82:      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+proyecto/src/prototipo-web/js/auth.js:124:      try { saved = sessionStorage.getItem(SESSION_KEY); } catch (e) {}

@@ -1,0 +1,24 @@
+﻿✔ auth: inicio de sesión y permisos de admin (3.4676ms)
+✔ auth: inicio de sesión y permisos de gerente (1.0582ms)
+✔ auth: inicio de sesión y permisos de secretario (0.938ms)
+✔ auth: inicio de sesión y permisos de cajero (0.8268ms)
+✔ auth: inicio de sesión y permisos de tecnico (0.8334ms)
+✔ auth: rechaza contraseñas incorrectas y usuarios inexistentes (2.8226ms)
+✔ auth: restaura la sesión y elimina sus permisos al salir (0.9991ms)
+✔ app: recupera datos persistidos y guarda los cambios (1.7075ms)
+✔ app: usa una copia de los datos iniciales si el almacenamiento está dañado (1.3082ms)
+✔ forms: crea y actualiza un cliente sin duplicar su servicio (2.9328ms)
+✔ forms: registra un plan con precio numérico y actualiza el mismo registro (1.6631ms)
+✔ forms: registra y edita un equipo asociado a un contrato (1.4343ms)
+✔ forms: emite una factura pendiente vinculada al contrato del cliente (1.574ms)
+✔ forms: registra el pago por el valor de la factura y la marca pagada (1.2524ms)
+✔ forms: crea un ticket abierto y recorta su descripción (1.1777ms)
+✔ forms: al cancelar se elimina el manejador del formulario (0.9041ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.9011

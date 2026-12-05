@@ -1,0 +1,13 @@
+﻿dotnet : Unhandled exception. System.IO.IOException: Controlador no válido.
+En línea: 1 Carácter: 1229
++ ... `n4`n6`n" | dotnet run --project proyecto\src\SistemaGestionISP --no- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unhandled excep...ador no válido.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at System.ConsolePal.GetBufferInfo(Boolean throwOnNoConsole, Boolean& succeeded)
+   at System.ConsolePal.Clear()
+   at SistemaGestionISP.Program.MostrarMenu() in C:\Users\Alan 
+Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\Program.cs:line 55
+   at SistemaGestionISP.Program.Main() in C:\Users\Alan 
+Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\Program.cs:line 40

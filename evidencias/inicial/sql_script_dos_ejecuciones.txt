@@ -1,0 +1,7 @@
+﻿== Ejecucion 1 de base_datos_isp.sql (main 7e6a9f4)
+exit=0
+== Ejecucion 2 (repetida)
+ERROR 1062 (23000) at line 148: Duplicate entry 'admin' for key 'usuarios.usuario'
+exit=1
+tablas
+10

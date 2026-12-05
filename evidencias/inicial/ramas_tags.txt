@@ -1,0 +1,26 @@
+* alan/inventario-inicial
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/aaron/u1-s3-avance-1
+  remotes/origin/alan/u1-s4-avance-2
+  remotes/origin/jefferson/u1-s6-tolerancia-fallos
+  remotes/origin/main
+  remotes/origin/pruebas-forms
+  remotes/origin/pruebas-prototipo
+  remotes/origin/refactorizando-js
+--- tags:
+(sin tags)
+--- merge-base main/jefferson:
+e8a5dd9316bfb763b653afbc2e32fb8bb79f695f
+--- diff --stat main...origin/jefferson/u1-s6-tolerancia-fallos:
+ bitacoras/BIT_06_GRUPO-D_25112026.docx             | Bin 0 -> 41815 bytes
+ bitacoras/BIT_06_GRUPO-D_25112026.pdf              | Bin 0 -> 79489 bytes
+ bitacoras/README.md                                |   1 +
+ proyecto/src/SistemaGestionISP/.gitignore          |   3 +
+ proyecto/src/SistemaGestionISP/Data/ConexionBD.cs  |  50 ++++++-
+ .../SistemaGestionISP/Data/PoliticaReintentos.cs   |  60 ++++++++
+ .../SistemaGestionISP/Exceptions/ISPExceptions.cs  |  55 ++++++++
+ proyecto/src/SistemaGestionISP/Program.cs          | 153 +++++++++++++--------
+ .../Services/GestionISPService.cs                  |  50 +++++--
+ .../SistemaGestionISP/Services/ValidadorCliente.cs | 115 ++++++++++++++++
+ 10 files changed, 420 insertions(+), 67 deletions(-)
