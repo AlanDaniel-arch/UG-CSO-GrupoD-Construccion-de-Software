@@ -104,7 +104,7 @@ namespace SistemaGestionISP.Tests.Integracion
             Assert.Throws<ContrasenaIncorrectaException>(() => auth.Autenticar("secretario", "mala"));
             Assert.Throws<ContrasenaIncorrectaException>(() => auth.Autenticar("secretario", "mala"));
             Assert.Throws<CuentaBloqueadaException>(() => auth.Autenticar("secretario", "mala"));
-            Assert.Equal(true, Convert.ToBoolean(bd.Escalar("SELECT bloqueada FROM usuarios WHERE usuario = 'secretario'")));
+            Assert.True(Convert.ToBoolean(bd.Escalar("SELECT bloqueada FROM usuarios WHERE usuario = 'secretario'")));
             Assert.Throws<CuentaBloqueadaException>(() => auth.Autenticar("secretario", "secretario123"));
 
             auth.Desbloquear(admin, "secretario");

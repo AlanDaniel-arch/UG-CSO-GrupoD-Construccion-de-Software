@@ -52,6 +52,36 @@ namespace SistemaGestionISP.Data
             }
         }
 
+        /// <summary>Código temporal único para insertar un registro antes de conocer su identificador.</summary>
+        /// <param name="largo">Caracteres del sufijo aleatorio (según el tamaño de la columna).</param>
+        /// <returns>Texto «TMP-» seguido de caracteres hexadecimales.</returns>
+        public static string CodigoTemporal(int largo = 16) => "TMP-" + Guid.NewGuid().ToString("N")[..largo];
+
+        /// <summary>
+        /// Reemplaza el código temporal por el definitivo (PREFIJO-[AAAA-]NNN), derivado del identificador
+        /// AUTO_INCREMENT: nunca se repite, a diferencia de «length + 1» (olor V2-7). GREATEST evita que
+        /// LPAD trunque los identificadores de 4 o más cifras. Devuelve el código asignado.
+        /// </summary>
+        /// <param name="conexion">Conexión abierta.</param>
+        /// <param name="transaccion">Transacción del alta.</param>
+        /// <param name="formato">Tabla, columnas y prefijo del código.</param>
+        /// <param name="id">Identificador del registro recién insertado.</param>
+        /// <returns>El código definitivo.</returns>
+        public static string AsignarCodigo(MySqlConnection conexion, MySqlTransaction transaccion, FormatoCodigo formato, long id)
+        {
+            string anio = formato.ColumnaFecha is null ? string.Empty : $"YEAR({formato.ColumnaFecha}), '-', ";
+            string numero = $"LPAD({formato.ColumnaId}, GREATEST(3, CHAR_LENGTH({formato.ColumnaId})), '0')";
+            using (var actualizar = Crear(conexion, transaccion,
+                $"UPDATE {formato.Tabla} SET {formato.ColumnaCodigo} = CONCAT('{formato.Prefijo}-', {anio}{numero}) WHERE {formato.ColumnaId} = @id",
+                ("@id", id)))
+            {
+                actualizar.ExecuteNonQuery();
+            }
+            using var leer = Crear(conexion, transaccion,
+                $"SELECT {formato.ColumnaCodigo} FROM {formato.Tabla} WHERE {formato.ColumnaId} = @id", ("@id", id));
+            return Convert.ToString(leer.ExecuteScalar()) ?? string.Empty;
+        }
+
         /// <summary>Lee una columna de texto por nombre; si es NULL devuelve el valor por defecto.</summary>
         public static string LeerTexto(this MySqlDataReader lector, string columna, string porDefecto = "")
         {

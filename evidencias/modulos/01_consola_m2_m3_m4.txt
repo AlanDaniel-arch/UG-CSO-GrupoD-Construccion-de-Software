@@ -1,0 +1,418 @@
+﻿# Consola: modulos M2, M3 y M4 con permisos por rol (base recien creada, 03/12/2026)
+# Entradas: 6 | gerente | gerente123 | 9 | 10 | 8 | 6 | cajero | cajero123 | 9 | 10 | 2 | 41.25 | 2026-12-03 | 2026-12-18 | 11 | 4 | 2026-12-03 | Depósito | 11 | 4 |  | Efectivo | 11 | 2 | 2026-12-31 | Tarjeta | 12 | 13 | 8 | 6 | tecnico | tecnico123 | 13 | 14 | Router Wi-Fi 6 | TP-Link AX55 | QA-SERIE-01 |  | Asignado | 14 | Router Wi-Fi 6 | TP-Link AX55 | QA-SERIE-01 |  | Disponible | 14 | ONT | Huawei | QA-SERIE-01 |  | Disponible | 15 | 16 | 1 | Prueba de consola: sin señal | 17 | 3 | 17 | 3 | 17 | 3 | 0
+# Codigo de salida: 0
+
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[OK] Bienvenido, Gerente General (Gerente).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: gerente (Gerente)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+--- FACTURAS ---
+ID: 3 | FAC-2026-103 | Luis Eduardo Zambrano | CTR-2026-003 | emisión 2026-10-20 | vence 2026-11-05 | $25,00 | Vencida
+ID: 1 | FAC-2026-101 | Carlos Mendoza Vera | CTR-2026-001 | emisión 2026-11-01 | vence 2026-11-15 | $35,00 | Pagada
+ID: 2 | FAC-2026-102 | María Fernanda Paredes | CTR-2026-002 | emisión 2026-11-05 | vence 2026-11-28 | $58,00 | Vencida
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: gerente (Gerente)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+[ACCESO DENEGADO] El rol Gerente no puede modificar el módulo Facturación y Pagos.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: gerente (Gerente)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+[OK] Sesión de 'gerente' cerrada.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[OK] Bienvenido, Caja y Cobranza (Cajero).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+--- FACTURAS ---
+ID: 3 | FAC-2026-103 | Luis Eduardo Zambrano | CTR-2026-003 | emisión 2026-10-20 | vence 2026-11-05 | $25,00 | Vencida
+ID: 1 | FAC-2026-101 | Carlos Mendoza Vera | CTR-2026-001 | emisión 2026-11-01 | vence 2026-11-15 | $35,00 | Pagada
+ID: 2 | FAC-2026-102 | María Fernanda Paredes | CTR-2026-002 | emisión 2026-11-05 | vence 2026-11-28 | $58,00 | Vencida
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | contrato ID 1 CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | contrato ID 2 CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | contrato ID 3 CTR-2026-003 | Suspendido | 2026-11-18
+
+ID del contrato (ver «contrato ID» en la lista): Valor total (USD): Fecha de emisión AAAA-MM-DD (vacío = hoy): Fecha de vencimiento AAAA-MM-DD (vacío = 15 días): 
+[OK] Factura FAC-2026-004 emitida en estado Pendiente.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+ID de la factura: Fecha del pago AAAA-MM-DD (vacío = hoy): Método (Efectivo / Transferencia / Tarjeta / Depósito): 
+[OK] Pago PAG-2026-002 registrado; la factura quedó Pagada.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+ID de la factura: Fecha del pago AAAA-MM-DD (vacío = hoy): Método (Efectivo / Transferencia / Tarjeta / Depósito): 
+[REGLA DE NEGOCIO] RN-05: la factura FAC-2026-004 ya está pagada y no admite un nuevo pago.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+ID de la factura: Fecha del pago AAAA-MM-DD (vacío = hoy): Método (Efectivo / Transferencia / Tarjeta / Depósito): 
+[DATO INVÁLIDO] [Fecha de pago] No puede ser una fecha futura.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+--- HISTORIAL DE PAGOS ---
+PAG-2026-002 | FAC-2026-004 | María Fernanda Paredes | 2026-12-03 | $41,25 | Depósito
+PAG-2026-051 | FAC-2026-101 | Carlos Mendoza Vera | 2026-11-10 | $35,00 | Transferencia
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+[ACCESO DENEGADO] El rol Cajero no puede consultar el módulo Planes y Equipos.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+[OK] Sesión de 'cajero' cerrada.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[OK] Bienvenido, Soporte Técnico (Técnico).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+--- EQUIPOS ---
+ID: 1 | EQ-001 | ONT Fibra | Huawei HG8145V5 | serie HW-9948120A | CTR-2026-001 | Asignado
+ID: 2 | EQ-002 | Router Dual Band | TP-Link Archer AX23 | serie TP-5582910C | CTR-2026-002 | Asignado
+ID: 3 | EQ-003 | ONT Fibra | ZTE F670L | serie ZT-3310844B | CTR-2026-003 | Asignado
+ID: 4 | EQ-004 | Router Wi-Fi 6 | MikroTik hAP ax2 | serie MK-7721004D | Sin asignar | Disponible
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+Tipo (ONT, router…): Marca y modelo: Número de serie: ID del contrato (vacío = en bodega): Estado (Asignado / Disponible / En mantenimiento): 
+[REGLA DE NEGOCIO] RN-03: un equipo sin contrato no puede estar Asignado; debe quedar Disponible.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+Tipo (ONT, router…): Marca y modelo: Número de serie: ID del contrato (vacío = en bodega): Estado (Asignado / Disponible / En mantenimiento): 
+[OK] Equipo EQ-005 registrado.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+Tipo (ONT, router…): Marca y modelo: Número de serie: ID del contrato (vacío = en bodega): Estado (Asignado / Disponible / En mantenimiento): 
+[DUPLICADO] Ya existe un registro con número de serie «QA-SERIE-01».
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+--- SOLICITUDES DE SOPORTE ---
+ID: 1 | SOP-001 | María Fernanda Paredes | 2026-11-23 | En proceso | Intermitencia en la señal Wi-Fi durante horas pico.
+ID: 2 | SOP-002 | Luis Eduardo Zambrano | 2026-11-24 | Abierto | Solicitud de reconexión tras consulta de saldo pendiente.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+ID del cliente: Descripción del problema: 
+[OK] Solicitud SOP-003 registrada en estado Abierto.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+ID de la solicitud: 
+[OK] La solicitud pasó a «En proceso».
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+ID de la solicitud: 
+[OK] La solicitud pasó a «Resuelto».
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
+ID de la solicitud: 
+[REGLA DE NEGOCIO] RN-06: la solicitud SOP-003 ya está resuelta y no cambia de estado.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Técnico)
+ M1  1. Registrar cliente con contrato    2. Listar clientes
+ M2  3. Consultar planes                  13. Ver equipos      14. Registrar equipo
+ M3  9. Ver facturas   10. Emitir factura   11. Registrar pago   12. Historial de pagos
+ M4  4. Ver servicios   5. Cambiar estado del servicio
+    15. Ver solicitudes de soporte   16. Registrar solicitud   17. Avanzar solicitud
+ Acceso  6. Iniciar sesión   7. Desbloquear cuenta (Administrador)   8. Cerrar sesión
+  0. Salir
+
+Seleccione una opción: 
