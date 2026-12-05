@@ -6,7 +6,7 @@
 
 ## Cómo se probó
 <!-- Comandos ejecutados y resultado. Si hay evidencia (salida, captura), indica la ruta en evidencias/. -->
-- [ ] `node --test proyecto/tests/`
+- [ ] `node --test proyecto/tests/prototipo.test.cjs`
 - [ ] `dotnet test proyecto/SistemaGestionISP.sln`
 - [ ] Prueba manual: …
 

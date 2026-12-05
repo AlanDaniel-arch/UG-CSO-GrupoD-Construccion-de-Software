@@ -155,7 +155,7 @@ Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro �
 
 8. Desde la raíz del repositorio:
    ```bash
-   node --test proyecto/tests/                                             # prototipo: 26 pruebas
+   node --test proyecto/tests/prototipo.test.cjs                      # prototipo: 26 pruebas
    dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"   # C#: 112 unitarias, sin MySQL
    ```
 9. Pruebas de integración contra MySQL: crean y usan la base aparte `isp_gestion_test`, sin tocar `isp_gestion_db`.
