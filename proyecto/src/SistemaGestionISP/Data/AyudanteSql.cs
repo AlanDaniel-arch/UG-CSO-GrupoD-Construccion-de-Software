@@ -1,3 +1,7 @@
+// Archivo:   Data/AyudanteSql.cs
+// Propósito: Utilidades compartidas por los repositorios: comandos parametrizados y lectura de columnas NULL.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System;
 using MySql.Data.MySqlClient;
 

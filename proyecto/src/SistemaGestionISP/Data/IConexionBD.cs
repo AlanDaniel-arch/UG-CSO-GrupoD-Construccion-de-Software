@@ -1,3 +1,7 @@
+// Archivo:   Data/IConexionBD.cs
+// Propósito: Abstracción del proveedor de conexiones (DIP): permite sustituir MySQL por un doble en las pruebas.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using MySql.Data.MySqlClient;
 
 namespace SistemaGestionISP.Data
