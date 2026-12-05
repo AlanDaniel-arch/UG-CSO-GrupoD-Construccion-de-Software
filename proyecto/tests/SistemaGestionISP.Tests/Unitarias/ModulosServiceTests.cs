@@ -180,7 +180,7 @@ namespace SistemaGestionISP.Tests.Unitarias
             servicio.CambiarEstadoServicio(1, EstadoServicio.Suspendido);
 
             Assert.Equal(EstadoServicio.Suspendido, servicio.ListarServicios().Single().EstadoServicio);
-            Assert.Single(servicio.ListarPlanes());
+            Assert.Equal(2, servicio.ListarPlanes().Count);
             Assert.Throws<RegistroNoEncontradoException>(() => servicio.CambiarEstadoServicio(9, EstadoServicio.Activo));
         }
 
