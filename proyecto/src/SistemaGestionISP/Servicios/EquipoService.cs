@@ -24,6 +24,14 @@ namespace SistemaGestionISP.Servicios
         /// <returns>Equipos con su contrato.</returns>
         public List<Equipo> Listar() => equipos.Listar();
 
+        /// <summary>Obtiene un equipo para mostrarlo o cambiar su estado.</summary>
+        /// <param name="idEquipo">Identificador del equipo.</param>
+        /// <returns>El equipo.</returns>
+        /// <exception cref="RegistroNoEncontradoException">El equipo no existe.</exception>
+        public Equipo Obtener(int idEquipo) =>
+            equipos.Listar().FirstOrDefault(e => e.IdEquipo == idEquipo)
+            ?? throw new RegistroNoEncontradoException("el equipo", idEquipo);
+
         /// <summary>RF-11: valida y registra un equipo.</summary>
         /// <param name="equipo">Datos del equipo.</param>
         /// <returns>Código asignado (EQ-NNN).</returns>

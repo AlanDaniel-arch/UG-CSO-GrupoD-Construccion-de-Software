@@ -1,0 +1,23 @@
+@* Archivo: Views/Planes/Editar.cshtml · Propósito: edición de un plan y de su estado (RF-10). *@
+@model PlanFormViewModel
+@{
+    ViewData["Title"] = "Editar plan";
+}
+<h1 class="h3 mb-3">Editar plan @Model.CodigoPlan</h1>
+<form asp-action="Editar" asp-route-id="@Model.IdPlan" method="post" class="bg-white p-4 rounded shadow-sm" id="form-plan">
+    <input type="hidden" asp-for="CodigoPlan" />
+    <partial name="_Campos" model="Model" />
+    <div class="row g-3 mt-1">
+        <div class="col-md-3">
+            <label asp-for="Estado" class="form-label"></label>
+            <select asp-for="Estado" asp-items="Opciones.DeEnum(Model.Estado)" class="form-select"></select>
+        </div>
+    </div>
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a class="btn btn-link" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

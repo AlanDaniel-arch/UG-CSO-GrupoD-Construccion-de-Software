@@ -1,0 +1,25 @@
+@* Archivo: Views/Clientes/EditarContrato.cshtml · Propósito: cambio de plan y de estado del contrato (RF-07). *@
+@model ContratoFormViewModel
+@{
+    ViewData["Title"] = "Editar contrato";
+}
+<h1 class="h3 mb-1">Editar contrato @Model.CodigoContrato</h1>
+<p class="text-muted">Titular: @Model.NombreCliente</p>
+<form asp-action="EditarContrato" asp-route-id="@Model.IdContrato" method="post" class="bg-white p-4 rounded shadow-sm" id="form-contrato">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="IdPlan" class="form-label"></label>
+            <select asp-for="IdPlan" asp-items="Model.Planes" class="form-select"></select>
+            <span asp-validation-for="IdPlan" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Estado" class="form-label"></label>
+            <select asp-for="Estado" asp-items="Opciones.DeEnum(Model.Estado)" class="form-select"></select>
+            <span asp-validation-for="Estado" class="text-danger small"></span>
+        </div>
+    </div>
+    <p class="small text-muted mt-3">El servicio acompaña al contrato: Activo → servicio Activo; Suspendido o Cancelado → servicio Suspendido.</p>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a class="btn btn-link" asp-action="Contratos" asp-route-id="@Model.IdCliente">Cancelar</a>
+</form>

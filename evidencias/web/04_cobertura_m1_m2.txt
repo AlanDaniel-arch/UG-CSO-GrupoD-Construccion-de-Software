@@ -1,0 +1,17 @@
+﻿# Cobertura de C# (coverlet) de 03_dotnet_test_m1_m2.txt, por proyecto y carpeta.
+# Generado con: python docs/herramientas/resumir_cobertura.py <resultados>
+
+Carpeta                                                  Líneas             Ramas
+SistemaGestionISP.Web/(raíz)                    60/60   100.0 %    0/0        —  
+SistemaGestionISP.Web/Controllers              200/218   91.7 %   31/52    59.6 %
+SistemaGestionISP.Web/Infraestructura          156/171   91.2 %   45/66    68.2 %
+SistemaGestionISP.Web/Models                   134/134  100.0 %    2/2    100.0 %
+SistemaGestionISP/(raíz)                         0/46     0.0 %    0/8      0.0 %
+SistemaGestionISP/Consola                        0/337    0.0 %    0/78     0.0 %
+SistemaGestionISP/Data                         120/127   94.5 %   43/46    93.5 %
+SistemaGestionISP/Excepciones                   95/146   65.1 %    0/0        —  
+SistemaGestionISP/Infraestructura               35/38    92.1 %    6/8     75.0 %
+SistemaGestionISP/Models                       136/142   95.8 %   29/30    96.7 %
+SistemaGestionISP/Repositories                 670/693   96.7 %   43/52    82.7 %
+SistemaGestionISP/Servicios                    390/393   99.2 %  198/226   87.6 %
+TOTAL                                         1996/2505  79.7 %  397/568   69.9 %

@@ -4,6 +4,7 @@
 
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.Extensions.WebEncoders;
@@ -87,6 +88,14 @@ namespace SistemaGestionISP.Web
                 await siguiente();
             });
 
+            // Una sola cultura (es-EC con punto decimal): «49.99» siempre se lee igual, en cualquier servidor.
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture(Opciones.Cultura),
+                SupportedCultures = new[] { Opciones.Cultura },
+                SupportedUICultures = new[] { Opciones.Cultura },
+                RequestCultureProviders = new List<IRequestCultureProvider>()
+            });
             app.UseStaticFiles();
             app.UseRouting();
             app.UseAuthentication();
