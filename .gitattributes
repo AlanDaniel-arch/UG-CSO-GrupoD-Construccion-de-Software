@@ -1,0 +1,12 @@
+# .gitattributes — Fin de línea normalizado (evita diferencias LF/CRLF entre Windows, macOS y Linux).
+* text=auto
+
+*.sln     text eol=crlf
+*.ps1     text eol=crlf
+
+# Binarios: nunca se convierten ni se mezclan.
+*.docx    binary
+*.doc     binary
+*.pdf     binary
+*.png     binary
+*.jpg     binary

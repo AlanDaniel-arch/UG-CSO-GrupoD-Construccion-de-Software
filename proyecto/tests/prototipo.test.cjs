@@ -2,7 +2,7 @@
  * prototipo.test.cjs — Pruebas unitarias del prototipo web (node:test, sin dependencias).
  * Cada script (app.js, auth.js, forms.js) se carga en un contexto aislado de node:vm con un
  * DOM y un almacenamiento simulados; las funciones de los otros scripts se reemplazan por dobles.
- * Ejecutar desde la raíz del repositorio: node --test proyecto/tests/
+ * Ejecutar desde la raíz del repositorio: node --test proyecto/tests/prototipo.test.cjs
  */
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');

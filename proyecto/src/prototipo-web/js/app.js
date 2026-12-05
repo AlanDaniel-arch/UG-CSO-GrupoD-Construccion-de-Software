@@ -579,12 +579,13 @@
     });
 
     // =====================================================
-    //  CONFIGURACIÓN DE CONTACTO (cámbialo por los datos reales)
+    //  CONFIGURACIÓN DE CONTACTO (datos genéricos de demostración: el repositorio es público,
+    //  no se publican teléfonos ni correos personales de los integrantes)
     // =====================================================
     const CONTACTO = {
-      telefonoVisible: '0990000000 (+593 99 000 0000)',
-      whatsapp: '593990000000',            // código de país + número, sin + ni espacios
-      correo: 'soporte@ispmanager.ec',
+      telefonoVisible: '0990000000 (+593 99 000 0000)', // dato ficticio de demostración
+      whatsapp: '593990000000',            // ficticio; código de país + número, sin + ni espacios
+      correo: 'soporte@ispmanager.ec',      // correo genérico del ISP de demostración
       horario: 'Lun - Sáb · 08:00 a 20:00',
       mensaje: 'Hola, necesito soporte técnico con mi servicio de internet.'
     };
