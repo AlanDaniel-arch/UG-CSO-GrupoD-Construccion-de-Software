@@ -2,6 +2,27 @@
 
 **Léelo antes de tocar el repositorio.** Última actualización: 05/12/2026, preparado por el administrador del repositorio (`@AlanDaniel-arch`).
 
+> 🛑 **IMPORTANTE — el historial se reescribió el 05/12/2026.** Antes de hacer cualquier cosa, **vuelve a clonar el repositorio** siguiendo la [sección 0](#0-vuelve-a-clonar-el-repositorio-obligatorio). **No subas nada** (ni `push` ni Pull Request) desde una copia descargada antes del 05/12/2026: volvería a meter los datos personales que se borraron.
+
+## 0. Vuelve a clonar el repositorio (obligatorio)
+
+Por decisión del grupo (05/12/2026), se reescribió **todo el historial** de Git para borrar el teléfono y el correo personales de una integrante. Todos los commits tienen identificadores nuevos (por ejemplo, `main` pasó de `9c28293` a `caa94c7`). El contenido actual no cambió, salvo una captura del documento de alcance en la que se taparon esos datos.
+
+1. **Si tienes cambios sin subir** en tu copia vieja, cópialos aparte (los archivos, no la carpeta `.git`). Después los vuelves a aplicar en una rama nueva del clon nuevo.
+2. **Borra o renombra la carpeta vieja** (por ejemplo, `UG-CSO-GrupoD-Construccion-de-Software-VIEJO`) y **no la vuelvas a usar para subir nada**.
+3. Clona de nuevo:
+   ```bash
+   git clone https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software.git
+   cd UG-CSO-GrupoD-Construccion-de-Software
+   git log --oneline -1     # debe mostrar caa94c7 o un commit posterior
+   ```
+4. Si usas **GitHub Desktop** o la integración de VS Code, quita el repositorio viejo de la lista y agrega el clon nuevo.
+5. **No hagas** `git pull` ni `git push --force` desde la copia vieja: `git pull` mezclaría el historial viejo con el nuevo y el siguiente `push` volvería a publicar los datos.
+6. Las ramas viejas que tengas solo en tu computadora no se pueden subir. Si necesitas algo de ellas, copia los archivos al clon nuevo y crea una rama nueva desde `main`.
+7. Marca la casilla «Volví a clonar» en tu issue de verificación.
+
+Los Pull Requests ya cerrados (#1 a #12 y #35 a #39) conservan en GitHub referencias de solo lectura a los commits viejos. Para purgarlas, el administrador escribe a GitHub Support ([mensaje preparado](docs/informe/mensaje_github_support.md)).
+
 ## 1. Qué cambió el 03/12 y el 05/12/2026
 
 - **03/12:** se preparó todo lo que faltaba para cerrar la Unidad 1, en 8 Pull Requests encadenados.
@@ -57,11 +78,11 @@ Partes que **solo pueden hacer las personas** (nadie puede hacerlas por ti):
 2. **La contraseña de MySQL nunca va en el código.** Usa la variable `ISP_DB_CONNECTION`; para las pruebas de integración, `ISP_DB_CONNECTION_PRUEBAS`.
 3. **El script SQL es repetible y borra la base** `isp_gestion_db` cada vez que se ejecuta. Las pruebas usan otra base (`isp_gestion_test`).
 4. **La aplicación ASP.NET Core MVC ya existe** (CC-11): es la presentación principal. La consola de verificación se conserva para probar las capas de negocio y datos.
-5. **Los datos personales que se subieron antes** (teléfono y correo de una integrante) se reemplazan por datos genéricos en el PR de repositorio profesional, pero **siguen en el historial de Git**. Reescribir el historial no está permitido; si se quieren borrar del todo, hay que decidirlo en grupo.
+5. **Datos personales:** el teléfono y el correo de una integrante ya no están en ninguna rama, tag ni versión de ningún archivo (historial reescrito el 05/12/2026 por decisión del grupo; ver la sección 0). Nunca subas datos personales reales: usa los datos genéricos (`0990000000`, `soporte@ispmanager.ec`).
 
 ## 5. Cómo trabajar a partir de ahora
 
-1. `git pull origin main` antes de empezar.
+1. `git pull origin main` antes de empezar (en el **clon nuevo**, ver la sección 0).
 2. Rama: `tunombre/tarea` (ej. `marcos/plantilla-plan-pruebas`).
 3. Comenta tu código (propósito de cada archivo y de cada método público, documento maestro §7.1) y no dejes `catch` vacíos.
 4. Antes de abrir el PR: `node --test proyecto/tests/prototipo.test.cjs` y `dotnet test proyecto/SistemaGestionISP.sln`. Si cambias la web, pruébala con `dotnet run` y con tu rol.
