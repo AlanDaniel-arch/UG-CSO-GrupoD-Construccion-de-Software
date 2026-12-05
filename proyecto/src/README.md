@@ -1,42 +1,56 @@
 # Código fuente
 
-Código único del proyecto, que crece semana a semana. Todo va **comentado** (requisito de cada entrega). El estado del código en cada entrega se guarda con un *tag* de Git. La base de datos está en [`../database`](../database) (un solo script para todos los componentes).
+Código único del proyecto, que crece semana a semana. Todo va **comentado** (requisito de cada entrega): cabecera de propósito en cada archivo y documentación XML en cada miembro público. El compilador avisa si falta (`GenerateDocumentationFile`). El estado del código en cada entrega se guarda con un *tag* de Git. La base de datos está en [`../database`](../database) (un solo script para todos los componentes). La solución está en [`../SistemaGestionISP.sln`](../SistemaGestionISP.sln).
 
 ```
 src/
-├── prototipo-web/                  PROTOTIPO FUNCIONAL (Avance 1) — ya terminado y probado
+├── prototipo-web/                  PROTOTIPO FUNCIONAL (Avance 1), terminado y probado
 │   ├── index.html                  Pantallas de los 4 módulos, ingreso, ventana modal y aviso
 │   └── js/
-│       ├── app.js                  Estado, datos de demostración, vistas, exportación JSON/PDF
-│       ├── forms.js                Ventana modal y formularios de alta/edición
-│       └── auth.js                 Ingreso y permisos por rol
-└── SistemaGestionISP/              IMPLEMENTACIÓN OBJETIVO en C# — en construcción
-    ├── SistemaGestionISP.csproj    .NET 8 + paquete NuGet MySql.Data
-    ├── Program.cs                  Consola provisional para probar la capa de datos
-    ├── Models/                     Entidades y estados (enums) de isp_gestion_db
-    ├── Data/                       IConexionBD, ConexionBD, AyudanteSql (utilidades de consulta)
-    └── Repositories/               IClienteRepositorio, IPlanRepositorio, IServicioRepositorio y sus
-                                    implementaciones *MySql
+│       ├── app.js                  Estado, datos, vistas, exportación; escaparHtml() y registrarFallo()
+│       ├── forms.js                Ventana modal y formularios de alta y edición
+│       └── auth.js                 Ingreso con errores propios, bloqueo tras 3 intentos y permisos por rol
+└── SistemaGestionISP/              IMPLEMENTACIÓN en C# (.NET 8)
+    ├── Program.cs                  Raíz de composición y último nivel de captura; --generar-hash
+    ├── Consola/                    MenuConsola (17 opciones, captura por niveles) y EntradaConsola
+    ├── Servicios/                  AuthService, ClienteService, CatalogoService, FacturaService,
+    │                               EquipoService, SoporteService, Permisos, ValidadorCliente,
+    │                               IVerificadorClave → VerificadorClavePbkdf2
+    ├── Repositories/               Interfaces I*Repositorio (IConsultaFacturas e IRegistroFacturas
+    │                               segregadas) y sus implementaciones *RepositorioMySql
+    ├── Data/                       IConexionBD, ConexionBD (ISP_DB_CONNECTION), PoliticaReintentos,
+    │                               AyudanteSql, FormatoCodigo
+    ├── Models/                     Entidades y enums (EstadoFactura, EstadoTicket, EstadoEquipo, MetodoPago…)
+    ├── Excepciones/                IspException y 11 excepciones del dominio (una por archivo)
+    └── Infraestructura/            IRegistroErrores → RegistroErroresArchivo (logs/)
 ```
 
-## Cómo encaja con el documento maestro (V2)
+## Cómo encaja con el documento maestro
 
-| Componente | Papel según el V2 | Estado |
+| Componente | Papel según el documento maestro | Estado al 03/12/2026 |
 |---|---|---|
-| `prototipo-web/` | «Prototipo funcional» que valida flujos, permisos y reglas de negocio; sirve de especificación ejecutable (§6.1, §6.3). | ✅ 16 pruebas unitarias + 27 funcionales |
-| `SistemaGestionISP/` | Primera pieza de la «implementación objetivo»: capa **Modelo y acceso a datos** de la arquitectura MVC en capas (§6.2). | 🔄 Modelo y repositorios de M1, M2 (consulta) y M4 (estado); falta M3, equipos, soporte, autenticación y la capa web |
-| Controladores, servicios de negocio y vistas Razor | Resto de la arquitectura ASP.NET Core MVC (§6.2). | ⏳ Por iniciar |
+| `prototipo-web/` | Prototipo funcional que valida flujos, permisos y reglas; especificación ejecutable (§6.1, §6.3) | ✅ 26 pruebas unitarias + 27 funcionales |
+| Capas de **datos y repositorios** | Modelo y acceso a datos (§6.2) | ✅ M1–M4 y acceso, con transacciones y rollback |
+| Capa de **servicios** | Reglas de negocio RN-01 a RN-09 y excepciones (§6.2, §9) | ✅ Un servicio por módulo |
+| Controladores y vistas Razor (ASP.NET Core MVC) | Presentación definitiva (§6.2) | ⏳ Unidad 2 (CC-11). La consola de verificación cumple ese papel mientras tanto |
 
-### Qué hace hoy `SistemaGestionISP`
+### Requerimientos implementados en C#
 
-| Requerimiento | Operación | Archivo |
+| Requerimiento | Operación | Clase |
 |---|---|---|
-| RF-04 | Registrar cliente + contrato + servicio en una transacción | `Repositories/ClienteRepositorioMySql.cs` |
-| RF-05 | Listar clientes con plan y estado del contrato | `Repositories/ClienteRepositorioMySql.cs` |
-| RF-09 (consulta) | Listar planes | `Repositories/PlanRepositorioMySql.cs` |
-| RF-19 | Listar el estado del servicio de cada contrato | `Repositories/ServicioRepositorioMySql.cs` |
-| RF-20 · RN-07 | Cambiar el estado del servicio y sincronizar el contrato | `Repositories/ServicioRepositorioMySql.cs` |
+| RF-01 · RNF-03 · RNF-05 | Inicio de sesión con PBKDF2 y bloqueo tras 3 intentos; desbloqueo por el Administrador | `AuthService`, `UsuarioRepositorioMySql` |
+| RF-02 · RNF-04 | Permisos por rol aplicados en el servidor (Tabla 10) | `Permisos` |
+| RF-03 | Cerrar sesión | `MenuConsola` |
+| RF-04 · RN-01 · RN-02 | Registrar cliente + contrato + servicio en una transacción | `ClienteService`, `ClienteRepositorioMySql` |
+| RF-05 | Listar clientes con plan y estado del contrato | `ClienteService` |
+| RF-09 (consulta) | Listar planes | `CatalogoService` |
+| RF-11 · RF-12 · RN-03 | Registrar equipos, consultarlos y cambiar su estado | `EquipoService`, `EquipoRepositorioMySql` |
+| RF-13 a RF-17 · RN-04 · RN-05 | Emitir facturas, pagar por el total (transacción), vencidas e historial | `FacturaService`, `FacturaRepositorioMySql` |
+| RF-19 · RF-20 · RN-07 | Estado del servicio y sincronización del contrato | `CatalogoService`, `ServicioRepositorioMySql` |
+| RF-21 · RF-22 · RN-06 | Solicitudes de soporte y su avance sin retroceso | `SoporteService`, `SoporteRepositorioMySql` |
 
-Convenciones (V2 §7.1): nombres en español del dominio, una clase por archivo, comentario de propósito en cada archivo y método público, consultas siempre parametrizadas, sin `catch` vacíos.
+**Pendientes en C#:** RF-06, RF-07, RF-08, RF-09 y RF-10 (alta y edición de planes), RF-18 (PDF), RF-23 (QR) y RF-24 (panel).
 
-Cómo ejecutar cada componente: [README principal](../../README.md#cómo-abrir-y-ejecutar-el-proyecto). Hallazgos de calidad: [`Code_Smells_y_Refactorizacion.md`](../../unidad-1/semana-04_T1_avance-2/Code_Smells_y_Refactorizacion.md).
+**Convenciones** (documento maestro §7.1): nombres en español del dominio, una clase por archivo, consultas siempre parametrizadas, ningún `catch` vacío y secretos fuera del código.
+
+Cómo ejecutar cada componente: [README principal](../../README.md#cómo-abrir-y-ejecutar-el-proyecto). Tolerancia a fallos: [`Tolerancia_a_Fallos.md`](../../unidad-1/semana-06_T1_entrega-parcial/Tolerancia_a_Fallos.md). Calidad: [`Code_Smells_y_Refactorizacion.md`](../../unidad-1/semana-04_T1_avance-2/Code_Smells_y_Refactorizacion.md).

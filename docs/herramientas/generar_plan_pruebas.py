@@ -119,6 +119,42 @@ CASOS_CS = [
      [("RepositoriosMySqlTests", "AuthService_ConMySql")], "Integración"),
 ]
 
+# Casos agregados en la versión final (S6), tras implementar M2, M3 y M4 en C#.
+CASOS_CS_FINAL = [
+    ("TC-FAC-04", "RF-13, RN-04", "Emisión de factura", "Contrato existente; reloj fijo 03/12/2026",
+     "Emitir(1, 35,50, hoy, hoy+15)", "Código FAC-2026-001 y estado Pendiente",
+     [("FacturaServiceTests", "Emitir_DatosValidos")], "Unitaria"),
+    ("TC-FAC-05", "RF-13", "Validación de la emisión", "—",
+     "Contrato 0; valor 0, negativo o con 3 decimales; vencimiento anterior a la emisión", "ValidacionException con el campo; ninguna factura creada",
+     [("FacturaServiceTests", "Emitir_DatosInvalidos")], "Unitaria"),
+    ("TC-FAC-06", "RF-15, RF-16, RN-05", "Pago por el valor total", "Factura Pendiente de 58,00",
+     "RegistrarPago(1, hoy, Depósito)", "PAG-2026-001; factura Pagada; valor pagado 58,00",
+     [("FacturaServiceTests", "RegistrarPago_FacturaPendiente")], "Unitaria"),
+    ("TC-FAC-07", "RN-05", "Doble pago bloqueado", "Factura ya Pagada",
+     "Pagar otra vez (servicio y, directamente, repositorio MySQL)", "ReglaNegocioException RN-05; un solo pago registrado",
+     [("FacturaServiceTests", "RegistrarPago_FacturaYaPagada"), ("ModulosMySqlTests", "Factura_PagarDosVeces")], "Unitaria + integración"),
+    ("TC-FAC-08", "RF-15", "Pago no válido", "—", "Factura inexistente; fecha futura; método fuera del enum",
+     "RegistroNoEncontradoException o ValidacionException", [("FacturaServiceTests", "RegistrarPago_FacturaInexistente")], "Unitaria"),
+    ("TC-FAC-09", "RN-04", "Facturas vencidas", "Factura Pendiente con vencimiento pasado",
+     "Listar facturas", "La factura aparece Vencida; las vigentes siguen Pendientes",
+     [("FacturaServiceTests", "Listar_AplicaRn04"), ("ModulosMySqlTests", "Factura_PendienteConVencimiento")], "Unitaria + integración"),
+    ("TC-EQU-04", "RF-11, RF-12, RN-03", "Equipos y regla RN-03", "Inventario en memoria",
+     "Registrar con y sin contrato; Asignado sin contrato; serie vacía o duplicada; cambiar estado", "Códigos EQ-NNN; ReglaNegocioException RN-03; ValidacionException; RegistroDuplicadoException",
+     [("EquipoServiceTests", "")], "Unitaria"),
+    ("TC-SOP-07", "RF-21, RF-22, RN-06", "Solicitudes de soporte", "Reloj fijo 03/12/2026",
+     "Registrar; datos inválidos; avanzar tres veces", "SOP-001 Abierto; En proceso → Resuelto; tercer avance: ReglaNegocioException RN-06",
+     [("SoporteYCatalogoServiceTests", "Registrar"), ("SoporteYCatalogoServiceTests", "Avanzar")], "Unitaria"),
+    ("TC-SOP-08", "RF-19, RF-20", "Catálogo y textos de MySQL", "—",
+     "Cambiar el estado de un servicio inexistente; convertir «En proceso», «En mantenimiento», «Depósito»", "RegistroNoEncontradoException; conversión correcta en ambos sentidos",
+     [("SoporteYCatalogoServiceTests", "CatalogoService"), ("SoporteYCatalogoServiceTests", "TextoBaseDatos")], "Unitaria"),
+    ("TC-INT-07", "RF-13, RF-15, RF-16, RF-17", "Facturación contra MySQL", "Base isp_gestion_test",
+     "Emitir y pagar con Depósito; contrato inexistente", "Factura Pagada; método «Depósito»; 0 pagos con cliente distinto al de la factura; contrato inexistente rechazado",
+     [("ModulosMySqlTests", "Factura_EmitirYPagar"), ("ModulosMySqlTests", "Factura_ContratoInexistente")], "Integración"),
+    ("TC-INT-08", "RF-11, RF-21, RF-22, RN-03, RN-06", "Equipos y soporte contra MySQL", "Base isp_gestion_test",
+     "Registrar equipo, serie duplicada, contrato inexistente, mantenimiento; registrar y avanzar solicitud", "Excepciones del dominio correctas y estados «En mantenimiento» / «En proceso» en la base",
+     [("ModulosMySqlTests", "Equipo_"), ("ModulosMySqlTests", "Soporte_")], "Integración"),
+]
+
 # Casos de tolerancia a fallos verificados manualmente con la consola (evidencias/tolerancia-fallos).
 CASOS_MANUALES = [
     ("TC-TF-M1", "RF-01, RNF-05", "Inicio de sesión en la consola con los 3 casos del foro S6",
@@ -150,7 +186,7 @@ TRAZABILIDAD = [
     ("RNF-05 (bloqueo tras 3 intentos)", "—", "TC-AUTH-12 a TC-AUTH-15, TC-INT-06, TC-TF-M1", "auth: excepción propia por caso; bloqueo; persistencia"),
     ("RNF-06 (tolerancia a fallos)", "—", "TC-TF-01 a TC-TF-07, TC-TF-M2", "app: datos dañados; guardado bloqueado; sessionStorage"),
     ("RNF-07, RN-08 (integridad referencial)", "—", "TC-INT-02", "—"),
-    ("RNF-09 (un solo comando)", "—", "dotnet test (98) y node --test (26)", "—"),
+    ("RNF-09 (un solo comando)", "—", "dotnet test y node --test (cifras en la sección 16)", "—"),
     ("RNF-11 (Chrome y Edge)", "27 casos en Chrome", "—", "Edge: [COMPLETAR: ejecución manual — responsable: Monge Dorado Esther Betzabeth]"),
     ("RNF-12 (respuesta < 2 s)", "—", "—", "— (no medido; pendiente)"),
 ]
@@ -184,7 +220,7 @@ def generar(edicion):
     resultados = leer_resultados_cs()
     js, js_total, js_ok = leer_resultados_js()
     cs_total = len(resultados); cs_ok = sum(1 for r in resultados if r["resultado"] == "Passed")
-    integracion = [r for r in resultados if r["clase"] == "RepositoriosMySqlTests"]
+    integracion = [r for r in resultados if r["clase"] in ("RepositoriosMySqlTests", "ModulosMySqlTests")]
     funcionales = leer_casos_funcionales()
 
     identificador = "GD-CSO-ISP-PP-002" if final else "GD-CSO-ISP-PP-001"
@@ -205,7 +241,7 @@ def generar(edicion):
 
     # 1-2
     d.titulo("1. Identificador del plan", 1)
-    d.parrafo(f"**{identificador}** — Plan de pruebas de ISP Manager, Grupo D, Construcción de Software, Universidad de Guayaquil. Se deriva del documento maestro V2 (§8, Estrategia de pruebas) y se mantiene en el repositorio junto al código que verifica.")
+    d.parrafo(f"**{identificador}** — Plan de pruebas de ISP Manager, Grupo D, Construcción de Software, Universidad de Guayaquil. Se deriva del documento maestro (Grupo D, 2026, §8) y se mantiene en el repositorio junto al código que verifica.")
     d.titulo("2. Introducción", 1)
     d.parrafo("ISP Manager centraliza la gestión de clientes, contratos, planes, equipos, facturación y soporte de un proveedor de servicios de internet. El proyecto tiene dos artefactos ejecutables: un **prototipo web** (HTML, CSS y JavaScript) que validó los flujos y los permisos, y la **implementación en C# (.NET 8) con MySQL 8.0**, organizada en capas de modelos, acceso a datos, servicios y presentación (consola de verificación, previa a ASP.NET Core MVC).")
     d.parrafo("Este plan define qué se prueba, cómo, con qué criterios y quién lo hace, y registra los resultados obtenidos. Según Sommerville (2011), las pruebas buscan demostrar que el software cumple sus requerimientos y descubrir defectos; por eso cada caso se rastrea a un requerimiento (RF, RNF o RN) del documento maestro.")
@@ -235,7 +271,7 @@ def generar(edicion):
         ("RF-18 exportar PDF y RF-23 canal WhatsApp/QR", "Prioridad Could; dependen de librerías CDN. Verificación manual pendiente."),
         ("RF-06 búsqueda y RF-08 contratos por cliente", "Implementados en el prototipo sin caso formal (V2 Tabla 12)."),
         ("RNF-12 tiempo de respuesta", "No se midió; requiere una prueba de rendimiento planificada para la Unidad 2."),
-        ("Facturación, equipos y soporte en C#", "Se implementan después de este plan (fase de implementación de módulos); sus pruebas se agregan a la versión siguiente." if not final else "Ver la sección de resultados: los casos de C# de estos módulos se agregaron si la fase de implementación los incluyó."),
+        ("Facturación, equipos y soporte en C#", "Se implementan después de este plan (fase de implementación de módulos); sus pruebas se agregan a la versión 2.0." if not final else "Incluidos en esta versión: casos TC-FAC-04 a TC-FAC-09, TC-EQU-04, TC-SOP-07, TC-SOP-08, TC-INT-07 y TC-INT-08."),
     ], anchos=[6.5, 9.8])
 
     # 6 enfoque
@@ -311,7 +347,7 @@ def generar(edicion):
             anchos=[1.6, 7.2, 6.2, 6.6, 1.6, 2.2], tam=7.5)
     d.titulo("14.2 Casos automatizados en C# (unitarias e integración)", 2)
     filas = []
-    for (cid, req, desc, pre, pasos, esperado, refs, tipo) in CASOS_CS:
+    for (cid, req, desc, pre, pasos, esperado, refs, tipo) in CASOS_CS + (CASOS_CS_FINAL if final else []):
         estado, detalle = resultado_caso(resultados, refs)
         metodos = "; ".join(f"{c}.{p}*" if p else f"{c} (todas)" for c, p in refs)
         filas.append((cid, req, tipo, desc, pre, pasos, esperado, f"{detalle} · {metodos}", estado))
@@ -325,8 +361,14 @@ def generar(edicion):
     d.tabla(["#", "Prueba", "Resultado"], [(i, nombre, "Aprobada" if marca == "✔" else "Fallida") for i, (marca, nombre) in enumerate(js, 1)],
             anchos=[1, 19, 3], tam=7.5)
     d.titulo("15. Matriz de trazabilidad: requerimientos → casos", 1)
+    traza = [list(f) for f in TRAZABILIDAD]
+    if final:
+        extra = {"RF-11, RF-12, RN-03": "TC-EQU-04, TC-INT-08", "RF-13 a RF-17, RN-04, RN-05": "TC-FAC-04 a TC-FAC-09, TC-INT-07",
+                 "RF-19 a RF-22, RN-06, RN-07": "TC-SOP-05 a TC-SOP-08, TC-INT-04, TC-INT-05, TC-INT-08, TC-TF-M3"}
+        for f in traza:
+            if f[0] in extra: f[2] = extra[f[0]]
     d.tabla(["Requerimientos", "Casos funcionales (prototipo)", "Casos C# y de tolerancia", "Pruebas unitarias del prototipo"],
-            TRAZABILIDAD, anchos=[5, 4.4, 7.2, 8.6], tam=7.5,
+            traza, anchos=[5, 4.4, 7.2, 8.6], tam=7.5,
             nota="Los requerimientos sin caso formal se dejan visibles a propósito: son pendientes reales, no omisiones del documento.")
     d.vertical()
 
@@ -338,6 +380,7 @@ def generar(edicion):
         ("Unitarias C# (xUnit)", str(cs_total - len(integracion)), str(cs_ok - sum(1 for r in integracion if r['resultado'] == 'Passed')), str((cs_total - len(integracion)) - (cs_ok - sum(1 for r in integracion if r['resultado'] == 'Passed'))), "03/12/2026", "evidencias/pruebas/01 y 05"),
         ("Integración C# contra MySQL", str(len(integracion)), str(sum(1 for r in integracion if r['resultado'] == 'Passed')), str(sum(1 for r in integracion if r['resultado'] != 'Passed')), "03/12/2026", "evidencias/pruebas/01 y 05"),
         ("Tolerancia a fallos en ejecución", "3", "3", "0", "03/12/2026", "evidencias/tolerancia-fallos/"),
+    ] + ([("Módulos M2–M4 en consola (permisos, RN-03, RN-05, RN-06)", "1 recorrido", "1", "0", "03/12/2026", "evidencias/modulos/")] if final else []) + [
     ], anchos=[4.4, 2.2, 1.9, 1.7, 2, 4.1], tam=8,
         nota="Las ejecuciones automatizadas cuentan cada caso parametrizado ([Theory]) por separado. Las cifras se leen de los archivos de evidencia al generar el documento.")
     if final:
@@ -364,7 +407,7 @@ def generar(edicion):
         ("Responsable del plan (S5)", INTEGRANTES[7][0], "[COMPLETAR]", "[COMPLETAR]"),
         ("Revisión de la entrega parcial (S6)", INTEGRANTES[4][0], "[COMPLETAR]", "[COMPLETAR]"),
     ], anchos=[4.5, 6, 3, 2.8])
-    d.referencias(["iso29119", "sommerville", "pressman", "v2", "repo"])
+    d.referencias(["iso29119", "sommerville", "v2"])
 
     destino = (RAIZ / "unidad-1" / "semana-06_T1_entrega-parcial" / "Plan_de_Pruebas_GrupoD_Final.docx") if final \
         else (RAIZ / "unidad-1" / "semana-05_T1_avance-3-plan-de-pruebas" / "Plan_de_Pruebas_GrupoD.docx")
