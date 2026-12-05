@@ -1,14 +1,15 @@
 ﻿# Pruebas del proyecto
 
-Hay tres baterías de pruebas, todas ejecutables con un solo comando desde la raíz del repositorio (RNF-09).
+Hay cuatro baterías de pruebas, todas ejecutables con un solo comando desde la raíz del repositorio (RNF-09).
 
-| Batería | Qué cubre | Comando | Resultado al 03/12/2026 |
+| Batería | Qué cubre | Comando | Resultado al 05/12/2026 |
 |---|---|---|---|
 | **Prototipo web** ([`prototipo.test.cjs`](prototipo.test.cjs)) | Inicio de sesión, permisos, **bloqueo tras 3 intentos**, persistencia, recuperación ante almacenamiento dañado o bloqueado, **escape de HTML** y formularios de los 4 módulos | `node --test proyecto/tests/prototipo.test.cjs` (Node.js 22+) | 26/26 aprobadas |
-| **C# unitarias** ([`SistemaGestionISP.Tests/Unitarias`](SistemaGestionISP.Tests/Unitarias)) | `AuthService` y sus 3 excepciones, hash PBKDF2, `ValidadorCliente`, servicios de los 4 módulos (RN-03 a RN-07), reintentos, conexión, permisos y log | `dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"` | 112/112 aprobadas |
-| **C# integración** ([`SistemaGestionISP.Tests/Integracion`](SistemaGestionISP.Tests/Integracion)) | Repositorios y `AuthService` contra MySQL real: transacción y **rollback**, RN-01, RN-05 (doble pago), RN-07, bloqueo persistente, equipos y soporte | `dotnet test proyecto/SistemaGestionISP.sln` con `ISP_DB_CONNECTION_PRUEBAS` definida | 14/14 aprobadas |
+| **C# unitarias** ([`SistemaGestionISP.Tests/Unitarias`](SistemaGestionISP.Tests/Unitarias)) | `AuthService` y sus 3 excepciones, hash PBKDF2, `ValidadorCliente`, servicios de los 4 módulos (RN-03 a RN-07) y de RF-06 a RF-10, RF-23 y RF-24, reintentos, conexión, permisos y log | `dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"` | 150/150 aprobadas |
+| **C# web** ([`SistemaGestionISP.Tests/Web`](SistemaGestionISP.Tests/Web)) | Aplicación ASP.NET Core MVC real en memoria (`WebApplicationFactory`) con repositorios dobles: ingreso y sus 3 excepciones, bloqueo y desbloqueo, 403 por rol, anti-CSRF, validación, páginas 404/503 sin detalles internos y un flujo por módulo (M1–M4, PDF, QR y panel) | Incluida en el comando anterior | 50/50 aprobadas |
+| **C# integración** ([`SistemaGestionISP.Tests/Integracion`](SistemaGestionISP.Tests/Integracion)) | Repositorios y `AuthService` contra MySQL real: transacción y **rollback**, RN-01, RN-05 (doble pago), RN-07, bloqueo persistente, equipos, soporte, RF nuevos y **6 flujos web de punta a punta** | `dotnet test proyecto/SistemaGestionISP.sln` con `ISP_DB_CONNECTION_PRUEBAS` definida | 26/26 aprobadas |
 
-Además, los **27 casos funcionales** del prototipo (ejecución manual en el navegador) están en [`plan_de_pruebas.md`](plan_de_pruebas.md). El plan completo en Word/PDF está en [`unidad-1/semana-05_T1_avance-3-plan-de-pruebas`](../../unidad-1/semana-05_T1_avance-3-plan-de-pruebas). Las salidas de ejecución y la cobertura se guardan en [`evidencias/pruebas/`](../../evidencias/pruebas/).
+Además, los **27 casos funcionales** del prototipo (ejecución manual en el navegador) están en [`plan_de_pruebas.md`](plan_de_pruebas.md). El plan completo en Word/PDF está en [`unidad-1/semana-05_T1_avance-3-plan-de-pruebas`](../../unidad-1/semana-05_T1_avance-3-plan-de-pruebas). Las salidas de ejecución y la cobertura se guardan en [`evidencias/web/`](../../evidencias/web/) (05/12/2026: 226/226, 81,5 % de líneas) y [`evidencias/pruebas/`](../../evidencias/pruebas/) (03/12/2026). El recorrido de la web con cada rol se automatiza con [`docs/herramientas/capturas_web.cjs`](../../docs/herramientas/capturas_web.cjs) (Playwright).
 
 ## Pruebas del prototipo
 

@@ -8,8 +8,8 @@ Docente: Ph.D. Franklin Ricardo Parrales Bravo
 > Centraliza clientes y contratos, planes y equipos, facturación con registro de pagos, y estado del servicio con soporte básico, con control de acceso por roles.
 
 > 📘 **Documento maestro.** Contiene el alcance, los requerimientos, el diseño detallado, la calidad, las pruebas, la tolerancia a fallos, el mantenimiento y la trazabilidad con la asignatura.
-> - **Vigente: versión 3.0 (03/12/2026), Diseño Detallado ACTUALIZADO:** [`Diseno_Detallado_GrupoD_Actualizado.pdf`](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf) ([.docx](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.docx)).
-> - Versión anterior: [V2 del 25/11/2026](unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf).
+> - **Vigente: versión 3.1 (05/12/2026), Diseño Detallado ACTUALIZADO:** [`Diseno_Detallado_GrupoD_Actualizado.pdf`](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf) ([.docx](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.docx)).
+> - Versiones anteriores: 3.0 (03/12/2026, en el historial de Git) y [V2 del 25/11/2026](unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf).
 >
 > 👋 **¿Es tu primera vez aquí?** Lee primero [`NOTAS_PARA_EL_EQUIPO.md`](NOTAS_PARA_EL_EQUIPO.md). Para verificar tu parte: [`docs/informe/VERIFICACION_DEL_EQUIPO.md`](docs/informe/VERIFICACION_DEL_EQUIPO.md).
 
@@ -74,23 +74,24 @@ El aporte de cada integrante se comprueba en el historial de commits, así que c
 | Capa | Prototipo funcional (Avance 1) | Implementación (C#) |
 | :--- | :--- | :--- |
 | Lenguaje | JavaScript (ES6) | C# |
-| Plataforma | Navegador web · Tailwind CSS 3.4 | .NET 8 (consola de verificación) → ASP.NET Core MVC en la Unidad 2 |
+| Plataforma | Navegador web · Tailwind CSS 3.4 | .NET 8 · **ASP.NET Core MVC** (vistas Razor + Bootstrap) y consola de verificación |
 | Persistencia | `localStorage` del navegador | MySQL 8.0 · base `isp_gestion_db` (10 tablas + CC-01) |
-| Pruebas | Node.js 22+ (`node:test`) · 26 pruebas | xUnit 2.5 + coverlet · 126 pruebas (112 unitarias + 14 de integración) |
+| Pruebas | Node.js 22+ (`node:test`) · 26 pruebas | xUnit 2.5 + coverlet + WebApplicationFactory · 226 pruebas (150 unitarias, 50 web y 26 de integración) · recorrido con Playwright |
+| Librerías | jsPDF y qrcode.js (CDN) | MySql.Data · QuestPDF (PDF, licencia Community) · QRCoder (QR, MIT) |
 | IDE | Visual Studio Code | Visual Studio Code + C# Dev Kit (o Visual Studio 2022) |
 | Control de versiones | Git + GitHub | Git + GitHub (ramas, Pull Requests, CI) |
 
-**Estado de la implementación (03/12/2026).**
-- **Construidas y probadas** en C#:
-  - capas de **modelos, datos, repositorios y servicios** de los cuatro módulos y del acceso;
-  - **tolerancia a fallos**: excepciones propias, bloqueo tras 3 intentos, reintentos, transacciones con rollback y log.
-- **Pendiente para la Unidad 2:** la capa web **ASP.NET Core MVC**.
+**Estado de la implementación (05/12/2026).**
+- **Los 24 RF del documento maestro** están implementados en las cuatro capas (vista, controlador, servicios y datos) y probados.
+- **Aplicación web ASP.NET Core MVC** con inicio de sesión, bloqueo tras 3 intentos, roles comprobados en el servidor, los módulos M1–M4, exportación a PDF, contacto con QR y panel general.
+- **Tolerancia a fallos**: excepciones propias, reintentos, transacciones con rollback, captura por niveles, páginas de error sin detalles internos y log.
+- **Avance según la Tabla 32: 100 %** (cálculo en el §15.8 del documento maestro v3.1 y en [BIT_07](bitacoras/BIT_07_GRUPO-D_05122026.pdf)).
 
-Detalle en [`proyecto/src/README.md`](proyecto/src/README.md) y en el §15 del documento maestro v3.0.
+Detalle en [`proyecto/src/README.md`](proyecto/src/README.md) y en el §15 del documento maestro v3.1.
 
 ## Cómo abrir y ejecutar el proyecto
 
-Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro §10.3 y §15.6).
+Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro §10.3 y §15.7).
 
 **Requisitos previos:**
 - Git 2.40 o posterior;
@@ -125,7 +126,8 @@ Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro �
 
 4. Ejecutar `proyecto/database/base_datos_isp.sql`:
    - *Workbench:* `File → Open SQL Script…` → botón del rayo.
-   - *Terminal:* `mysql -u root -p < proyecto/database/base_datos_isp.sql`.
+   - *Terminal (cmd o bash):* `mysql -u root -p < proyecto/database/base_datos_isp.sql`.
+   - *PowerShell:* `mysql -u root -p --default-character-set=utf8mb4 -e "source proyecto/database/base_datos_isp.sql"`. **No** uses `Get-Content … | mysql`: PowerShell 5.1 daña las tildes («Técnico» queda «TÃ©cnico») y el ingreso del técnico falla.
 
    Debe quedar `isp_gestion_db` con **10 tablas**. El script es **repetible**: cada ejecución borra y recrea la base con los datos de demostración.
 
@@ -149,25 +151,49 @@ Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro �
    - M4: 4, 5 y 15–17;
    - desbloqueo de cuentas (solo Administrador): 7.
 
-   Los errores se registran en la carpeta `logs/`.
+   Los errores se registran en la carpeta `logs/`. *La consola es una herramienta de verificación; la aplicación principal es la web (sección E).*
 
 ### D. Pruebas automatizadas
 
 8. Desde la raíz del repositorio:
    ```bash
    node --test proyecto/tests/prototipo.test.cjs                      # prototipo: 26 pruebas
-   dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"   # C#: 112 unitarias, sin MySQL
+   dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"   # C#: 200 unitarias y web, sin MySQL
    ```
 9. Pruebas de integración contra MySQL: crean y usan la base aparte `isp_gestion_test`, sin tocar `isp_gestion_db`.
    ```powershell
    $env:ISP_DB_CONNECTION_PRUEBAS = "Server=localhost;Uid=TU_USUARIO;Pwd=TU_CLAVE;"
-   dotnet test proyecto/SistemaGestionISP.sln --collect:"XPlat Code Coverage"   # 126 pruebas
+   dotnet test proyecto/SistemaGestionISP.sln --collect:"XPlat Code Coverage"   # 226 pruebas
    ```
-   Detalle en [`proyecto/tests/README.md`](proyecto/tests/README.md). Resultados y cobertura en [`evidencias/pruebas/`](evidencias/pruebas/).
+   Detalle en [`proyecto/tests/README.md`](proyecto/tests/README.md). Resultados y cobertura en [`evidencias/web/`](evidencias/web/) (05/12/2026) y [`evidencias/pruebas/`](evidencias/pruebas/) (03/12/2026).
+
+### E. Aplicación ASP.NET Core MVC (`proyecto/src/SistemaGestionISP.Web`)
+
+10. Con la base del paso 4 y la variable `ISP_DB_CONNECTION` del paso 5 definida **en la misma terminal**:
+    ```bash
+    dotnet run --project proyecto/src/SistemaGestionISP.Web --launch-profile http
+    ```
+    Abrir **http://localhost:5213** en Chrome o Edge. *En VS Code o Visual Studio: elegir el proyecto `SistemaGestionISP.Web` como proyecto de inicio y pulsar `F5` (perfil `http`).*
+11. Ingresar con un perfil de la tabla del paso 3. Cada rol ve solo sus módulos (documento maestro, Tabla 10):
+
+    | Rol | Módulos | Puede |
+    |---|---|---|
+    | Administrador | Todos + «Desbloquear cuentas» | Consultar y editar todo; desbloquear cuentas |
+    | Gerente | Todos | Solo consultar (el servidor responde 403 si intenta editar) |
+    | Secretario | Clientes y contratos · Servicio y soporte | Registrar, buscar y editar clientes y contratos; soporte |
+    | Cajero | Facturación y pagos | Emitir facturas, registrar pagos, ver el historial y exportar a PDF |
+    | Técnico | Planes y equipos · Servicio y soporte | Planes, equipos, estado del servicio y solicitudes |
+
+    Todos ven el **panel general** (indicadores) y **Contacto** (QR hacia WhatsApp). Tres contraseñas incorrectas bloquean la cuenta; el Administrador la desbloquea en «Desbloquear cuentas».
+12. La configuración (`appsettings.json`) **no lleva contraseñas**: la conexión siempre sale de `ISP_DB_CONNECTION`. Los errores se registran en `proyecto/src/SistemaGestionISP.Web/logs/`; si MySQL no responde, la web reintenta 3 veces y muestra una página «Base de datos no disponible» sin detalles internos.
+
+    Evidencia de una ejecución completa con cada rol (31 capturas): [`evidencias/web/`](evidencias/web/).
 
 | Problema frecuente | Causa y solución |
 | :--- | :--- |
-| `[CONFIGURACIÓN] No está definida la variable de entorno ISP_DB_CONNECTION` | Falta el paso 5 (o se definió en otra terminal). |
+| `[CONFIGURACIÓN] No está definida la variable de entorno ISP_DB_CONNECTION` (consola) o «Base de datos no disponible» (web) | Falta el paso 5 (o se definió en otra terminal), o MySQL no está iniciado. |
+| La web muestra «Error inesperado» al ingresar como Técnico | El script se cargó con `Get-Content \| mysql` y las tildes se dañaron: vuelve a cargarlo como indica el paso 4. |
+| `Failed to bind to address http://127.0.0.1:5213` | Ya hay otra copia de la web abierta: ciérrala o usa `--urls http://localhost:5300`. |
 | `[SIN CONEXIÓN] La base de datos no está disponible (se realizaron 3 intentos)` | MySQL no está iniciado o no escucha en el host y puerto de la cadena. |
 | `Access denied for user` | Usuario o contraseña de la cadena incorrectos. |
 | `Unknown database 'isp_gestion_db'` | No se ejecutó el script del paso 4. |
@@ -187,18 +213,19 @@ Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro �
 │   ├── semana-04_T1_avance-2/                  Avance 2: documento maestro V2, code smells, artículo
 │   ├── semana-05_T1_avance-3-plan-de-pruebas/  Plan de pruebas v1.0
 │   ├── semana-05_foro_casos-de-prueba/         Casos para el foro
-│   ├── semana-06_T1_entrega-parcial/           Diseño ACTUALIZADO v3.0, plan final, tolerancia, artículo
+│   ├── semana-06_T1_entrega-parcial/           Diseño ACTUALIZADO v3.1, plan final, tolerancia, artículo
 │   └── semana-06_foro_tolerancia-a-fallos/     Código para el foro
 ├── unidad-2/                    Plan de mantenimiento (borrador anticipado)
 ├── unidad-3/
 ├── proyecto/
-│   ├── SistemaGestionISP.sln    Solución: aplicación + pruebas
+│   ├── SistemaGestionISP.sln    Solución: web, consola y pruebas
 │   ├── database/                Script SQL único (isp_gestion_db, CC-01 aplicado) e historial de cambios
 │   ├── src/
 │   │   ├── prototipo-web/       Prototipo funcional (index.html, js/)
-│   │   └── SistemaGestionISP/   C#: Models, Data, Repositories, Servicios, Excepciones, Consola
-│   └── tests/                   prototipo.test.cjs, SistemaGestionISP.Tests (xUnit), plan_de_pruebas.md
-├── evidencias/                  Salidas reales de compilación, pruebas y tolerancia a fallos
+│   │   ├── SistemaGestionISP/   C#: Models, Data, Repositories, Servicios, Excepciones, Consola
+│   │   └── SistemaGestionISP.Web/  ASP.NET Core MVC: Controllers, Views, Infraestructura, Reportes
+│   └── tests/                   prototipo.test.cjs, SistemaGestionISP.Tests (xUnit: unitarias, web e integración), plan_de_pruebas.md
+├── evidencias/                  Salidas reales de compilación, pruebas, tolerancia a fallos y la web (capturas)
 ├── docs/
 │   ├── informe/                 Estado inicial, informe final y verificación del equipo
 │   ├── diseno/                  Diagramas (PNG y Mermaid)
