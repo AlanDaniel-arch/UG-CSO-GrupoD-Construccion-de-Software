@@ -1,0 +1,5 @@
+# Paso 2-3 (A): prototipo del clon limpio en Chrome headless (03-04/12/2026)
+bytes del DOM: 91738
+perfiles de demostracion: data-demo-user="admin" data-demo-user="cajero" data-demo-user="gerente" data-demo-user="secretario" data-demo-user="tecnico" 
+contacto mostrado: id="contact-phone">0990000000 (+593 99 000 0000) | id="contact-mail">soporte@ispmanager.ec
+datos personales anteriores presentes: 0

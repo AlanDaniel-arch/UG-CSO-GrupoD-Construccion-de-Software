@@ -1,0 +1,63 @@
+# ci.yml — Integración continua del Grupo D.
+# Propósito: en cada push y Pull Request ejecutar la batería de regresión (V2 §8.1, RNF-09):
+#   1) pruebas del prototipo web (node --test),
+#   2) compilación de la solución C# y pruebas unitarias (sin base de datos),
+#   3) pruebas de integración contra un MySQL 8.0 temporal (servicio de GitHub Actions).
+# Un PR solo se une con este flujo en verde (regla de protección de main, ver CONTRIBUTING.md).
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  prototipo:
+    name: Prototipo web (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test proyecto/tests/prototipo.test.cjs
+
+  csharp:
+    name: C# (build + pruebas unitarias)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet restore proyecto/SistemaGestionISP.sln
+      # -warnaserror: una advertencia (por ejemplo, un miembro público sin comentario XML) rompe el build.
+      - run: dotnet build proyecto/SistemaGestionISP.sln --no-restore -warnaserror
+      - run: dotnet test proyecto/SistemaGestionISP.sln --no-build --filter "Categoria!=Integracion" --logger "console;verbosity=normal"
+
+  integracion:
+    name: C# (integración contra MySQL 8.0)
+    runs-on: ubuntu-latest
+    needs: csharp
+    services:
+      mysql:
+        image: mysql:8.0
+        # Contenedor desechable solo para las pruebas: root sin contraseña y sin datos reales.
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      ISP_DB_CONNECTION_PRUEBAS: "Server=127.0.0.1;Port=3306;Uid=root;"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria=Integracion" --logger "console;verbosity=normal"

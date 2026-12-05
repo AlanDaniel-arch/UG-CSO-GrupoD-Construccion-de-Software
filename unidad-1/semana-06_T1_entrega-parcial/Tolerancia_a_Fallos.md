@@ -164,7 +164,7 @@ dotnet run --project proyecto/src/SistemaGestionISP
 #    admin / admin123, opción 7, cajero -> cuenta desbloqueada
 # 3. Detener MySQL y repetir la opción 6 -> 3 reintentos y [SIN CONEXIÓN]; la consola sigue abierta
 # 4. Pruebas automatizadas
-node --test proyecto/tests/
+node --test proyecto/tests/prototipo.test.cjs
 dotnet test proyecto/SistemaGestionISP.sln
 ```
 
