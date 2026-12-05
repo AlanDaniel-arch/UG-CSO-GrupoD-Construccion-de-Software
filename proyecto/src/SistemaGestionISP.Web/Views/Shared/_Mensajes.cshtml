@@ -1,0 +1,15 @@
+@* Archivo: Views/Shared/_Mensajes.cshtml · Propósito: confirmación de cada operación (RNF-01) y avisos. *@
+@if (TempData["Exito"] is string exito)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="status" id="mensaje-exito">
+        @exito
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (TempData["Aviso"] is string aviso)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert" id="mensaje-aviso">
+        @aviso
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}

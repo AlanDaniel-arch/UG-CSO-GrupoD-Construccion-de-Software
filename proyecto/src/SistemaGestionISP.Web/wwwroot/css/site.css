@@ -1,0 +1,6 @@
+/* Archivo: wwwroot/css/site.css · Propósito: ajustes de estilo sobre Bootstrap (colores del prototipo). */
+.bg-isp { background-color: #0b2447; }
+.btn-primary { background-color: #19376d; border-color: #19376d; }
+.btn-primary:hover, .btn-primary:focus { background-color: #0b2447; border-color: #0b2447; }
+.table td, .table th { vertical-align: middle; }
+.kpi-valor { font-size: 1.75rem; font-weight: 600; }

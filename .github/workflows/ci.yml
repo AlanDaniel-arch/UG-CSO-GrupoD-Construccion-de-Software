@@ -1,8 +1,11 @@
 # ci.yml — Integración continua del Grupo D.
 # Propósito: en cada push y Pull Request ejecutar la batería de regresión (V2 §8.1, RNF-09):
 #   1) pruebas del prototipo web (node --test),
-#   2) compilación de la solución C# y pruebas unitarias (sin base de datos),
-#   3) pruebas de integración contra un MySQL 8.0 temporal (servicio de GitHub Actions).
+#   2) compilación de la solución C# (consola, aplicación web ASP.NET Core MVC y pruebas), pruebas unitarias
+#      y pruebas web con WebApplicationFactory (sin base de datos), y publicación de la web,
+#   3) pruebas de integración contra un MySQL 8.0 temporal (servicio de GitHub Actions), incluidas las
+#      pruebas web de punta a punta (vista → controlador → servicio → MySQL).
+# Los nombres de los trabajos son los checks obligatorios de la protección de main: no cambiarlos.
 # Un PR solo se une con este flujo en verde (regla de protección de main, ver CONTRIBUTING.md).
 name: CI
 
@@ -37,6 +40,8 @@ jobs:
       # -warnaserror: una advertencia (por ejemplo, un miembro público sin comentario XML) rompe el build.
       - run: dotnet build proyecto/SistemaGestionISP.sln --no-restore -warnaserror
       - run: dotnet test proyecto/SistemaGestionISP.sln --no-build --filter "Categoria!=Integracion" --logger "console;verbosity=normal"
+      # La aplicación web se puede publicar (lo que se desplegaría en un servidor).
+      - run: dotnet publish proyecto/src/SistemaGestionISP.Web/SistemaGestionISP.Web.csproj -c Release -o publicacion-web
 
   integracion:
     name: C# (integración contra MySQL 8.0)

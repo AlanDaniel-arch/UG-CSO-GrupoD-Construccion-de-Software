@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Aplicación ASP.NET Core MVC de ISP Manager (V2 §6.2, CC-11). Capa de presentación y control:
+       reutiliza Models, Repositories y Servicios del proyecto SistemaGestionISP sin duplicar lógica. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- V2 §7.1: cada miembro público lleva comentario de propósito; el compilador avisa (CS1591) si falta. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>SistemaGestionISP.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SistemaGestionISP\SistemaGestionISP.csproj" />
+  </ItemGroup>
+
+</Project>
