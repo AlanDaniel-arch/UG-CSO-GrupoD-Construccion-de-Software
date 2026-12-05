@@ -1,0 +1,40 @@
+@* Archivo: Views/Clientes/Contratos.cshtml · Propósito: contratos de un cliente con su plan y servicio (RF-08). *@
+@model List<ContratoResumen>
+@{
+    var cliente = (Cliente)ViewData["Cliente"]!;
+    ViewData["Title"] = "Contratos de " + cliente.NombresApellidos;
+    bool editar = User.PuedeEditar(Modulo.Clientes);
+}
+<h1 class="h3 mb-1">Contratos</h1>
+<p class="text-muted">@cliente.NombresApellidos · @cliente.Identificacion</p>
+<div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table mb-0" id="tabla-contratos">
+        <thead class="table-light">
+            <tr><th>Contrato</th><th>Plan</th><th>Precio</th><th>Inicio</th><th>Estado del contrato</th><th>Servicio</th><th></th></tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="7" class="text-center text-muted py-4">El cliente no tiene contratos.</td></tr>
+            }
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.CodigoContrato</td>
+                    <td>@c.NombrePlan</td>
+                    <td>@Opciones.Moneda(c.PrecioMensual)</td>
+                    <td>@Opciones.Fecha(c.FechaInicio)</td>
+                    <td>@c.EstadoContrato.ATexto()</td>
+                    <td>@(c.EstadoServicio?.ATexto() ?? "—")</td>
+                    <td>
+                        @if (editar)
+                        {
+                            <a class="btn btn-sm btn-outline-primary" asp-action="EditarContrato" asp-route-id="@c.IdContrato">Editar contrato</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<a class="btn btn-link mt-3 ps-0" asp-action="Index">← Volver a clientes</a>

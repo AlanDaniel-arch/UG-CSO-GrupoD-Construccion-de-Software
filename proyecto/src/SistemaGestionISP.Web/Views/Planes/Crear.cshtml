@@ -1,0 +1,23 @@
+@* Archivo: Views/Planes/Crear.cshtml · Propósito: registro de un plan (RF-09). *@
+@model PlanFormViewModel
+@{
+    ViewData["Title"] = "Nuevo plan";
+}
+<h1 class="h3 mb-3">Nuevo plan de Internet</h1>
+<form asp-action="Crear" method="post" class="bg-white p-4 rounded shadow-sm" id="form-plan">
+    <div class="row g-3 mb-3">
+        <div class="col-md-3">
+            <label asp-for="CodigoPlan" class="form-label"></label>
+            <input asp-for="CodigoPlan" class="form-control" maxlength="10" />
+            <span asp-validation-for="CodigoPlan" class="text-danger small"></span>
+        </div>
+    </div>
+    <partial name="_Campos" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Registrar</button>
+        <a class="btn btn-link" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

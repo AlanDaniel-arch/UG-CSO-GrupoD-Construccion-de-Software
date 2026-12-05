@@ -1,0 +1,25 @@
+@* Archivo: Views/Planes/_Campos.cshtml · Propósito: campos comunes del formulario de plan. *@
+@model PlanFormViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="NombrePlan" class="form-label"></label>
+        <input asp-for="NombrePlan" class="form-control" maxlength="100" />
+        <span asp-validation-for="NombrePlan" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Velocidad" class="form-label"></label>
+        <input asp-for="Velocidad" class="form-control" maxlength="40" placeholder="300 Mbps" />
+        <span asp-validation-for="Velocidad" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="PrecioMensual" class="form-label"></label>
+        <input asp-for="PrecioMensual" class="form-control" type="number" step="0.01" min="0.01" />
+        <span asp-validation-for="PrecioMensual" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="2" maxlength="1000"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger small"></span>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+@* Archivo: Views/Clientes/Crear.cshtml · Propósito: registro de cliente con su contrato y plan (RF-04). *@
+@model ClienteFormViewModel
+@{
+    ViewData["Title"] = "Registrar cliente";
+}
+<h1 class="h3 mb-3">Registrar cliente y contrato</h1>
+<form asp-action="Crear" method="post" class="bg-white p-4 rounded shadow-sm" id="form-cliente">
+    <partial name="_Campos" model="Model" />
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <label asp-for="IdPlan" class="form-label"></label>
+            <select asp-for="IdPlan" asp-items="Model.Planes" class="form-select">
+                <option value="0">— Seleccione un plan —</option>
+            </select>
+            <span asp-validation-for="IdPlan" class="text-danger small"></span>
+        </div>
+    </div>
+    <p class="small text-muted mt-3">El cliente, su contrato y su servicio se guardan juntos: si algo falla, no se guarda nada.</p>
+    <button type="submit" class="btn btn-primary">Registrar</button>
+    <a class="btn btn-link" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

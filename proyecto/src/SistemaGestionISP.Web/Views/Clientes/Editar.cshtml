@@ -1,0 +1,17 @@
+@* Archivo: Views/Clientes/Editar.cshtml · Propósito: edición de los datos del cliente (RF-07). *@
+@model ClienteFormViewModel
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+<h1 class="h3 mb-3">Editar cliente</h1>
+<form asp-action="Editar" asp-route-id="@Model.IdCliente" method="post" class="bg-white p-4 rounded shadow-sm" id="form-cliente">
+    <partial name="_Campos" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a class="btn btn-outline-secondary" asp-action="Contratos" asp-route-id="@Model.IdCliente">Ver contratos</a>
+        <a class="btn btn-link" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
