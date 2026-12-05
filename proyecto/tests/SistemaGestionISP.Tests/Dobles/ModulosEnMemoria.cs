@@ -123,8 +123,47 @@ namespace SistemaGestionISP.Tests.Dobles
         /// <summary>Servicios guardados.</summary>
         public List<ServicioResumen> Servicios { get; } = new() { new ServicioResumen { IdServicio = 1, EstadoServicio = EstadoServicio.Activo } };
 
+        /// <summary>Planes guardados.</summary>
+        public List<PlanInternet> Planes { get; } = new()
+        {
+            new PlanInternet { IdPlan = 1, CodigoPlan = "PLN-01", NombrePlan = "Fibra Hogar 100", Velocidad = "100 Mbps", PrecioMensual = 25m },
+            new PlanInternet { IdPlan = 2, CodigoPlan = "PLN-02", NombrePlan = "Fibra Plus 250", Velocidad = "250 Mbps", PrecioMensual = 35m, Estado = EstadoPlan.Inactivo }
+        };
+
         /// <inheritdoc />
-        public List<PlanInternet> Listar() => new() { new PlanInternet { IdPlan = 1, NombrePlan = "Fibra Hogar 100" } };
+        public List<PlanInternet> Listar() => Planes.ToList();
+
+        /// <inheritdoc />
+        public PlanInternet? Obtener(int idPlan)
+        {
+            // Copia, como una base de datos real: modificar el objeto devuelto no cambia lo guardado.
+            var p = Planes.FirstOrDefault(x => x.IdPlan == idPlan);
+            return p is null ? null : new PlanInternet
+            {
+                IdPlan = p.IdPlan, CodigoPlan = p.CodigoPlan, NombrePlan = p.NombrePlan, Velocidad = p.Velocidad,
+                PrecioMensual = p.PrecioMensual, Descripcion = p.Descripcion, Estado = p.Estado
+            };
+        }
+
+        /// <inheritdoc />
+        public int Registrar(PlanInternet plan)
+        {
+            if (Planes.Any(p => p.CodigoPlan == plan.CodigoPlan))
+                throw new RegistroDuplicadoException("código de plan", plan.CodigoPlan, null);
+            plan.IdPlan = Planes.Max(p => p.IdPlan) + 1;
+            Planes.Add(plan);
+            return plan.IdPlan;
+        }
+
+        /// <inheritdoc />
+        public bool Actualizar(PlanInternet plan)
+        {
+            int i = Planes.FindIndex(p => p.IdPlan == plan.IdPlan);
+            if (i < 0) return false;
+            plan.CodigoPlan = Planes[i].CodigoPlan; // el código no se modifica
+            Planes[i] = plan;
+            return true;
+        }
 
         /// <inheritdoc />
         List<ServicioResumen> IServicioRepositorio.Listar() => Servicios.ToList();

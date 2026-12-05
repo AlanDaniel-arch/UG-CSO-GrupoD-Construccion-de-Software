@@ -14,4 +14,20 @@ namespace SistemaGestionISP.Models
         /// <summary>Terminado definitivamente.</summary>
         Cancelado
     }
+
+    /// <summary>Reglas de negocio que dependen del estado del contrato.</summary>
+    public static class EstadoContratoExtensiones
+    {
+        /// <summary>
+        /// RN-07 en sentido inverso (al editar el contrato, RF-07): contrato Activo → servicio Activo;
+        /// Suspendido o Cancelado → servicio Suspendido. Es el mismo comportamiento del prototipo
+        /// (<c>forms.js</c>, edición de cliente y contrato).
+        /// </summary>
+        /// <param name="estado">Nuevo estado del contrato.</param>
+        /// <returns>Estado que debe tener su servicio.</returns>
+        public static EstadoServicio AEstadoServicio(this EstadoContrato estado)
+        {
+            return estado == EstadoContrato.Activo ? EstadoServicio.Activo : EstadoServicio.Suspendido;
+        }
+    }
 }
