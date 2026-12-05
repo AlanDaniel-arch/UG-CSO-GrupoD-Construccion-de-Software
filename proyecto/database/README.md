@@ -5,7 +5,7 @@
 | Archivo | Para qué sirve |
 |---|---|
 | [`base_datos_isp.sql`](base_datos_isp.sql) | Crea la base `isp_gestion_db`, sus 10 tablas y los datos de demostración. **Es el único script oficial.** |
-| [`cambios/CC-01_bloqueo_cuentas.sql`](cambios/CC-01_bloqueo_cuentas.sql) | Cambio CC-01 (bloqueo de cuentas, S6). **Pendiente**, todavía no forma parte del esquema. |
+| [`cambios/CC-01_bloqueo_cuentas.sql`](cambios/CC-01_bloqueo_cuentas.sql) | Cambio CC-01 (bloqueo de cuentas). **Aplicado el 03/12/2026**: las columnas `intentos_fallidos` y `bloqueada` ya están en `usuarios`. Se conserva como registro del control de cambios; **no ejecutarlo**. |
 
 ## Cómo crearla
 
@@ -19,3 +19,17 @@ Debe quedar el esquema `isp_gestion_db` con 10 tablas: `usuarios`, `clientes`, `
 ## Historia (por qué hay un solo script)
 
 Hasta el 25/11/2026 existían dos esquemas: `isp_gestion` (5 tablas, de la primera versión en consola) e `isp_gestion_db` (10 tablas, del prototipo). El documento maestro V2 adoptó el segundo, por lo que el primero se retiró y el código C# se adaptó. Detalle en [`NOTAS_PARA_EL_EQUIPO.md`](../../NOTAS_PARA_EL_EQUIPO.md).
+
+## Usuarios de demostración
+
+Las contraseñas de los 5 usuarios de demostración (`<usuario>123`, documento maestro Tabla 27) se guardan con **PBKDF2-SHA256 con sal** (CC-06), no en texto plano ni con `SHA2` sin sal. Para generar el hash de otra contraseña:
+
+```bash
+dotnet run --project proyecto/src/SistemaGestionISP -- --generar-hash NUEVA_CLAVE
+```
+
+Una prueba automatizada (`VerificadorClavePbkdf2Tests.DatosIniciales_DelScriptSql_VerificanLasClavesDeDemostracion`) comprueba que los hashes del script corresponden a sus claves.
+
+## Base de prueba
+
+Las pruebas de integración crean **`isp_gestion_test`** con este mismo script (cambiando solo el nombre de la base), así nunca borran `isp_gestion_db`. Ver [`proyecto/tests/README.md`](../tests/README.md).
