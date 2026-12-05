@@ -1,0 +1,227 @@
+clase,prueba,resultado,duracion_ms
+AuthServiceTests,Autenticar_ContrasenaIncorrecta_LanzaExcepcionConIntentosRestantes,Passed,1.4
+AuthServiceTests,Autenticar_CuentaBloqueadaConClaveCorrecta_SigueBloqueada,Passed,0.5
+AuthServiceTests,Autenticar_CuentaInactiva_LanzaAccesoDenegadoException,Passed,0.3
+AuthServiceTests,Autenticar_IngresoCorrectoSinIntentosPrevios_NoEscribeEnLaBase,Passed,1.4
+AuthServiceTests,Autenticar_IngresoCorrecto_ReiniciaElContadorDeIntentos,Passed,2.3
+AuthServiceTests,Autenticar_TercerIntentoFallido_BloqueaLaCuentaYLanzaCuentaBloqueadaException,Passed,3.1
+AuthServiceTests,Autenticar_UsuarioInexistente_LanzaUsuarioNoExistenteException,Passed,0.4
+AuthServiceTests,Desbloquear_ComoAdministrador_ReiniciaLaCuentaYPermiteIngresar,Passed,0.7
+AuthServiceTests,Desbloquear_CuentaInexistente_LanzaUsuarioNoExistenteException,Passed,0.4
+AuthServiceTests,Desbloquear_SinSerAdministrador_LanzaAccesoDenegadoException(rol: Cajero),Passed,0.4
+AuthServiceTests,Desbloquear_SinSerAdministrador_LanzaAccesoDenegadoException(rol: Gerente),Passed,0.5
+AuthServiceTests,Desbloquear_SinSerAdministrador_LanzaAccesoDenegadoException(rol: Secretario),Passed,0.3
+AuthServiceTests,Desbloquear_SinSerAdministrador_LanzaAccesoDenegadoException(rol: Tecnico),Passed,0.3
+CatalogoServiceRfPendientesTests,ActualizarPlan_CambiaDatosYEstadoPeroNoElCodigo,Passed,3.7
+CatalogoServiceRfPendientesTests,ActualizarPlan_InexistenteOEstadoInvalido_LanzaExcepcion,Passed,0.3
+CatalogoServiceRfPendientesTests,AlternarEstadoPlan_PasaDeActivoAInactivoYVuelve,Passed,0.2
+CatalogoServiceRfPendientesTests,PlanesActivosYCodigoSugerido_SiguenElCatalogo,Passed,3.9
+CatalogoServiceRfPendientesTests,RegistrarPlan_CamposObligatoriosOLargos_LanzanValidacion,Passed,0.4
+CatalogoServiceRfPendientesTests,"RegistrarPlan_CodigoConFormatoInvalido_LanzaValidacion(codigo: """")",Passed,0.0
+CatalogoServiceRfPendientesTests,"RegistrarPlan_CodigoConFormatoInvalido_LanzaValidacion(codigo: ""PLAN-1"")",Passed,0.2
+CatalogoServiceRfPendientesTests,"RegistrarPlan_CodigoConFormatoInvalido_LanzaValidacion(codigo: ""PLN-"")",Passed,0.1
+CatalogoServiceRfPendientesTests,RegistrarPlan_CodigoRepetido_LanzaRegistroDuplicado,Passed,0.1
+CatalogoServiceRfPendientesTests,RegistrarPlan_PrecioInvalido_LanzaValidacion(precio: -5),Passed,1.5
+CatalogoServiceRfPendientesTests,RegistrarPlan_PrecioInvalido_LanzaValidacion(precio: 0),Passed,0.2
+CatalogoServiceRfPendientesTests,"RegistrarPlan_PrecioInvalido_LanzaValidacion(precio: 10,555)",Passed,0.0
+CatalogoServiceRfPendientesTests,RegistrarPlan_PrecioInvalido_LanzaValidacion(precio: 100000000),Passed,0.0
+CatalogoServiceRfPendientesTests,RegistrarPlan_Valido_NormalizaElCodigoYNaceActivo,Passed,1.1
+ClienteServiceRfPendientesTests,ActualizarContrato_DatosInvalidos_LanzanExcepcionesDelDominio,Passed,1.2
+ClienteServiceRfPendientesTests,"ActualizarContrato_SincronizaElEstadoDelServicio(contrato: Activo, esperado: Activo)",Passed,0.2
+ClienteServiceRfPendientesTests,"ActualizarContrato_SincronizaElEstadoDelServicio(contrato: Cancelado, esperado: Suspendido)",Passed,0.0
+ClienteServiceRfPendientesTests,"ActualizarContrato_SincronizaElEstadoDelServicio(contrato: Suspendido, esperado: Suspendido)",Passed,1.7
+ClienteServiceRfPendientesTests,Actualizar_DatoInvalido_NoLlegaAlRepositorio,Passed,0.2
+ClienteServiceRfPendientesTests,Actualizar_DatosValidos_GuardaLosCambios,Passed,0.2
+ClienteServiceRfPendientesTests,Actualizar_IdentificacionDeOtroCliente_LanzaClienteDuplicado,Passed,0.2
+ClienteServiceRfPendientesTests,"Buscar_PorNombreOIdentificacion_FiltraSinDistinguirMayusculas(texto: ""  ZAMBRANO "", esperados: 1)",Passed,0.9
+ClienteServiceRfPendientesTests,"Buscar_PorNombreOIdentificacion_FiltraSinDistinguirMayusculas(texto: ""17000"", esperados: 1)",Passed,0.0
+ClienteServiceRfPendientesTests,"Buscar_PorNombreOIdentificacion_FiltraSinDistinguirMayusculas(texto: ""mendoza"", esperados: 1)",Passed,0.3
+ClienteServiceRfPendientesTests,"Buscar_PorNombreOIdentificacion_FiltraSinDistinguirMayusculas(texto: ""no existe"", esperados: 0)",Passed,0.0
+ClienteServiceRfPendientesTests,Buscar_TextoDemasiadoLargo_LanzaValidacion,Passed,0.1
+ClienteServiceRfPendientesTests,"Buscar_TextoVacio_ListaTodos(texto: ""   "")",Passed,0.1
+ClienteServiceRfPendientesTests,"Buscar_TextoVacio_ListaTodos(texto: """")",Passed,0.2
+ClienteServiceRfPendientesTests,Buscar_TextoVacio_ListaTodos(texto: null),Passed,0.0
+ClienteServiceRfPendientesTests,ListarContratos_PorCliente_DevuelveSoloLosSuyos,Passed,0.5
+ClienteServiceRfPendientesTests,Obtener_Inexistente_LanzaRegistroNoEncontrado,Passed,1.0
+ClienteServiceTests,Registrar_DatoInvalido_NoLlegaAlRepositorio,Passed,4.3
+ClienteServiceTests,Registrar_DatosValidos_DevuelveElCodigoDelContrato,Passed,2.2
+ClienteServiceTests,Registrar_IdentificacionRepetida_LanzaClienteDuplicadoException,Passed,0.5
+ClienteServiceTests,Registrar_PlanInexistente_LanzaRegistroNoEncontradoException,Passed,0.3
+ClienteServiceTests,Registrar_PlanNoSeleccionado_LanzaValidacionException(idPlan: -5),Passed,1.6
+ClienteServiceTests,Registrar_PlanNoSeleccionado_LanzaValidacionException(idPlan: 0),Passed,0.1
+ConexionBDTests,AbrirConexion_ServidorInalcanzable_ReintentaYLanzaConexionBDException,Passed,6063.6
+ConexionBDTests,Constructor_CadenaMalFormada_LanzaConexionBDException,Passed,1.9
+ConexionBDTests,"Constructor_SinCadenaDeConexion_LanzaConexionBDExceptionConInstrucciones(cadena: ""   "")",Passed,0.0
+ConexionBDTests,"Constructor_SinCadenaDeConexion_LanzaConexionBDExceptionConInstrucciones(cadena: """")",Passed,8.8
+ConexionBDTests,Constructor_SinCadenaDeConexion_LanzaConexionBDExceptionConInstrucciones(cadena: null),Passed,0.2
+ConexionBDTests,ObtenerConexion_ConTimeoutEnLaCadena_RespetaElValorIndicado,Passed,0.2
+ConexionBDTests,ObtenerConexion_SinTimeoutEnLaCadena_AplicaElTiempoLimitePorDefecto,Passed,0.1
+ContactoYPanelServiceTests,ContactoService_DevuelveLaConfiguracion,Passed,2.8
+ContactoYPanelServiceTests,"ContactoService_NumeroInvalido_LanzaReglaDeNegocio(numero: ""12345"")",Passed,3.6
+ContactoYPanelServiceTests,"ContactoService_NumeroInvalido_LanzaReglaDeNegocio(numero: ""1234567890123456"")",Passed,0.2
+ContactoYPanelServiceTests,ContactoService_SinConfiguracion_LanzaRegistroNoEncontrado,Passed,0.2
+ContactoYPanelServiceTests,EnlaceWhatsApp_ConservaSoloLosDigitosYCodificaElMensaje,Passed,0.1
+ContactoYPanelServiceTests,PanelService_AplicaRn04AntesDeCalcular,Passed,2.0
+ContactoYPanelServiceTests,Servicios_SinDependencias_LanzanArgumentNull,Passed,0.6
+CuentaWebMySqlTests,Web_IngresoBloqueoYDesbloqueo_QuedanEnLaBase,Passed,212.9
+CuentaWebTests,Administrador_DesbloqueaLaCuenta_YLuegoPuedeIngresar,Passed,94.9
+CuentaWebTests,CamposVacios_SeValidanEnElServidor,Passed,39.1
+CuentaWebTests,CerrarSesion_EliminaLaCookie,Passed,69.0
+CuentaWebTests,ContrasenaIncorrecta_MismoMensajeQueUsuarioInexistente_PeroOtraExcepcionEnElLog,Passed,47.9
+CuentaWebTests,CuentaDesactivada_MuestraElMotivo,Passed,42.6
+CuentaWebTests,Desbloquear_UsuarioInexistente_MuestraElErrorEnElFormulario,Passed,62.3
+CuentaWebTests,FormularioSinTokenAntiCsrf_SeRechaza,Passed,356.5
+CuentaWebTests,IngresoCorrecto_CreaLaSesionYMuestraElRol,Passed,66.7
+CuentaWebTests,MySqlCaido_MuestraPagina503SinDetallesInternos,Passed,70.4
+CuentaWebTests,PaginaInexistente_MuestraLaPaginaAmigable404,Passed,68.9
+CuentaWebTests,RedireccionExterna_SeIgnora_YVaAlInicio,Passed,44.3
+CuentaWebTests,Respuestas_IncluyenCabecerasDeSeguridad,Passed,47.4
+CuentaWebTests,SinSesion_CualquierPagina_RedirigeAlIngreso,Passed,24.7
+CuentaWebTests,"SoloElAdministrador_PuedeAbrirElDesbloqueo(usuario: ""cajero"")",Passed,60.5
+CuentaWebTests,"SoloElAdministrador_PuedeAbrirElDesbloqueo(usuario: ""gerente"")",Passed,56.9
+CuentaWebTests,"SoloElAdministrador_PuedeAbrirElDesbloqueo(usuario: ""tecnico"")",Passed,71.5
+CuentaWebTests,TercerIntentoFallido_BloqueaLaCuenta_YNiLaClaveCorrectaEntra,Passed,96.6
+CuentaWebTests,UsuarioNoExistente_MuestraElMensajeGenericoYRegistraLaExcepcion,Passed,52.9
+EquipoServiceTests,CambiarEstado_AplicaRn03YDetectaEquiposInexistentes,Passed,1.9
+EquipoServiceTests,Registrar_EquipoValido_DevuelveElCodigo,Passed,4.7
+EquipoServiceTests,Registrar_SerieVaciaODuplicada_SeRechaza,Passed,0.4
+EquipoServiceTests,Registrar_SinContratoYAsignado_LanzaReglaNegocioExceptionRn03,Passed,0.2
+FacturaServiceTests,"Emitir_DatosInvalidos_LanzaValidacionException(contrato: 0, valor: 10, diasVencimiento: 0, campo: ""Contrato"")",Passed,0.0
+FacturaServiceTests,"Emitir_DatosInvalidos_LanzaValidacionException(contrato: 1, valor: -5, diasVencimiento: 0, campo: ""Valor"")",Passed,0.0
+FacturaServiceTests,"Emitir_DatosInvalidos_LanzaValidacionException(contrato: 1, valor: 0, diasVencimiento: 0, campo: ""Valor"")",Passed,0.0
+FacturaServiceTests,"Emitir_DatosInvalidos_LanzaValidacionException(contrato: 1, valor: 10, diasVencimiento: -1, campo: ""Vencimiento"")",Passed,0.5
+FacturaServiceTests,"Emitir_DatosInvalidos_LanzaValidacionException(contrato: 1, valor: 10,555, diasVencimiento: 0, campo: ""Valor"")",Passed,4.9
+FacturaServiceTests,Emitir_DatosValidos_CreaLaFacturaPendiente,Passed,0.2
+FacturaServiceTests,Listar_AplicaRn04_LasPendientesVencidasPasanAVencida,Passed,5.0
+FacturaServiceTests,RegistrarPago_FacturaInexistenteOFechaFutura_SeRechaza,Passed,1.3
+FacturaServiceTests,RegistrarPago_FacturaPendiente_LaMarcaPagadaPorElValorTotal,Passed,2.6
+FacturaServiceTests,RegistrarPago_FacturaYaPagada_LanzaReglaNegocioExceptionRn05,Passed,0.4
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(SistemaGestionISP.Excepciones.AccesoDenegadoException), codigo: 403)",Passed,0.0
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(SistemaGestionISP.Excepciones.ClienteDuplicadoException), codigo: 400)",Passed,0.1
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(SistemaGestionISP.Excepciones.IspException), codigo: 400)",Passed,0.0
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(SistemaGestionISP.Excepciones.RegistroDuplicadoException), codigo: 400)",Passed,0.3
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(SistemaGestionISP.Excepciones.RegistroNoEncontradoException), codigo: 404)",Passed,0.0
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(SistemaGestionISP.Excepciones.ReglaNegocioException), codigo: 400)",Passed,0.1
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(SistemaGestionISP.Excepciones.ValidacionException), codigo: 400)",Passed,4.2
+FiltroExcepcionesTests,"Traducir_AsignaElCodigoHttpPorNivel(tipo: typeof(System.InvalidOperationException), codigo: 500)",Passed,0.1
+FiltroExcepcionesTests,Traducir_ConexionBD_Devuelve503ConMensajeAmigable,Passed,0.1
+ModulosM1M2WebTests,M1_CamposObligatorios_SeValidanAntesDelServicio,Passed,95.7
+ModulosM1M2WebTests,M1_CedulaInvalidaODuplicada_VuelveAlFormularioConElMensaje,Passed,80.7
+ModulosM1M2WebTests,M1_ClienteInexistente_Pagina404,Passed,368.2
+ModulosM1M2WebTests,M1_Gerente_SoloConsulta,Passed,66.1
+ModulosM1M2WebTests,M1_Secretario_RegistraBuscaEditaYCambiaElContrato,Passed,126.2
+ModulosM1M2WebTests,M2_CodigoDePlanRepetido_MuestraElError,Passed,52.1
+ModulosM1M2WebTests,M2_Equipos_RegistroYRn03,Passed,122.3
+ModulosM1M2WebTests,M2_Tecnico_RegistraEditaYCambiaElEstadoDeUnPlan,Passed,130.0
+ModulosM1M2WebTests,"RolSinPermiso_RecibeAccesoDenegado(usuario: ""cajero"", ruta: ""/Clientes"")",Passed,72.3
+ModulosM1M2WebTests,"RolSinPermiso_RecibeAccesoDenegado(usuario: ""cajero"", ruta: ""/Planes"")",Passed,50.6
+ModulosM1M2WebTests,"RolSinPermiso_RecibeAccesoDenegado(usuario: ""secretario"", ruta: ""/Equipos"")",Passed,62.8
+ModulosM1M2WebTests,"RolSinPermiso_RecibeAccesoDenegado(usuario: ""tecnico"", ruta: ""/Clientes"")",Passed,61.0
+ModulosM3M4WebTests,M3_Cajero_EmitePagaYConsultaElHistorial,Passed,64.2
+ModulosM3M4WebTests,M3_ExportarPdf_DevuelveUnPdfConLasFacturas,Passed,318.4
+ModulosM3M4WebTests,M3_FacturaPagada_NoAdmiteOtroPago_Rn05,Passed,71.5
+ModulosM3M4WebTests,M3_Gerente_NoEmite_YElTecnicoNoEntra,Passed,103.8
+ModulosM3M4WebTests,M3_ValidacionesDelServicio_VuelvenAlFormulario,Passed,114.3
+ModulosM3M4WebTests,M4_Cajero_NoVeSoporte_YElGerenteNoCambiaElServicio,Passed,67.5
+ModulosM3M4WebTests,M4_SolicitudSinDescripcion_SeValida,Passed,76.1
+ModulosM3M4WebTests,M4_Tecnico_CambiaElServicio_RegistraYAvanzaUnaSolicitud,Passed,448.8
+ModulosM3M4WebTests,"Rf23_Contacto_MuestraElQrParaTodosLosRoles(usuario: ""cajero"")",Passed,82.8
+ModulosM3M4WebTests,"Rf23_Contacto_MuestraElQrParaTodosLosRoles(usuario: ""tecnico"")",Passed,70.5
+ModulosM3M4WebTests,Rf24_Panel_MuestraLosIndicadores,Passed,58.7
+ModulosMySqlTests,Equipo_RegistrarListarYDuplicado_Rn03,Passed,20.3
+ModulosMySqlTests,Factura_ContratoInexistente_LanzaRegistroNoEncontradoException,Passed,1.2
+ModulosMySqlTests,Factura_EmitirYPagar_QuedaPagadaYElPagoEsCoherente,Passed,10.8
+ModulosMySqlTests,Factura_PagarDosVeces_ElRepositorioTambienLoImpide_Rn05,Passed,9.2
+ModulosMySqlTests,Factura_PendienteConVencimientoPasado_SeListaComoVencida_Rn04,Passed,6.4
+ModulosMySqlTests,Soporte_RegistrarYAvanzarHastaResuelto_Rn06,Passed,11.9
+ModulosWebMySqlTests,M1_Web_RegistrarClienteYSuspenderSuContrato,Passed,138.6
+ModulosWebMySqlTests,M2_Web_RegistrarPlanYEquipo,Passed,85.7
+ModulosWebMySqlTests,M3_Web_EmitirPagarYExportarPdf,Passed,313.8
+ModulosWebMySqlTests,M4_Web_SuspenderServicioYAtenderUnaSolicitud,Passed,98.3
+ModulosWebMySqlTests,Rf23Rf24_Web_PanelYContactoConDatosReales,Passed,99.0
+PoliticaReintentosTests,"CalcularEspera_DuplicaLaEsperaEnCadaIntento(intento: 1, esperado: 500)",Passed,0.0
+PoliticaReintentosTests,"CalcularEspera_DuplicaLaEsperaEnCadaIntento(intento: 2, esperado: 1000)",Passed,0.3
+PoliticaReintentosTests,"CalcularEspera_DuplicaLaEsperaEnCadaIntento(intento: 3, esperado: 2000)",Passed,0.2
+PoliticaReintentosTests,Constructor_ArgumentosInvalidos_SeRechazan,Passed,0.4
+PoliticaReintentosTests,Ejecutar_FalloNoTransitorio_SePropagaSinReintentar,Passed,0.3
+PoliticaReintentosTests,Ejecutar_FalloTransitorioPersistente_LanzaConexionBDExceptionTrasAgotarLosIntentos,Passed,0.6
+PoliticaReintentosTests,Ejecutar_FalloTransitorioQueSeRecupera_DevuelveElResultadoConEsperaExponencial,Passed,5.4
+PoliticaReintentosTests,Ejecutar_PrimerIntentoCorrecto_NoEsperaNiReintenta,Passed,0.5
+PoliticaReintentosTests,EsErrorDeConexion_ClasificaLosErroresTransitorios,Passed,0.7
+RegistroErroresArchivoTests,Advertencia_SiNoSePuedeEscribir_NoLanzaYAvisaPorLaSalidaDeError,Passed,2.4
+RegistroErroresArchivoTests,Error_EscribeNivelTipoMensajeYCausaEnElArchivoDelDia,Passed,28.5
+ReglasYPermisosTests,Excepciones_ConstructoresEstandar_ConservanLaCausa,Passed,0.2
+ReglasYPermisosTests,Excepciones_HeredanDeLaRaizIspException,Passed,2.4
+ReglasYPermisosTests,Permisos_Exigir_LanzaAccesoDenegadoExceptionSiElRolNoTienePermiso,Passed,0.6
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Administrador, modulo: Clientes, ver: True, editar: True)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Administrador, modulo: Facturacion, ver: True, editar: True)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Cajero, modulo: Clientes, ver: False, editar: False)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Cajero, modulo: Facturacion, ver: True, editar: True)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Gerente, modulo: Clientes, ver: True, editar: False)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Gerente, modulo: Soporte, ver: True, editar: False)",Passed,12.6
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Secretario, modulo: Clientes, ver: True, editar: True)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Secretario, modulo: Facturacion, ver: False, editar: False)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Tecnico, modulo: Clientes, ver: False, editar: False)",Passed,0.0
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Tecnico, modulo: PlanesEquipos, ver: True, editar: True)",Passed,0.2
+ReglasYPermisosTests,"Permisos_SiguenLaMatrizDelV2(rol: Tecnico, modulo: Soporte, ver: True, editar: True)",Passed,0.0
+ReglasYPermisosTests,"RN07_EstadoDelServicio_DeterminaElEstadoDelContrato(servicio: Activo, contrato: Activo)",Passed,0.0
+ReglasYPermisosTests,"RN07_EstadoDelServicio_DeterminaElEstadoDelContrato(servicio: Pendiente, contrato: Suspendido)",Passed,2.5
+ReglasYPermisosTests,"RN07_EstadoDelServicio_DeterminaElEstadoDelContrato(servicio: Suspendido, contrato: Suspendido)",Passed,0.2
+ReglasYPermisosTests,"RolUsuario_SeConvierteDesdeElEnumDeMySql(texto: ""Administrador"", rol: Administrador)",Passed,7.0
+ReglasYPermisosTests,"RolUsuario_SeConvierteDesdeElEnumDeMySql(texto: ""Técnico"", rol: Tecnico)",Passed,0.2
+ReglasYPermisosTests,"RolUsuario_SeConvierteDesdeElEnumDeMySql(texto: ""cajero"", rol: Cajero)",Passed,0.0
+ReglasYPermisosTests,RolUsuario_TecnicoSeGuardaConTilde_YUnRolDesconocidoSeRechaza,Passed,1.5
+RepositoriosMySqlTests,AuthService_ConMySql_BloqueaEnLaBaseYElAdministradorDesbloquea,Passed,64.4
+RepositoriosMySqlTests,AuthService_ConMySql_UsuarioInexistente,Passed,1.1
+RepositoriosMySqlTests,CambiarEstado_ServicioInexistente_DevuelveFalse,Passed,1.2
+RepositoriosMySqlTests,CambiarEstado_SuspendeElServicioYSincronizaElContrato_RN07,Passed,7.1
+RepositoriosMySqlTests,Listados_DevuelvenLosDatosIniciales,Passed,2.8
+RepositoriosMySqlTests,RegistrarConContrato_CreaClienteContratoYServicioEnUnaTransaccion,Passed,5.3
+RepositoriosMySqlTests,RegistrarConContrato_IdentificacionRepetida_LanzaClienteDuplicadoException,Passed,13.4
+RepositoriosMySqlTests,RegistrarConContrato_PlanInexistente_HaceRollbackYNoDejaElCliente,Passed,3.3
+RfPendientesMySqlTests,Rf06_BuscarPorNombreEIdentificacion_YComodinesLiterales,Passed,12.6
+RfPendientesMySqlTests,Rf07Rf08_EditarContrato_CambiaPlanYSincronizaElServicioEnLaMismaTransaccion,Passed,19.0
+RfPendientesMySqlTests,Rf07_ActualizarCliente_GuardaYDetectaDuplicados,Passed,17.3
+RfPendientesMySqlTests,Rf09Rf10_RegistrarEditarYAlternarPlan,Passed,13.0
+RfPendientesMySqlTests,Rf23_ContactoDelScript_GeneraUnEnlaceDeWhatsAppValido,Passed,1.3
+RfPendientesMySqlTests,Rf24_Indicadores_CoincidenConConsultasDirectas,Passed,5.8
+SoporteYCatalogoServiceTests,Avanzar_SigueElOrdenYNoPasaDeResuelto_Rn06,Passed,9.2
+SoporteYCatalogoServiceTests,CatalogoService_CambiarEstadoServicio_DetectaServiciosInexistentes,Passed,0.9
+SoporteYCatalogoServiceTests,Registrar_CreaLaSolicitudAbiertaConLaFechaDeHoy,Passed,0.4
+SoporteYCatalogoServiceTests,"Registrar_DatosInvalidos_LanzaValidacionException(cliente: 0, descripcion: ""Sin servicio"")",Passed,3.7
+SoporteYCatalogoServiceTests,"Registrar_DatosInvalidos_LanzaValidacionException(cliente: 1, descripcion: ""   "")",Passed,0.2
+SoporteYCatalogoServiceTests,TextoBaseDatos_ConvierteValoresConEspaciosYTildes,Passed,3.9
+SoporteYCatalogoServiceTests,"TextoBaseDatos_EstadoTicket_UsaElTextoDelEnumDeMySql(estado: Abierto, texto: ""Abierto"")",Passed,0.1
+SoporteYCatalogoServiceTests,"TextoBaseDatos_EstadoTicket_UsaElTextoDelEnumDeMySql(estado: EnProceso, texto: ""En proceso"")",Passed,0.5
+ValidadorClienteTests,"TryValidarIdentificacion_Invalidas_DevuelveFalseConMotivo(identificacion: """", motivo: ""vacía"")",Passed,0.1
+ValidadorClienteTests,"TryValidarIdentificacion_Invalidas_DevuelveFalseConMotivo(identificacion: ""091234567"", motivo: ""10 dígitos"")",Passed,0.0
+ValidadorClienteTests,"TryValidarIdentificacion_Invalidas_DevuelveFalseConMotivo(identificacion: ""0912345674"", motivo: ""verificador"")",Passed,0.0
+ValidadorClienteTests,"TryValidarIdentificacion_Invalidas_DevuelveFalseConMotivo(identificacion: ""0912345675002"", motivo: ""001"")",Passed,0.0
+ValidadorClienteTests,"TryValidarIdentificacion_Invalidas_DevuelveFalseConMotivo(identificacion: ""09123456AB"", motivo: ""10 dígitos"")",Passed,0.0
+ValidadorClienteTests,"TryValidarIdentificacion_Invalidas_DevuelveFalseConMotivo(identificacion: ""0962345675"", motivo: ""tercer dígito"")",Passed,0.1
+ValidadorClienteTests,"TryValidarIdentificacion_Invalidas_DevuelveFalseConMotivo(identificacion: ""2512345675"", motivo: ""provincia"")",Passed,0.0
+ValidadorClienteTests,"TryValidarIdentificacion_Validas_DevuelveTrue(identificacion: ""0912345675"")",Passed,0.0
+ValidadorClienteTests,"TryValidarIdentificacion_Validas_DevuelveTrue(identificacion: ""0912345675001"")",Passed,0.1
+ValidadorClienteTests,"TryValidarIdentificacion_Validas_DevuelveTrue(identificacion: ""1700000019"")",Passed,0.1
+ValidadorClienteTests,"ValidarEstadoServicio_TextoInvalido_LanzaValidacionException(texto: """")",Passed,0.1
+ValidadorClienteTests,"ValidarEstadoServicio_TextoInvalido_LanzaValidacionException(texto: ""7"")",Passed,0.8
+ValidadorClienteTests,"ValidarEstadoServicio_TextoInvalido_LanzaValidacionException(texto: ""Cancelado"")",Passed,0.0
+ValidadorClienteTests,ValidarEstadoServicio_TextoInvalido_LanzaValidacionException(texto: null),Passed,0.0
+ValidadorClienteTests,"ValidarEstadoServicio_TextoValido_DevuelveElEnum(texto: "" SUSPENDIDO "", esperado: Suspendido)",Passed,0.4
+ValidadorClienteTests,"ValidarEstadoServicio_TextoValido_DevuelveElEnum(texto: ""Pendiente"", esperado: Pendiente)",Passed,0.0
+ValidadorClienteTests,"ValidarEstadoServicio_TextoValido_DevuelveElEnum(texto: ""activo"", esperado: Activo)",Passed,6.2
+ValidadorClienteTests,"Validar_CampoInvalido_LanzaValidacionExceptionConElCampo(propiedad: ""Correo"", valor: ""sin-arroba"", campo: ""Correo"")",Passed,0.0
+ValidadorClienteTests,"Validar_CampoInvalido_LanzaValidacionExceptionConElCampo(propiedad: ""Direccion"", valor: """", campo: ""Dirección"")",Passed,3.9
+ValidadorClienteTests,"Validar_CampoInvalido_LanzaValidacionExceptionConElCampo(propiedad: ""Identificacion"", valor: ""1234567890"", campo: ""Cédula o RUC"")",Passed,0.0
+ValidadorClienteTests,"Validar_CampoInvalido_LanzaValidacionExceptionConElCampo(propiedad: ""NombresApellidos"", valor: ""   "", campo: ""Nombres y apellidos"")",Passed,0.2
+ValidadorClienteTests,"Validar_CampoInvalido_LanzaValidacionExceptionConElCampo(propiedad: ""Telefono"", valor: ""099-ABC"", campo: ""Teléfono"")",Passed,0.0
+ValidadorClienteTests,Validar_ClienteCorrecto_NoLanzaExcepcion,Passed,0.0
+ValidadorClienteTests,Validar_FechaDeRegistroFutura_LanzaValidacionException,Passed,0.2
+ValidadorClienteTests,Validar_NombreMasLargoQueLaColumna_LanzaValidacionException,Passed,0.2
+VerificadorClavePbkdf2Tests,DatosIniciales_DelScriptSql_VerificanLasClavesDeDemostracion,Passed,56.7
+VerificadorClavePbkdf2Tests,GenerarHash_LuegoVerificar_AceptaSoloLaClaveCorrecta,Passed,0.5
+VerificadorClavePbkdf2Tests,GenerarHash_UsaSalAleatoria_YNoContieneLaClave,Passed,1.1
+VerificadorClavePbkdf2Tests,"Verificar_HashConFormatoInvalido_LanzaIspException(hashAlmacenado: """")",Passed,3.6
+VerificadorClavePbkdf2Tests,"Verificar_HashConFormatoInvalido_LanzaIspException(hashAlmacenado: ""e10adc3949ba59abbe56e057f20f883e"")",Passed,0.1
+VerificadorClavePbkdf2Tests,"Verificar_HashConFormatoInvalido_LanzaIspException(hashAlmacenado: ""pbkdf2-sha256$0$abc$def"")",Passed,0.0
+VerificadorClavePbkdf2Tests,"Verificar_HashConFormatoInvalido_LanzaIspException(hashAlmacenado: ""pbkdf2-sha256$1000$no-es-base64$@@@"")",Passed,0.2

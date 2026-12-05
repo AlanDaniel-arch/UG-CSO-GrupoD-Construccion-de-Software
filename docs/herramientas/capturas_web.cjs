@@ -6,6 +6,7 @@
 //            2) npm install --no-save playwright-core   (en una carpeta temporal; no descarga navegadores)
 //            3) NODE_PATH=<carpeta>/node_modules node docs/herramientas/capturas_web.cjs evidencias/web/capturas
 //            Modo «MySQL detenido»: node docs/herramientas/capturas_web.cjs evidencias/web/capturas --solo-503
+//            Modo RNF-12 (tiempos de los listados): node docs/herramientas/capturas_web.cjs evidencias/web/capturas --tiempos
 //            Variables opcionales: BASE_URL (por defecto http://localhost:5213) y CHROME_PATH.
 // Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 'use strict';
@@ -17,6 +18,7 @@ const { chromium } = require('playwright-core');
 const BASE = process.env.BASE_URL || 'http://localhost:5213';
 const SALIDA = process.argv[2] || 'evidencias/web/capturas';
 const SOLO_503 = process.argv.includes('--solo-503');
+const TIEMPOS = process.argv.includes('--tiempos');
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 // Cuentas de demostración del script SQL (documento maestro V2, tabla de credenciales de prueba).
 const CLAVE = (usuario) => `${usuario}123`;
@@ -214,20 +216,46 @@ async function recorrido503(navegador) {
   await capturar(pagina, '31_mysql_detenido_503');
 }
 
+/**
+ * RNF-12: «las consultas de listados responden con rapidez» (criterio: menos de 2 s con los datos de prueba).
+ * Mide 10 veces cada listado (petición HTTP completa, con la página renderizada en el servidor) y anota el
+ * mínimo, la mediana y el máximo en milisegundos.
+ */
+async function medirTiempos(navegador) {
+  const pagina = await sesion(navegador, 'admin');
+  const rutas = ['/', '/Clientes', '/Clientes?q=a', '/Planes', '/Equipos', '/Facturas', '/Facturas/Pagos', '/Servicios', '/Soporte', '/Contacto'];
+  const filas = [];
+  for (const ruta of rutas) {
+    const muestras = [];
+    for (let i = 0; i < 10; i++) {
+      const inicio = process.hrtime.bigint();
+      const respuesta = await pagina.request.get(`${BASE}${ruta}`);
+      await respuesta.body();
+      muestras.push(Number(process.hrtime.bigint() - inicio) / 1e6);
+      verificar(respuesta.status() === 200, `GET ${ruta} → 200 (muestra ${i + 1})`);
+    }
+    muestras.sort((a, b) => a - b);
+    filas.push(`${ruta.padEnd(18)} mín ${muestras[0].toFixed(1).padStart(7)} ms · mediana ${muestras[5].toFixed(1).padStart(7)} ms · máx ${muestras[9].toFixed(1).padStart(7)} ms`);
+    verificar(muestras[9] < 2000, `RNF-12: ${ruta} responde en menos de 2 s (máximo ${muestras[9].toFixed(1)} ms)`);
+  }
+  filas.forEach((f) => anotar('tiempo', f));
+}
+
 (async () => {
   fs.mkdirSync(SALIDA, { recursive: true });
   const navegador = await chromium.launch({ executablePath: CHROME, headless: true });
   let codigo = 0;
   try {
-    anotar('inicio', `${SOLO_503 ? 'recorrido con MySQL detenido' : 'recorrido completo'} contra ${BASE}`);
-    await (SOLO_503 ? recorrido503(navegador) : recorridoCompleto(navegador));
+    anotar('inicio', `${SOLO_503 ? 'recorrido con MySQL detenido' : TIEMPOS ? 'medición de RNF-12' : 'recorrido completo'} contra ${BASE}`);
+    await (SOLO_503 ? recorrido503(navegador) : TIEMPOS ? medirTiempos(navegador) : recorridoCompleto(navegador));
     anotar('fin', 'recorrido terminado sin errores');
   } catch (error) {
     anotar('ERROR', error.message);
     codigo = 1;
   } finally {
     await navegador.close();
-    const archivo = path.join(path.dirname(SALIDA), SOLO_503 ? '06_recorrido_mysql_detenido.txt' : '05_recorrido_playwright.txt');
+    const archivo = path.join(path.dirname(SALIDA),
+      SOLO_503 ? '06_recorrido_mysql_detenido.txt' : TIEMPOS ? '10_rnf12_tiempos_de_respuesta.txt' : '05_recorrido_playwright.txt');
     fs.writeFileSync(archivo, `# Recorrido automatizado de la web (Playwright ${require('playwright-core/package.json').version}, Chrome sin interfaz)\n` + registro.join('\n') + '\n');
   }
   process.exit(codigo);

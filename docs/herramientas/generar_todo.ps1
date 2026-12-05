@@ -26,6 +26,7 @@ $generados = @(
     'bitacoras/BIT_01_GRUPO-D_27102026.docx',
     'bitacoras/BIT_04_GRUPO-D_03122026.docx',
     'bitacoras/BIT_05_GRUPO-D_03122026.docx',
+    'bitacoras/BIT_07_GRUPO-D_05122026.docx',
     'unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento/Plan_de_Mantenimiento_GrupoD_v1.docx'
 )
 if (Test-Path 'docs/informe/INFORME_FINAL_GrupoD.docx') { $generados += 'docs/informe/INFORME_FINAL_GrupoD.docx' }

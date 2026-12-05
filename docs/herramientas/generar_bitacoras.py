@@ -18,7 +18,7 @@ from docx import Document
 from docx.shared import Pt, RGBColor
 from docx.text.paragraph import Paragraph
 
-from comun import RAIZ, INTEGRANTES, _bordes
+from comun import RAIZ, INTEGRANTES, _bordes, resultados_web
 
 PLANTILLA = Path(__file__).with_name("plantilla_bitacora.docx")
 COMPLETAR = "[COMPLETAR: {} — responsable: Requelme Quinto Jostin Jair]"
@@ -40,6 +40,16 @@ AVANCE_S6 = [
     ("M4 · Servicio y Soporte", "C", "C", "C", "4/5 RF (RF-19 a RF-22)", "70+30×½×4/5 = 82 %"),
     ("Acceso y roles", "C (CC-01)", "C", "C", "3/3 RF (RF-01 a RF-03)", "70+30×½×3/3 = 85 %"),
     ("Promedio", "", "", "", "", "(76+77,5+82,5+82+85)/5 = 80,6 %"),
+]
+WEB = resultados_web()  # cifras de evidencias/web (05/12/2026)
+
+AVANCE_S7 = [
+    ("M1 · Clientes y Contratos", "C", "C", "C", "5/5 RF (RF-04 a RF-08) en 4/4 capas", "20+30+20+30×4/4×5/5 = 100 %"),
+    ("M2 · Planes y Equipos", "C", "C", "C", "4/4 RF (RF-09 a RF-12) en 4/4 capas", "70+30×4/4×4/4 = 100 %"),
+    ("M3 · Facturación y Pagos", "C", "C", "C", "6/6 RF (RF-13 a RF-18) en 4/4 capas", "70+30×4/4×6/6 = 100 %"),
+    ("M4 · Servicio y Soporte", "C", "C", "C", "5/5 RF (RF-19 a RF-23) en 4/4 capas", "70+30×4/4×5/5 = 100 %"),
+    ("Acceso y roles", "C (CC-01)", "C", "C", "3/3 RF (RF-01 a RF-03) en 4/4 capas", "70+30×4/4×3/3 = 100 %"),
+    ("Promedio", "", "", "", "RF-24 (panel) también implementado", "(100×5)/5 = 100 %"),
 ]
 
 BITACORAS = [
@@ -122,6 +132,38 @@ BITACORAS = [
         "anexos": ["unidad-1/semana-06_T1_entrega-parcial/ (diseño actualizado, plan final, artículo, Tolerancia_a_Fallos.md)",
                    "evidencias/tolerancia-fallos/ y evidencias/modulos/",
                    "docs/informe/VERIFICACION_DEL_EQUIPO.md"],
+    },
+    {
+        "numero": "07", "archivo": "BIT_07_GRUPO-D_05122026",
+        "version": "Documento maestro v3.1",
+        "tema": "Cierre de la Unidad 1: unión de los Pull Requests, aplicación ASP.NET Core MVC, requerimientos completos y limpieza del historial",
+        "autor": COMPLETAR.format("integrante que redacta la minuta; también fecha real, horas, lugar, asistencia y firmas"),
+        "fecha": "05/12/2026 (provisional: fecha de las decisiones registradas en GitHub) [COMPLETAR: fecha real]",
+        "referencias": "Diseno_Detallado_GrupoD_Actualizado (v3.1); Plan_de_Pruebas_GrupoD_Final (v2.1); Articulo_Investigacion_GrupoD (borrador); evidencias/web/; docs/informe/INFORME_FINAL_GrupoD.md (sección «Sesión 2»).",
+        "encabezado_aspnet": "ASP.NET 30 % (4 capas)",
+        "aspectos": [
+            "Decisiones del grupo del 05/12/2026, comunicadas por el administrador del repositorio: (a) seguir trabajando hasta el máximo avance posible; (b) unir los Pull Requests sin revisión previa por la fecha de cierre, con la verificación posterior en el issue de cada integrante; (c) reescribir el historial de Git para borrar el teléfono y el correo personales de una integrante. " + COMPLETAR.format("integrantes que aprobaron cada decisión"),
+            "Se abrieron y unieron los 8 Pull Requests del cierre de la U1 (#5 a #12, con merge commit, conservando la autoría de Jefferson Olvera) y se crearon los issues de verificación (#13 a #22) y de control de cambios CC-01 a CC-12 (#23 a #34).",
+            "Aplicación ASP.NET Core MVC (CC-11, PR #36 a #38): inicio de sesión con las tres excepciones del foro, bloqueo tras 3 intentos, roles en el servidor, módulos M1–M4, exportación a PDF, contacto con QR y panel general.",
+            "Requerimientos que faltaban en C#: RF-06 a RF-10, RF-18, RF-23 y RF-24 (PR #35 y #38). Los 24 RF del documento maestro quedan implementados en datos, servicios y web.",
+            f"Pruebas: {WEB['total']}/{WEB['total']} en C# (unitarias, web e integración contra MySQL) y {WEB['prototipo']}/{WEB['prototipo']} en el prototipo; cobertura de líneas de {WEB['cobertura_total']} %; recorrido de la web con los 5 roles ({WEB['verificaciones_playwright']} verificaciones) y RNF-12 medido (máximo {WEB['rnf12_max_ms']} ms).",
+            "Documentación: diseño detallado v3.1 con CC-13 a CC-17, plan de pruebas final v2.1, artículo actualizado (sigue en borrador) y plan de mantenimiento actualizado (borrador).",
+        ],
+        "avance": AVANCE_S7,
+        "nota_avance": "C = completo. Componente ASP.NET = 30 % × capas implementadas/4 × RF implementados/RF del módulo (CC-07, pendiente de aprobación). Avance anterior: 80,6 % (BIT_05). El 100 % no incluye lo que solo pueden hacer las personas (firmas, foros, plantilla oficial, ejecución en Edge).",
+        "acciones": [
+            ("Avisar al grupo que nadie suba cambios hasta volver a clonar después de la reescritura del historial", "Gutiérrez Muñoz Alan Daniel", "05/12/2026"),
+            ("Volver a clonar el repositorio (NOTAS_PARA_EL_EQUIPO.md)", "Los 10 integrantes", "07/12/2026"),
+            ("Completar los issues de verificación, incluida la web y sus roles", "Los 10 integrantes", "13/12/2026"),
+            ("Aprobar en reunión CC-01 a CC-17 y el criterio de avance CC-07", "Grupo D (acta: Requelme Quinto Jostin Jair)", "15/12/2026"),
+            ("Ejecutar los casos en Microsoft Edge (RNF-11)", "Monge Dorado Esther Betzabeth", "13/12/2026"),
+            ("Ajustar el plan de pruebas a la plantilla oficial", "Martínez Tomalá Marcos Williams", "13/12/2026"),
+            ("Revisar y hacer suyo el borrador del artículo", "Tenegusñay Tiban Belinda Elizabeth", "13/12/2026"),
+            ("Completar fecha, horas, lugar, asistencia y firmas de esta bitácora", "Requelme Quinto Jostin Jair", "13/12/2026"),
+        ],
+        "anexos": ["evidencias/web/ (pruebas, cobertura, recorrido con Playwright, capturas, log, PDF y RNF-12)",
+                   "unidad-1/semana-06_T1_entrega-parcial/ (diseño v3.1, plan final v2.1, artículo)",
+                   "docs/informe/INFORME_FINAL_GrupoD.md y docs/informe/VERIFICACION_DEL_EQUIPO.md"],
     },
 ]
 
@@ -209,7 +251,8 @@ def generar(b):
     titulo_avance = parrafo_despues(ultimo, "Módulos implementados y porcentaje de avance (criterio de la Tabla 32 del documento maestro)", negrita=True)
     ancla = titulo_avance
     if b["avance"]:
-        tabla = tabla_despues(doc, titulo_avance, ["Módulo", "Diseño 20 %", "Prototipo 30 %", "Pruebas 20 %", "ASP.NET 30 % (servicios y datos)", "Cálculo y avance"], b["avance"])
+        tabla = tabla_despues(doc, titulo_avance, ["Módulo", "Diseño 20 %", "Prototipo 30 %", "Pruebas 20 %",
+                                                   b.get("encabezado_aspnet", "ASP.NET 30 % (servicios y datos)"), "Cálculo y avance"], b["avance"])
         ancla = Paragraph(tabla._tbl, titulo_avance._parent)  # solo para insertar después
         nota = copy.deepcopy(guia_aspectos._p); tabla._tbl.addnext(nota)
         par = Paragraph(nota, guia_aspectos._parent)
@@ -248,5 +291,9 @@ def generar(b):
 
 
 if __name__ == "__main__":
+    import sys
+    # Sin argumentos se regeneran todas; con números («07») solo esas, para no tocar las demás.
+    elegidas = sys.argv[1:]
     for bitacora in BITACORAS:
-        generar(bitacora)
+        if not elegidas or bitacora["numero"] in elegidas:
+            generar(bitacora)
