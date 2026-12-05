@@ -366,3 +366,38 @@ def leer_casos_funcionales():
         casos.append({"id": caso_id, "modulo": prefijo, "pasos": pasos, "esperado": esperado,
                       "observado": observado, "estado": estado})
     return casos
+
+
+def resultados_web():
+    """
+    Cifras de la sesión del 05/12/2026 (aplicación web), leídas de evidencias/web/ para no copiarlas a mano:
+    pruebas por categoría, cobertura por carpeta, prototipo, recorrido de Playwright y tiempos de RNF-12.
+    """
+    web = RAIZ / "evidencias" / "web"
+    texto = (web / "08_dotnet_test_completo.txt").read_text(encoding="utf-8-sig")
+    cuenta = {"unitarias": 0, "web": 0, "integracion": 0, "fallidas": 0}
+    for m in re.finditer(r"^\s+(Passed|Failed) SistemaGestionISP\.Tests\.(\w+)\.(\w+)\.", texto, re.M):
+        estado, espacio, clase = m.groups()
+        clave = "integracion" if espacio == "Integracion" or "MySql" in clase else ("web" if espacio == "Web" else "unitarias")
+        cuenta[clave] += 1
+        cuenta["fallidas"] += estado == "Failed"
+    cuenta["total"] = cuenta["unitarias"] + cuenta["web"] + cuenta["integracion"]
+    cuenta["integracion_web"] = len(re.findall(r"^\s+Passed SistemaGestionISP\.Tests\.Web\.\w*MySql\w*\.", texto, re.M))
+
+    cobertura = {}
+    for linea in (web / "09_cobertura_completa.txt").read_text(encoding="utf-8-sig").splitlines():
+        m = re.match(r"^(\S+)\s+\d+/\d+\s+([\d.]+) %", linea)
+        if m:
+            cobertura[m.group(1)] = m.group(2).replace(".", ",")
+    cuenta["cobertura_total"] = cobertura["TOTAL"]
+    cuenta["cobertura_servicios"] = cobertura["SistemaGestionISP/Servicios"]
+    cuenta["cobertura_controladores"] = cobertura["SistemaGestionISP.Web/Controllers"]
+
+    recorrido = (web / "05_recorrido_playwright.txt").read_text(encoding="utf-8")
+    cuenta["verificaciones_playwright"] = recorrido.count("| verificado |")
+    cuenta["capturas"] = len(list((web / "capturas").glob("*.png")))
+    tiempos = [float(x) for x in re.findall(r"máx\s+([\d.]+) ms", (web / "10_rnf12_tiempos_de_respuesta.txt").read_text(encoding="utf-8"))]
+    cuenta["rnf12_max_ms"] = f"{max(tiempos):.1f}".replace(".", ",")
+    proto = (RAIZ / "evidencias" / "pruebas" / "03_node_test_prototipo.txt").read_text(encoding="utf-8-sig")
+    cuenta["prototipo"] = int(re.search(r"ℹ pass (\d+)", proto).group(1))
+    return cuenta

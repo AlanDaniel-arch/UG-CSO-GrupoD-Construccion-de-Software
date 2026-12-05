@@ -12,6 +12,7 @@ por alto:
 Uso: python docs/herramientas/verificar_repositorio.py [raiz]   (código de salida 1 si hay hallazgos)
 Proyecto: ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 """
+import hashlib
 import re
 import subprocess
 import sys
@@ -20,7 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 RAIZ = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
-EXCLUIR = {".git", "bin", "obj", "node_modules", "logs", "__pycache__"}
+EXCLUIR = {".git", "bin", "obj", "node_modules", "logs", "__pycache__", "lib"}  # lib: librerías de terceros (wwwroot/lib)
 
 # Valores de ejemplo que sí pueden aparecer: no son contraseñas reales.
 MARCADORES_PERMITIDOS = [
@@ -29,8 +30,14 @@ MARCADORES_PERMITIDOS = [
     "MYSQL_ALLOW_EMPTY_PASSWORD",                                    # contenedor desechable del CI (sin contraseña)
     "(user, password)", "[user, password]", "login(user, password)",  # nombres de parámetros en las pruebas JS
     "`Pwd=root`", "CadenaPorDefecto",                                # documentación del valor por defecto ELIMINADO (E2)
+    "DataType.Password",                                             # atributo del campo de contraseña del formulario web
 ]
-DATOS_PERSONALES = ["0978834917", "978834917", "belinda.tenegusnaytib"]
+# Huellas SHA-256 de los datos personales que se borraron del historial (05/12/2026). Solo se guardan las
+# huellas: así el verificador no vuelve a publicar los datos que busca. Teléfono: sus últimos 9 dígitos.
+# Correo: los primeros 21 caracteres del usuario, en minúsculas.
+HUELLAS_TELEFONO = {"907a0098e8046b3082690f9e0f9b5627de394eb4c66cfe6aeb1608c601d190a2"}
+HUELLAS_CORREO = {"aa1e16ad3290026608df749f4cbb332285583f17eea3e28055348f00a8fa2f72"}
+LARGO_CORREO = 21
 
 
 def archivos(patron):
@@ -89,7 +96,8 @@ def verificar_catch():
 def verificar_secretos():
     salida = subprocess.run(["git", "grep", "-n", "-I", "-i", "-E", "pwd=|password", "--", ".",
                              ":(exclude)docs/herramientas/verificar_repositorio.py",   # este script contiene el patrón
-                             ":(exclude)evidencias/verificacion-final"], cwd=RAIZ,    # y sus propias salidas guardadas
+                             ":(exclude)evidencias/verificacion-final",              # y sus propias salidas guardadas
+                             ":(exclude)proyecto/src/SistemaGestionISP.Web/wwwroot/lib"], cwd=RAIZ,  # librerías de terceros
                             capture_output=True, text=True, encoding="utf-8").stdout.splitlines()
     reales, permitidos = [], []
     for linea in salida:
@@ -98,13 +106,30 @@ def verificar_secretos():
 
 
 def verificar_datos_personales():
-    salida = subprocess.run(["git", "grep", "-n", "-I", "-E", "|".join(re.escape(d) for d in DATOS_PERSONALES), "--",
-                             ".", ":(exclude)docs/herramientas/verificar_repositorio.py", ":(exclude)evidencias/inicial",
-                             ":(exclude)docs/informe"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8").stdout
-    return [l for l in salida.splitlines() if l.strip()]
+    """
+    Busca en todos los archivos de texto versionados los datos personales borrados del historial, comparando
+    huellas: números de 9 o más dígitos (sin espacios, guiones ni «+») y palabras del largo del correo.
+    """
+    huella = lambda texto: hashlib.sha256(texto.encode("utf-8")).hexdigest()
+    rutas = subprocess.run(["git", "ls-files", "-z"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8").stdout.split("\0")
+    hallazgos = []
+    for relativa in filter(None, rutas):
+        ruta = RAIZ / relativa
+        try:
+            texto = ruta.read_text(encoding="utf-8-sig")
+        except (UnicodeDecodeError, OSError):
+            continue  # binarios (imágenes, .docx, .pdf): se revisan aparte, al reescribir el historial
+        for n, linea in enumerate(texto.splitlines(), 1):
+            numeros = (re.sub(r"\D", "", t) for t in re.findall(r"\+?\d[\d\s-]{7,16}\d", linea))
+            palabras = (t.lower()[:LARGO_CORREO] for t in re.findall(rf"[A-Za-z0-9._%+-]{{{LARGO_CORREO},}}", linea))
+            if any(len(d) >= 9 and huella(d[-9:]) in HUELLAS_TELEFONO for d in numeros) or \
+                    any(huella(w) in HUELLAS_CORREO for w in palabras):
+                hallazgos.append(f"{relativa}:{n} (valor oculto)")
+    return hallazgos
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     hay_fallos = False
     total, rotos = verificar_enlaces()
     print(f"1. Enlaces relativos revisados: {total} · rotos: {len(rotos)}")

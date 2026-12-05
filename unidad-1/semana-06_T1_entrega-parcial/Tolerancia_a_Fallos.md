@@ -8,7 +8,9 @@
 
 Amplía las secciones §9.2–§9.4 del documento maestro V2.
 
-> Código C#: [`proyecto/src/SistemaGestionISP`](../../proyecto/src/SistemaGestionISP) · Prototipo: [`proyecto/src/prototipo-web/js`](../../proyecto/src/prototipo-web/js) · Evidencias: [`evidencias/tolerancia-fallos/`](../../evidencias/tolerancia-fallos/)
+> **Actualización 05/12/2026:** la técnica **T10** aplica la misma captura por niveles en la aplicación web ASP.NET Core MVC.
+>
+> Código C#: [`proyecto/src/SistemaGestionISP`](../../proyecto/src/SistemaGestionISP) y [`proyecto/src/SistemaGestionISP.Web`](../../proyecto/src/SistemaGestionISP.Web) · Prototipo: [`proyecto/src/prototipo-web/js`](../../proyecto/src/prototipo-web/js) · Evidencias: [`evidencias/tolerancia-fallos/`](../../evidencias/tolerancia-fallos/)
 
 ## 1. Enfoque
 
@@ -118,6 +120,17 @@ ISP Manager aplica las tres:
 | **Falla que controla** | Inyección de código (XSS): un nombre o una descripción con `<script>` o `onerror=` se ejecutaba al dibujarse con `innerHTML` |
 | **Dónde** | `app.js` (`escaparHtml`), usado en las interpolaciones de datos de `app.js` (52), `forms.js` (33) y `auth.js` (5) |
 | **Verificación** | Pruebas «escaparHtml neutraliza…» y «la tabla de clientes muestra como texto un nombre con HTML malicioso». El prototipo carga en Chrome headless ([`07_prototipo_chrome_headless.txt`](../../evidencias/tolerancia-fallos/07_prototipo_chrome_headless.txt)) |
+
+### T10 · Tolerancia a fallos en la aplicación web (05/12/2026)
+
+| | |
+|---|---|
+| **Falla que controla** | Los mismos fallos de T1–T6, ahora en una aplicación web: datos inválidos en formularios, reglas de negocio violadas, accesos sin permiso, registros inexistentes, base de datos caída y errores inesperados, sin que el usuario vea trazas ni datos internos |
+| **Dónde** | [`Infraestructura/ControladorBase.cs`](../../proyecto/src/SistemaGestionISP.Web/Infraestructura/ControladorBase.cs) (`Ejecutar`), [`Infraestructura/FiltroExcepciones.cs`](../../proyecto/src/SistemaGestionISP.Web/Infraestructura/FiltroExcepciones.cs) (`Traducir`), [`Controllers/ErrorController.cs`](../../proyecto/src/SistemaGestionISP.Web/Controllers/ErrorController.cs) y [`Program.cs`](../../proyecto/src/SistemaGestionISP.Web/Program.cs) |
+| **Niveles** | 1) **Prevención:** DataAnnotations en los modelos de vista y validación en el servidor (`ModelState`), además de la del servicio. 2) **Errores corregibles** (`ValidacionException`, `ReglaNegocioException`, duplicados, registro inexistente): `ControladorBase.Ejecutar` los devuelve al formulario junto al campo. 3) **Filtro global** `FiltroExcepciones`: `AccesoDenegadoException` → 403, `RegistroNoEncontradoException` → 404, `ConexionBDException` → **503** «Base de datos no disponible», otras del dominio → 400, cualquier otra → 500 con un **código de referencia**. 4) **Fuera de MVC:** `UseExceptionHandler` y `UseStatusCodePagesWithReExecute` → `ErrorController` |
+| **Registro** | Cada error se registra en `logs/` (T6) con el método, la ruta, el usuario y la referencia; los rechazos del usuario como ADVERTENCIA y los 500/503 como ERROR con la traza |
+| **Seguridad asociada** | Token anti-CSRF en todo POST, cookie `HttpOnly` y `SameSite=Strict`, `returnUrl` solo local y cabeceras `X-Content-Type-Options` y `X-Frame-Options` |
+| **Verificación** | Pruebas `CuentaWebTests` (503 sin traza, 404, sin token → 400) y `FiltroExcepcionesTests`. **Prueba real con MySQL detenido:** 3 reintentos en el log y página 503 amigable ([`06_recorrido_mysql_detenido.txt`](../../evidencias/web/06_recorrido_mysql_detenido.txt), [`07_log_web.txt`](../../evidencias/web/07_log_web.txt), [captura](../../evidencias/web/capturas/31_mysql_detenido_503.png)). Durante la preparación de las evidencias, un dato dañado en la base provocó una página 500 amigable y el log registró la causa exacta (INC-07 del plan de pruebas) |
 
 ## 3. Matriz de fallos actualizada (V2 Tabla 25)
 

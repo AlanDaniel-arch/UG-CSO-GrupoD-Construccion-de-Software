@@ -15,7 +15,7 @@ import re
 import sys
 from collections import defaultdict
 
-from comun import RAIZ, Documento, INTEGRANTES, leer_casos_funcionales
+from comun import resultados_web, RAIZ, Documento, INTEGRANTES, leer_casos_funcionales
 
 EVID = RAIZ / "evidencias" / "pruebas"
 
@@ -156,6 +156,70 @@ CASOS_CS_FINAL = [
 ]
 
 # Casos de tolerancia a fallos verificados manualmente con la consola (evidencias/tolerancia-fallos).
+# Casos de la versión 2.1 (05/12/2026): RF pendientes en datos y servicios y aplicación web ASP.NET Core MVC.
+CASOS_WEB = [
+    ("TC-RF-01", "RF-06", "Búsqueda de clientes por identificación o nombre", "Dos clientes registrados",
+     "Buscar «mendoza», «17000», «  ZAMBRANO », «%»", "Coincidencias sin distinguir mayúsculas; «%» se busca literalmente",
+     [("ClienteServiceRfPendientesTests", "Buscar_"), ("RfPendientesMySqlTests", "Rf06_")], "Unitaria + integración"),
+    ("TC-RF-02", "RF-07, RN-01, CC-16", "Edición de cliente y de contrato", "Cliente con contrato",
+     "Cambiar dirección; usar la cédula de otro cliente; suspender o cancelar el contrato", "Datos guardados; ClienteDuplicadoException; servicio Suspendido en la misma transacción",
+     [("ClienteServiceRfPendientesTests", "Actualizar"), ("RfPendientesMySqlTests", "Rf07")], "Unitaria + integración"),
+    ("TC-RF-03", "RF-08", "Contratos por cliente", "Dos clientes con contrato", "ListarContratos(2)", "Solo los contratos del cliente 2",
+     [("ClienteServiceRfPendientesTests", "ListarContratos_")], "Unitaria"),
+    ("TC-RF-04", "RF-09, RF-10", "Alta, edición y estado de planes", "Catálogo PLN-01 y PLN-02",
+     "Registrar pln-03; código repetido o mal formado; precio 0 o con 3 decimales; editar; alternar estado", "Código normalizado y plan Activo; ValidacionException/RegistroDuplicadoException; el código no cambia al editar",
+     [("CatalogoServiceRfPendientesTests", ""), ("RfPendientesMySqlTests", "Rf09Rf10_")], "Unitaria + integración"),
+    ("TC-RF-05", "RF-23", "Enlace de WhatsApp para el QR", "Configuración de contacto del script",
+     "Número con espacios y «+»; mensaje con tildes; número de 5 dígitos", "https://wa.me/593…?text=… codificado; ReglaNegocioException RF-23 si el número no es válido",
+     [("ContactoYPanelServiceTests", "EnlaceWhatsApp_"), ("ContactoYPanelServiceTests", "ContactoService_"), ("RfPendientesMySqlTests", "Rf23_")], "Unitaria + integración"),
+    ("TC-RF-06", "RF-24, RN-04", "Indicadores del panel", "Base de prueba", "PanelService.Obtener()", "RN-04 aplicada antes; cifras iguales a las consultas directas",
+     [("ContactoYPanelServiceTests", "PanelService_"), ("RfPendientesMySqlTests", "Rf24_")], "Unitaria + integración"),
+    ("TC-WEB-01", "RF-01, RF-02", "Ingreso correcto y menú por rol", "Cuentas de los 5 roles", "Ingresar como cajero", "Redirección al panel; solo el módulo de Facturación",
+     [("CuentaWebTests", "IngresoCorrecto_"), ("CuentaWebTests", "SinSesion_")], "Web"),
+    ("TC-WEB-02", "RF-01, V2 §9.3", "Usuario inexistente y contraseña incorrecta", "—", "fantasma/x; gerente/mala",
+     "Mismo mensaje «Usuario o contraseña incorrectos.»; en el log, UsuarioNoExistenteException y ContrasenaIncorrectaException",
+     [("CuentaWebTests", "UsuarioNoExistente_"), ("CuentaWebTests", "ContrasenaIncorrecta_")], "Web"),
+    ("TC-WEB-03", "RNF-05", "Bloqueo al tercer intento y desbloqueo", "—", "secretario/mala ×3; clave correcta; el Administrador desbloquea",
+     "Aviso de bloqueo, incluso con la clave correcta; tras el desbloqueo ingresa; solo el Administrador abre el desbloqueo",
+     [("CuentaWebTests", "TercerIntentoFallido_"), ("CuentaWebTests", "Administrador_"), ("CuentaWebTests", "SoloElAdministrador_"), ("CuentaWebMySqlTests", "Web_")], "Web + integración"),
+    ("TC-WEB-04", "RNF-04", "Acceso denegado por rol en el servidor", "Sesión de un rol sin permiso", "Abrir o enviar a mano rutas de otros módulos",
+     "Redirección a /Cuenta/AccesoDenegado (403) y nada se guarda",
+     [("ModulosM1M2WebTests", "RolSinPermiso_"), ("ModulosM1M2WebTests", "M1_Gerente_"), ("ModulosM3M4WebTests", "M3_Gerente_"), ("ModulosM3M4WebTests", "M4_Cajero_")], "Web"),
+    ("TC-WEB-05", "Seguridad", "Anti-CSRF, redirección abierta, cabeceras y cierre de sesión", "—",
+     "POST sin token; returnUrl externo; GET /Cuenta/Login; cerrar sesión", "400; va al inicio; nosniff y DENY; la cookie deja de valer",
+     [("CuentaWebTests", "FormularioSinTokenAntiCsrf_"), ("CuentaWebTests", "RedireccionExterna_"), ("CuentaWebTests", "Respuestas_"), ("CuentaWebTests", "CerrarSesion_")], "Web"),
+    ("TC-WEB-06", "RNF-06", "Errores sin detalles internos", "MySQL caído (simulado) o ruta inexistente",
+     "Ingresar con la base caída; abrir /NoExiste/Nada", "503 con mensaje amigable, sin traza, y ERROR en el log; 404 amigable",
+     [("CuentaWebTests", "MySqlCaido_"), ("CuentaWebTests", "PaginaInexistente_"), ("FiltroExcepcionesTests", "")], "Web + unitaria"),
+    ("TC-WEB-07", "RF-04 a RF-08", "Flujo M1 del Secretario", "—", "Registrar, buscar, editar, ver contratos y suspender",
+     "Contrato CTR-…; búsqueda filtrada; servicio Suspendido; validaciones en el formulario",
+     [("ModulosM1M2WebTests", "M1_"), ("ModulosWebMySqlTests", "M1_Web_")], "Web + integración"),
+    ("TC-WEB-08", "RF-09 a RF-12, RN-03", "Flujo M2 del Técnico", "—", "Plan con precio 49.99; editar; desactivar; equipo con y sin contrato",
+     "Precio leído con punto decimal; código fijo; RN-03 al dejar un equipo Asignado sin contrato",
+     [("ModulosM1M2WebTests", "M2_"), ("ModulosWebMySqlTests", "M2_Web_")], "Web + integración"),
+    ("TC-WEB-09", "RF-13 a RF-18, RN-04, RN-05", "Flujo M3 del Cajero y PDF", "—", "Emitir 35.50; pagar por transferencia; pagar de nuevo; exportar PDF",
+     "Pendiente → Pagada; RN-05 en el segundo pago; archivo application/pdf que empieza con %PDF",
+     [("ModulosM3M4WebTests", "M3_"), ("ModulosWebMySqlTests", "M3_Web_")], "Web + integración"),
+    ("TC-WEB-10", "RF-19 a RF-22, RN-06, RN-07", "Flujo M4 del Técnico", "—", "Suspender un servicio; registrar y avanzar una solicitud 3 veces",
+     "Contrato Suspendido (RN-07); Abierto → En proceso → Resuelto y el tercer avance se rechaza (RN-06)",
+     [("ModulosM3M4WebTests", "M4_"), ("ModulosWebMySqlTests", "M4_Web_")], "Web + integración"),
+    ("TC-WEB-11", "RF-23, RF-24", "Contacto con QR y panel", "—", "Abrir /Contacto con 2 roles; abrir el panel",
+     "Imagen PNG del QR con el enlace wa.me; indicadores con formato $ 1,234.50",
+     [("ModulosM3M4WebTests", "Rf23_"), ("ModulosM3M4WebTests", "Rf24_"), ("ModulosWebMySqlTests", "Rf23Rf24_")], "Web + integración"),
+]
+
+# Verificaciones de la versión 2.1 en la aplicación real (Playwright con Chrome; evidencias/web/).
+CASOS_MANUALES_WEB = [
+    ("TC-E2E-01", "RF-01 a RF-24, RNF-04, RNF-05", "Recorrido completo de la web con los 5 roles",
+     "Base recién creada; dotnet run; docs/herramientas/capturas_web.cjs",
+     "23 verificaciones aprobadas y 31 capturas: excepciones del ingreso, bloqueo y desbloqueo, alta y búsqueda, contrato suspendido, plan, equipo, PDF, soporte, QR, 403 y 404",
+     "05_recorrido_playwright.txt, capturas/"),
+    ("TC-E2E-02", "RNF-06", "MySQL detenido durante el uso de la web", "Detener mysqld; intentar ingresar",
+     "3 reintentos registrados y página 503 amigable sin detalles internos", "06_recorrido_mysql_detenido.txt, 07_log_web.txt"),
+    ("TC-E2E-03", "RNF-12", "Tiempo de respuesta de los listados", "10 peticiones por listado (panel, clientes, planes, equipos, facturas, pagos, servicios, soporte, contacto)",
+     "Todos por debajo de 2 s", "10_rnf12_tiempos_de_respuesta.txt"),
+]
+
 CASOS_MANUALES = [
     ("TC-TF-M1", "RF-01, RNF-05", "Inicio de sesión en la consola con los 3 casos del foro S6",
      "noexiste/x; cajero/mala ×3; cajero/cajero123; tecnico; admin desbloquea; cajero ingresa",
@@ -192,9 +256,9 @@ TRAZABILIDAD = [
 ]
 
 
-def leer_resultados_cs():
-    """Resultados reales de dotnet test por (clase, prueba)."""
-    ruta = EVID / "05_resultados_dotnet_por_prueba.csv"
+def leer_resultados_cs(final=False):
+    """Resultados reales de dotnet test por (clase, prueba). La versión final usa la corrida del 05/12/2026."""
+    ruta = (RAIZ / "evidencias" / "web" / "11_resultados_dotnet_por_prueba.csv") if final else EVID / "05_resultados_dotnet_por_prueba.csv"
     with open(ruta, encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
@@ -217,17 +281,18 @@ def resultado_caso(resultados, referencias):
 
 def generar(edicion):
     final = edicion == "final"
-    resultados = leer_resultados_cs()
+    resultados = leer_resultados_cs(final)
     js, js_total, js_ok = leer_resultados_js()
     cs_total = len(resultados); cs_ok = sum(1 for r in resultados if r["resultado"] == "Passed")
-    integracion = [r for r in resultados if r["clase"] in ("RepositoriosMySqlTests", "ModulosMySqlTests")]
+    integracion = [r for r in resultados if "MySql" in r["clase"]]
+    web = resultados_web() if final else None
     funcionales = leer_casos_funcionales()
 
     identificador = "GD-CSO-ISP-PP-002" if final else "GD-CSO-ISP-PP-001"
-    version = "2.0 · Versión final de la entrega parcial (U1·S6)" if final else "1.0 · Avance 3 (U1·S5)"
+    version = "2.1 · Versión final de la entrega parcial (U1·S6), con la aplicación web" if final else "1.0 · Avance 3 (U1·S5)"
     d = Documento("Plan de Pruebas" + (" (final)" if final else ""))
     d.caratula("Plan de Pruebas del Proyecto", "ISP Manager · Prototipo web e implementación en C# / MySQL",
-               version, "03 de diciembre de 2026",
+               version, "05 de diciembre de 2026" if final else "03 de diciembre de 2026",
                avisos=["Estructura provisional: ajustar a la plantilla oficial del docente"],
                lineas_extra=[("Identificador", identificador)])
     d.indice()
@@ -235,7 +300,8 @@ def generar(edicion):
     d.titulo("Control del documento", 1)
     d.tabla(["Versión", "Fecha", "Descripción", "Responsable"], [
         ("1.0", "03/12/2026", "Plan de pruebas del Avance 3 (S5): estrategia, entorno, 27 casos funcionales del prototipo, casos automatizados en C# y matriz de trazabilidad.", "Grupo D (frente S5: Martínez · Ordoñez)"),
-    ] + ([("2.0", "03/12/2026", "Versión final para la entrega parcial (S6): resultados reales de la ejecución, cobertura, casos de tolerancia a fallos y registro de incidencias.", "Grupo D (frente S6: Mina · Olvera)")] if final else []),
+    ] + ([("2.0", "03/12/2026", "Versión final para la entrega parcial (S6): resultados reales de la ejecución, cobertura, casos de tolerancia a fallos y registro de incidencias.", "Grupo D (frente S6: Mina · Olvera)"),
+          ("2.1", "05/12/2026", "Aplicación web ASP.NET Core MVC: casos TC-RF-01 a TC-RF-06, TC-WEB-01 a TC-WEB-11 y TC-E2E-01 a TC-E2E-03; trazabilidad completa de RF-01 a RF-24 y RNF-12; resultados y cobertura de la ejecución del 05/12/2026; incidencias INC-06 e INC-07.", "Grupo D")] if final else []),
         anchos=[1.6, 2.2, 9, 3.5])
     d.aviso("**Bloqueo registrado.** La plantilla oficial del plan de pruebas que pide el foro de la semana 5 no está en la carpeta `plantillas/` del repositorio. Este documento usa una estructura basada en IEEE 829 e ISO/IEC/IEEE 29119-3, la misma que cita el documento maestro V2 (§8). Responsable de descargar la plantilla del aula y ajustar este documento a su formato exacto: [COMPLETAR: Martínez Tomalá Marcos Williams — fecha límite 13/12/2026].")
 
@@ -347,26 +413,47 @@ def generar(edicion):
             anchos=[1.6, 7.2, 6.2, 6.6, 1.6, 2.2], tam=7.5)
     d.titulo("14.2 Casos automatizados en C# (unitarias e integración)", 2)
     filas = []
-    for (cid, req, desc, pre, pasos, esperado, refs, tipo) in CASOS_CS + (CASOS_CS_FINAL if final else []):
+    for (cid, req, desc, pre, pasos, esperado, refs, tipo) in CASOS_CS + (CASOS_CS_FINAL + CASOS_WEB if final else []):
         estado, detalle = resultado_caso(resultados, refs)
         metodos = "; ".join(f"{c}.{p}*" if p else f"{c} (todas)" for c, p in refs)
         filas.append((cid, req, tipo, desc, pre, pasos, esperado, f"{detalle} · {metodos}", estado))
-    d.tabla(["ID", "Requisito", "Tipo", "Caso", "Precondición", "Pasos y datos", "Resultado esperado", "Resultado obtenido (dotnet test, 03/12/2026)", "Estado"],
+    d.tabla(["ID", "Requisito", "Tipo", "Caso", "Precondición", "Pasos y datos", "Resultado esperado",
+             "Resultado obtenido (dotnet test, " + ("05/12/2026)" if final else "03/12/2026)"), "Estado"],
             filas, anchos=[1.6, 1.7, 1.5, 2.6, 2.4, 3.6, 4.2, 6.0, 1.5], tam=7)
     d.titulo("14.3 Casos de tolerancia a fallos verificados en ejecución", 2)
     d.tabla(["ID", "Requisito", "Caso", "Pasos y datos", "Resultado esperado", "Evidencia (evidencias/tolerancia-fallos/)", "Estado"],
             [(c[0], c[1], c[2], c[3], c[4], c[5], "Aprobado") for c in CASOS_MANUALES],
             anchos=[1.7, 2, 3.4, 4.6, 6.3, 5.4, 1.6], tam=7.5)
+    if final:
+        d.titulo("14.3.1 Verificaciones en la aplicación web real (05/12/2026)", 3)
+        d.tabla(["ID", "Requisito", "Caso", "Pasos y datos", "Resultado esperado", "Evidencia (evidencias/web/)", "Estado"],
+                [(c[0], c[1], c[2], c[3], c[4], c[5], "Aprobado") for c in CASOS_MANUALES_WEB],
+                anchos=[1.7, 2.4, 3.2, 4.6, 6.1, 5, 1.6], tam=7.5)
     d.titulo("14.4 Pruebas unitarias del prototipo (node:test)", 2)
     d.tabla(["#", "Prueba", "Resultado"], [(i, nombre, "Aprobada" if marca == "✔" else "Fallida") for i, (marca, nombre) in enumerate(js, 1)],
             anchos=[1, 19, 3], tam=7.5)
     d.titulo("15. Matriz de trazabilidad: requerimientos → casos", 1)
     traza = [list(f) for f in TRAZABILIDAD]
     if final:
-        extra = {"RF-11, RF-12, RN-03": "TC-EQU-04, TC-INT-08", "RF-13 a RF-17, RN-04, RN-05": "TC-FAC-04 a TC-FAC-09, TC-INT-07",
-                 "RF-19 a RF-22, RN-06, RN-07": "TC-SOP-05 a TC-SOP-08, TC-INT-04, TC-INT-05, TC-INT-08, TC-TF-M3"}
+        extra = {"RF-01, RF-02, RF-03, RN-09": "TC-AUTH-11 a TC-AUTH-20, TC-INT-06, TC-TF-M1, TC-WEB-01 a TC-WEB-03, TC-WEB-05, TC-E2E-01",
+                 "RF-04, RF-05, RF-07, RNF-02": "TC-CLI-04 a TC-CLI-08, TC-INT-01 a TC-INT-03, TC-INT-05, TC-RF-02, TC-WEB-07",
+                 "RF-06 (buscar clientes)": "TC-RF-01, TC-WEB-07, TC-E2E-01",
+                 "RF-08 (contratos por cliente)": "TC-RF-03, TC-WEB-07, TC-E2E-01",
+                 "RF-09, RF-10": "TC-RF-04, TC-WEB-08, TC-E2E-01",
+                 "RF-11, RF-12, RN-03": "TC-EQU-04, TC-INT-08, TC-WEB-08",
+                 "RF-13 a RF-17, RN-04, RN-05": "TC-FAC-04 a TC-FAC-09, TC-INT-07, TC-WEB-09",
+                 "RF-18 (exportar PDF)": "TC-WEB-09, TC-E2E-01",
+                 "RF-19 a RF-22, RN-06, RN-07": "TC-SOP-05 a TC-SOP-08, TC-INT-04, TC-INT-05, TC-INT-08, TC-TF-M3, TC-WEB-10",
+                 "RF-23 (canal WhatsApp/QR)": "TC-RF-05, TC-WEB-11, TC-E2E-01",
+                 "RF-24 (panel)": "TC-RF-06, TC-WEB-11, TC-E2E-01",
+                 "RNF-04 (autorización en el servidor)": "TC-AUTH-17, TC-AUTH-20, TC-WEB-04",
+                 "RNF-06 (tolerancia a fallos)": "TC-TF-01 a TC-TF-07, TC-TF-M2, TC-WEB-06, TC-E2E-02",
+                 "RNF-12 (respuesta < 2 s)": f"TC-E2E-03: máximo {web['rnf12_max_ms']} ms"}
         for f in traza:
-            if f[0] in extra: f[2] = extra[f[0]]
+            if f[0] in extra:
+                f[2] = extra[f[0]]
+                if f[3].startswith("— (p"):
+                    f[3] = "—"
     d.tabla(["Requerimientos", "Casos funcionales (prototipo)", "Casos C# y de tolerancia", "Pruebas unitarias del prototipo"],
             traza, anchos=[5, 4.4, 7.2, 8.6], tam=7.5,
             nota="Los requerimientos sin caso formal se dejan visibles a propósito: son pendientes reales, no omisiones del documento.")
@@ -377,19 +464,19 @@ def generar(edicion):
     d.tabla(["Batería", "Casos / pruebas", "Aprobadas", "Fallidas", "Fecha", "Evidencia"], [
         ("Funcionales del prototipo", "27", "27", "0", "25/11/2026", "proyecto/tests/plan_de_pruebas.md"),
         ("Unitarias del prototipo (node:test)", str(js_total), str(js_ok), str(js_total - js_ok), "03/12/2026", "evidencias/pruebas/03_node_test_prototipo.txt"),
-        ("Unitarias C# (xUnit)", str(cs_total - len(integracion)), str(cs_ok - sum(1 for r in integracion if r['resultado'] == 'Passed')), str((cs_total - len(integracion)) - (cs_ok - sum(1 for r in integracion if r['resultado'] == 'Passed'))), "03/12/2026", "evidencias/pruebas/01 y 05"),
-        ("Integración C# contra MySQL", str(len(integracion)), str(sum(1 for r in integracion if r['resultado'] == 'Passed')), str(sum(1 for r in integracion if r['resultado'] != 'Passed')), "03/12/2026", "evidencias/pruebas/01 y 05"),
+        ("Unitarias C# (xUnit)" + (" y web" if final else ""), str(cs_total - len(integracion)), str(cs_ok - sum(1 for r in integracion if r['resultado'] == 'Passed')), str((cs_total - len(integracion)) - (cs_ok - sum(1 for r in integracion if r['resultado'] == 'Passed'))), "05/12/2026" if final else "03/12/2026", "evidencias/web/08 y 11" if final else "evidencias/pruebas/01 y 05"),
+        ("Integración C# contra MySQL", str(len(integracion)), str(sum(1 for r in integracion if r['resultado'] == 'Passed')), str(sum(1 for r in integracion if r['resultado'] != 'Passed')), "05/12/2026" if final else "03/12/2026", "evidencias/web/08 y 11" if final else "evidencias/pruebas/01 y 05"),
         ("Tolerancia a fallos en ejecución", "3", "3", "0", "03/12/2026", "evidencias/tolerancia-fallos/"),
-    ] + ([("Módulos M2–M4 en consola (permisos, RN-03, RN-05, RN-06)", "1 recorrido", "1", "0", "03/12/2026", "evidencias/modulos/")] if final else []) + [
+    ] + ([("Módulos M2–M4 en consola (permisos, RN-03, RN-05, RN-06)", "1 recorrido", "1", "0", "03/12/2026", "evidencias/modulos/")] if final else []) + (
+        [("…de las cuales, web con WebApplicationFactory", str(web["web"]), str(web["web"]), "0", "05/12/2026", "evidencias/web/08 y 11"),
+         ("…de las cuales, flujos web contra MySQL", str(web["integracion_web"]), str(web["integracion_web"]), "0", "05/12/2026", "evidencias/web/08 y 11"),
+         ("Recorrido web con cada rol (Playwright)", str(web["verificaciones_playwright"]), str(web["verificaciones_playwright"]), "0", "05/12/2026", "evidencias/web/05 y capturas/"),
+         ("Web con MySQL detenido y RNF-12", "2", "2", "0", "05/12/2026", "evidencias/web/06 y 10")] if final else []) + [
     ], anchos=[4.4, 2.2, 1.9, 1.7, 2, 4.1], tam=8,
         nota="Las ejecuciones automatizadas cuentan cada caso parametrizado ([Theory]) por separado. Las cifras se leen de los archivos de evidencia al generar el documento.")
     if final:
-        cobertura = (EVID / "04_cobertura_resumen.txt").read_text(encoding="utf-8")
-        lineas = re.search(r"Line coverage: ([\d.]+)%", cobertura).group(1)
-        ramas = re.search(r"Branch coverage: ([\d.]+)%", cobertura).group(1)
-        metodos = re.search(r"Method coverage: ([\d.]+)%", cobertura).group(1)
         d.titulo("16.1 Cobertura de código (C#)", 2)
-        d.parrafo(f"Cobertura medida con coverlet y ReportGenerator sobre la ejecución completa: **{lineas} % de líneas**, **{ramas} % de ramas** y **{metodos} % de métodos** del ensamblado SistemaGestionISP. Las capas de negocio y de datos superan el 90 %; la consola interactiva (`MenuConsola`, `Program`) no tiene pruebas automatizadas y se verifica con las evidencias de consola (TC-TF-M1 a TC-TF-M3). Detalle por clase: `evidencias/pruebas/04_cobertura_resumen.txt`.")
+        d.parrafo(f"Cobertura medida con coverlet sobre la ejecución completa del 05/12/2026 (ensamblados SistemaGestionISP y SistemaGestionISP.Web): **{web['cobertura_total']} % de líneas** en total, **{web['cobertura_servicios']} %** en los servicios y **{web['cobertura_controladores']} %** en los controladores web. La consola interactiva (`MenuConsola`, `Program`) no tiene pruebas automatizadas y se verifica con las evidencias de consola (TC-TF-M1 a TC-TF-M3). Detalle por carpeta: `evidencias/web/09_cobertura_completa.txt` (versión 2.0, 03/12/2026: 69,3 %).")
         d.titulo("16.2 Registro de incidencias encontradas durante las pruebas", 2)
         d.tabla(["ID", "Incidencia", "Detectada por", "Corrección", "Estado"], [
             ("INC-01", "La consola terminaba con IOException al redirigir la salida (Console.Clear)", "Ejecución con entrada/salida redirigida", "Limpieza solo en consola real; fin de entrada = Salir", "Cerrada"),
@@ -397,10 +484,12 @@ def generar(edicion):
             ("INC-03", "Script SQL no repetible (ERROR 1062)", "Doble ejecución del script", "DROP DATABASE IF EXISTS al inicio", "Cerrada"),
             ("INC-04", "Cinco bloques catch vacíos en el prototipo", "Revisión de code smells (V2-5)", "registrarFallo() con registro y aviso", "Cerrada"),
             ("INC-05", "XSS: datos insertados con innerHTML sin escapar", "Revisión de seguridad", "escaparHtml() en 90 interpolaciones", "Cerrada"),
+            ("INC-06", "MySQL 8 lanzaba el error 1267 (mezcla de colaciones) con «@p IS NULL OR col = @p» cuando el filtro era NULL, de forma intermitente", "Pruebas de integración (05/12/2026)", "WHERE armado solo con los filtros pedidos (clientes y facturas)", "Cerrada"),
+            ("INC-07", "Al cargar el script por la tubería de PowerShell 5.1 se corrompía el UTF-8 («TÃ©cnico») y el ingreso del técnico daba 500", "Recorrido con Playwright (05/12/2026)", "Procedimiento: cargar con «source»; la web mostró la página 500 amigable y registró la causa", "Cerrada"),
         ], anchos=[1.5, 5.6, 3.6, 4.3, 1.5], tam=8,
             nota="Detalle y evidencias en evidencias/compilacion/ y en el informe final (docs/informe).")
         d.titulo("17. Conclusión", 1)
-        d.parrafo(f"Las baterías automatizadas terminaron sin fallos ({cs_ok}/{cs_total} en C# y {js_ok}/{js_total} en el prototipo) y los tres casos de tolerancia a fallos se verificaron con MySQL real, incluido el servidor detenido. Quedan pendientes, con responsable: la ejecución manual en Edge (Monge), el ajuste a la plantilla oficial (Martínez) y los casos formales de RF-06, RF-08, RF-18, RF-23, RF-24 y RNF-12.")
+        d.parrafo(f"Las baterías automatizadas terminaron sin fallos ({cs_ok}/{cs_total} en C# y {js_ok}/{js_total} en el prototipo); el recorrido de la aplicación web con los cinco roles aprobó sus {web['verificaciones_playwright']} verificaciones, la tolerancia a fallos se comprobó con MySQL detenido en la consola y en la web, y RNF-12 se midió ({web['rnf12_max_ms']} ms como máximo). Todos los RF del V2 tienen al menos un caso. Quedan pendientes, con responsable: la ejecución manual en Edge (Monge) y el ajuste a la plantilla oficial (Martínez).")
     d.titulo("Aprobaciones", 1)
     d.tabla(["Rol", "Nombre", "Firma", "Fecha"], [
         ("Responsable del plan (S5)", INTEGRANTES[3][0], "[COMPLETAR]", "[COMPLETAR]"),
