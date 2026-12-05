@@ -11,6 +11,8 @@ Docente: Ph.D. Franklin Ricardo Parrales Bravo
 > - **Vigente: versión 3.1 (05/12/2026), Diseño Detallado ACTUALIZADO:** [`Diseno_Detallado_GrupoD_Actualizado.pdf`](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf) ([.docx](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.docx)).
 > - Versiones anteriores: 3.0 (03/12/2026, en el historial de Git) y [V2 del 25/11/2026](unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf).
 >
+> 🛑 **El historial se reescribió el 05/12/2026** (datos personales borrados). Si tienes una copia anterior, **vuelve a clonar** y no subas nada desde la copia vieja: [instrucciones](NOTAS_PARA_EL_EQUIPO.md#0-vuelve-a-clonar-el-repositorio-obligatorio).
+>
 > 👋 **¿Es tu primera vez aquí?** Lee primero [`NOTAS_PARA_EL_EQUIPO.md`](NOTAS_PARA_EL_EQUIPO.md). Para verificar tu parte: [`docs/informe/VERIFICACION_DEL_EQUIPO.md`](docs/informe/VERIFICACION_DEL_EQUIPO.md).
 
 Este es el repositorio único del Grupo D. Su enlace es el que se entrega en **todas** las tareas grupales del aula virtual. Cada actividad tiene su propia carpeta, ordenada por **unidad → semana → actividad**, con la lista de lo que pide el docente y los archivos entregados. El informe del cierre de la Unidad 1 (qué había, qué se hizo y qué falta) está en [`docs/informe/`](docs/informe/).

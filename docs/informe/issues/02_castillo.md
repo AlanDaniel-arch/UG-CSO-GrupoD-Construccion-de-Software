@@ -13,3 +13,10 @@ Contexto completo: `docs/informe/VERIFICACION_DEL_EQUIPO.md`.
 - **Evidencia:** `evidencias/verificacion/castillo/` (capturas) y aprobación del PR de compilación.
 
 Sube la evidencia **desde tu propia cuenta** (commit en `evidencias/verificacion/<apellido>/` o comentario/aprobación en el PR) y marca aquí cada casilla. Si algo falla, coméntalo en este issue.
+
+### Actualización 05/12/2026 (después de unir los PR y reescribir el historial)
+
+- [ ] **Volví a clonar el repositorio** ([NOTAS, sección 0](https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/blob/main/NOTAS_PARA_EL_EQUIPO.md#0-vuelve-a-clonar-el-repositorio-obligatorio)) y no subiré nada desde una copia anterior al 05/12/2026.
+- Los PR del cierre (#5 a #12) y de la web (#35 a #39) **ya se unieron sin revisión previa** por decisión del grupo. Las casillas de «revisar y aprobar el PR» se cumplen dejando tu revisión como **comentario en este issue** (o en el PR cerrado).
+- [ ] **Compilar la web en tu máquina (máquina 1):** `dotnet build proyecto/SistemaGestionISP.sln` → 0 errores; `dotnet test proyecto/SistemaGestionISP.sln --filter "Categoria!=Integracion"` → **200** aprobadas. Captura de ambos.
+- [ ] Con la base creada y `ISP_DB_CONNECTION` definida: `dotnet run --project proyecto/src/SistemaGestionISP.Web --launch-profile http`, abrir http://localhost:5213 e ingresar con dos roles distintos. Captura del panel de cada uno (README, sección E). Anota tu sistema operativo y la versión de `dotnet --version`.

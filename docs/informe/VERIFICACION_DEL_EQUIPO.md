@@ -9,7 +9,26 @@
 | Dónde subir la evidencia | Opción A: un commit en `evidencias/verificacion/<apellido>/` (capturas `.png` y salidas `.txt`) en una rama `nombre/verificacion` con su PR. Opción B: un comentario con capturas o una **aprobación** en el Pull Request indicado |
 | Dónde marcar | En tu **issue de verificación** (etiqueta `verificacion`) o, si no existe, en la tabla final de este archivo mediante un PR |
 
-**Orden de los Pull Requests** (encadenados; se revisan y unen en este orden): inventario → compilación → tolerancia a fallos → plan de pruebas → módulos → documentos → CI y plantillas → informe final. El detalle de cada uno está en [`pull_requests/`](pull_requests/).
+**Pull Requests:** los 8 PR del cierre (#5 a #12) y los 5 de la sesión del 05/12 (#35 a #39) **ya están unidos**. El grupo aprobó unirlos sin revisión previa por la fecha de cierre; la revisión de cada integrante se hace **ahora**, en su issue. El detalle de cada PR está en [`pull_requests/`](pull_requests/) y en GitHub.
+
+## Actualización 05/12/2026 — qué hay de nuevo para revisar
+
+**Para todos, primero:** el historial de Git se reescribió el 05/12/2026 (datos personales borrados). **Vuelve a clonar** el repositorio antes de verificar nada y **no subas nada desde una copia anterior** ([instrucciones](../../NOTAS_PARA_EL_EQUIPO.md#0-vuelve-a-clonar-el-repositorio-obligatorio)). Marca «Volví a clonar» en tu issue.
+
+| Integrante | Issue | Qué revisar ahora (detalle en el issue) |
+|---|---|---|
+| Alvarado Vargas Jostin Paul | #13 | Diseño v3.1: CC-13 a CC-17, §15.5 (rutas y roles) y §15.8 (avance); captura redactada del alcance v1 |
+| Castillo Torres Aaron Andrés | #14 | **Compilación de la web en su máquina (1):** build, 200 pruebas sin MySQL y la web con dos roles |
+| Gutiérrez Muñoz Alan Daniel | #15 | Mensaje a GitHub Support, borrar el respaldo local, protección de `main`, enlace en el aula |
+| Martínez Tomalá Marcos Williams | #16 | Plan de pruebas final v2.1 (TC-RF, TC-WEB, TC-E2E) y plantilla oficial |
+| Mina Guacho Andrea Rosario | #17 | **Tolerancia a fallos en la web:** bloqueo y desbloqueo, MySQL detenido → 503 y log, página 404 |
+| Monge Dorado Esther Betzabeth | #18 | **La web con cada rol en Chrome y Edge** (RNF-11), PDF y QR |
+| Olvera Suarez Jefferson Lenin | #19 | **Compilación de la web en su máquina (2)** y reintentos en la web; su rama fue reescrita |
+| Ordoñez Zeas Luis Alberto | #20 | Cifras de `evidencias/web/` |
+| Requelme Quinto Jostin Jair | #21 | BIT_07 (datos, firmas y decisiones) y acta de CC-01 a CC-17 |
+| Tenegusñay Tiban Belinda Elizabeth | #22 | Artículo actualizado (borrador) |
+
+Cómo ejecutar la web: [README, sección E](../../README.md#e-aplicación-aspnet-core-mvc-proyectosrcsistemagestionispweb).
 
 > **Para todos (no verificable desde el repositorio).** Confirma en tu issue que entregaste en el aula tus tareas individuales y foros: **S1 T1, S1 T2, S1 Foro, S2 T1, S2 Foro, S3 Foro, S4 Foro y la lección en línea de S5**. No se sube su contenido al repositorio; basta con marcar la casilla.
 

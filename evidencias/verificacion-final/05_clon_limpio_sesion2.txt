@@ -1,0 +1,40 @@
+# Verificación final desde un clon limpio de GitHub (sesión 2) · 05/12/2026 15:05
+## 1. git clone (README, paso 1)
+main = caa94c7 · tags: U1-S02-alcance, U1-S03-avance-1, U1-S04-avance-2, U1-S05-avance-3, U1-S06-entrega-parcial
+## 2. Prototipo (README, sección D): node --test proyecto/tests/prototipo.test.cjs
+   ℹ tests 26
+   ℹ pass 26
+   ℹ fail 0
+## 3. Base de datos (README, paso 4, PowerShell): mysql -e "source proyecto/database/base_datos_isp.sql"
+   tablas en isp_gestion_db: 10 · rol del técnico: Técnico
+## 4. Compilación (README, paso 6): dotnet build proyecto/SistemaGestionISP.sln
+   0 Warning(s)
+   0 Error(s)
+## 5. Consola (README, paso 6): dotnet run --project proyecto/src/SistemaGestionISP con la opción 0 (salir)
+   código de salida: 0 · líneas de salida: 13
+## 6. Pruebas (README, pasos 8 y 9): dotnet test con ISP_DB_CONNECTION_PRUEBAS
+   Passed!  - Failed:     0, Passed:   226, Skipped:     0, Total:   226, Duration: 6 s - SistemaGestionISP.Tests.dll (net8.0)
+## 7. Aplicación web (README, sección E): dotnet run --project proyecto/src/SistemaGestionISP.Web --launch-profile http
+   http://localhost:5213 responde: True
+   recorrido con los 5 roles (docs/herramientas/capturas_web.cjs): verificaciones aprobadas 23 · errores 0 · capturas 30
+## 8. Verificador del repositorio (enlaces, pares .docx/.pdf, catch vacíos, secretos, datos personales por huella)
+   1. Enlaces relativos revisados: 297 · rotos: 0
+   2. Documentos .docx sin .pdf: 0
+   3. Bloques catch vacíos (C# y JS): 0
+   4. Coincidencias de 'pwd=|password': 23 · marcadores de ejemplo: 23 · a revisar: 0
+   5. Datos personales conocidos en archivos versionados: 0
+   RESULTADO: OK, sin hallazgos
+## 9. Datos personales en todo el historial del clon (ramas y tags), sin mostrar los valores
+   referencias revisadas: 9 (heads, remotes/origin, tags)
+   git log -p --all -S <valor 1 de 6, 16 caracteres> → 0 commits
+   git log -p --all -S <valor 2 de 6, 12 caracteres> → 0 commits
+   git log -p --all -S <valor 3 de 6, 10 caracteres> → 0 commits
+   git log -p --all -S <valor 4 de 6, 9 caracteres> → 0 commits
+   git log -p --all -S <valor 5 de 6, 31 caracteres> → 0 commits
+   git log -p --all -S <valor 6 de 6, 21 caracteres> → 0 commits
+   contenido de todos los archivos de todas las versiones (texto, .docx y .pdf): 1034 blobs · con datos personales: 0
+   imagen del alcance v1 (captura del módulo 4): versión redactada con los datos genéricos de CC-12 (revisada visualmente)
+## 10. CI en GitHub
+   main caa94c7: success
+
+# Resultado: OK en todos los pasos. Ningún valor personal ni contraseña aparece en este archivo.

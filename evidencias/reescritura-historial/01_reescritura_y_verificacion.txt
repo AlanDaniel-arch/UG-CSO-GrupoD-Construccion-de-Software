@@ -1,0 +1,54 @@
+# Reescritura del historial para borrar los datos personales de una integrante — 05/12/2026
+# Decisión del grupo del 05/12/2026 (ver BIT_07). Este archivo NO contiene los valores borrados: solo
+# commits, rutas, conteos y largos.
+
+## 1. Dónde estaban (búsqueda en todo el historial, antes de reescribir)
+Teléfono (4 formas escritas: 16, 12, 10 y 9 caracteres) y correo (1 dirección de 31 caracteres;
+21 caracteres de su usuario aparecían además como marcador en el verificador). Commits que los agregaban
+o quitaban (SHA anteriores a la reescritura):
+  c0903f9  2026-11-25  JxstinAlvarado  proyecto/src/base_datos_isp..sql, proyecto/src/index.html.html
+  4ab73a1  2026-11-25  Esther Monge    proyecto/src/app.js, proyecto/src/index.html.html
+  28bdc6b  2026-12-03  (CC-12: reemplazo por datos genéricos en app.js y base_datos_isp.sql)
+  9291b8d  2026-12-03  docs/herramientas/verificar_repositorio.py (lista de búsqueda en texto plano)
+  63cb03a  2026-12-05  (el verificador pasa a buscar por huella SHA-256)
+Metadatos de los commits (autor/committer): 0 coincidencias → no hubo que cambiar ninguna autoría.
+Mensajes de commit: 0 coincidencias.
+Binarios: 59 versiones de .docx/.pdf revisadas por su texto → 0. Imágenes: 18 imágenes únicas dentro de
+los .docx y las imágenes de los PDF revisadas; 1 captura (módulo 4 del prototipo) dentro de
+unidad-1/semana-02_T2_alcance-del-proyecto/SISTEMA_DE_GESTION_ISP.docx (1 versión, agregada en 7a42032)
+y de su .pdf (1 versión, agregada en 0d2e193) mostraba el teléfono y el correo como imagen. El código QR
+de una figura del documento maestro V2 se decodificó: no contiene datos personales.
+
+## 2. Respaldo
+git clone --mirror → %USERPROFILE%\respaldo-grupoD-20261205.git (fuera del repositorio; conserva los
+datos viejos: bórrelo cuando ya no lo necesite).
+
+## 3. Reescritura (git filter-repo a40bce548d2c, en un clon espejo nuevo)
+--replace-text con 6 reglas literales (archivo fuera del repositorio, borrado al terminar):
+  4 formas del teléfono → la misma forma con el número genérico de CC-12 (0990000000, 593990000000,
+  +593 99 000 0000, 990000000); el correo → soporte@ispmanager.ec; el marcador del verificador →
+  dato.personal.retirado.
+--blob-callback para los 2 binarios: en el .docx del alcance solo se cambió word/media/image6.png (la
+línea de contacto se cubrió con los datos genéricos de CC-12; las otras 22 entradas del .docx quedaron
+iguales) y el .pdf se exportó de nuevo con Word desde ese .docx (17 páginas, mismo texto).
+
+## 4. Verificación antes de publicar
+- git log -p --all -S <cada uno de los 6 valores> → 0 commits en todas las referencias.
+- Contenido de los 1029 objetos del historial reescrito (texto, .docx y .pdf) → 0 coincidencias.
+- El .docx del alcance ya no contiene la imagen original.
+- main conserva sus 64 commits y autores; su árbol solo difiere en los 2 archivos del alcance.
+- Clon del historial reescrito: dotnet build 0 errores / 0 advertencias; dotnet test 226/226;
+  node --test 26/26; verificar_repositorio.py sin hallazgos.
+
+## 5. Publicación (force push)
+  main                                 9c28293 → caa94c7 (forced update)
+  jefferson/u1-s6-tolerancia-fallos    31fefbf → b6f053e (forced update; autoría de JeyDevs conservada)
+No había tags. Las referencias de solo lectura de los Pull Requests (refs/pull/N/head de los PR #1–#12 y
+#35–#39) siguen apuntando a los commits viejos en GitHub: no se pueden reescribir con git; su purga se
+pide a GitHub Support (mensaje en docs/informe/mensaje_github_support.md).
+La copia local del administrador se alineó (reset a origin/main, ramas viejas borradas, reflog expirado y
+git gc --prune=now): 0 coincidencias y el objeto viejo del alcance ya no existe.
+
+## 6. Verificación después de publicar
+Clon limpio desde GitHub: ver ../verificacion-final/05_clon_limpio_sesion2.txt (0 coincidencias en las
+ramas y los tags; CI en verde en caa94c7).
