@@ -23,6 +23,8 @@ def archivos_xml(argumentos):
 def carpeta_de(paquete, nombre_archivo):
     """Agrupa por ensamblado y primera carpeta: «SistemaGestionISP/Servicios», «SistemaGestionISP.Web/Controllers»…"""
     partes = Path(nombre_archivo.replace("\\", "/")).parts
+    if partes and partes[0] == paquete:
+        partes = partes[1:]  # con varios proyectos, coverlet usa como raíz la carpeta común (proyecto/src)
     carpeta = partes[0] if len(partes) > 1 else "(raíz)"
     return f"{paquete}/{carpeta}"
 
