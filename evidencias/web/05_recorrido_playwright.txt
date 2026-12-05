@@ -1,0 +1,65 @@
+# Recorrido automatizado de la web (Playwright 1.65.2, Chrome sin interfaz)
+2026-12-05T19:33:16.899Z | inicio | recorrido completo contra http://localhost:5213
+2026-12-05T19:33:17.408Z | captura | 01_login.png ← /Cuenta/Login
+2026-12-05T19:33:17.511Z | ingreso | gerente → /Cuenta/Login
+2026-12-05T19:33:17.530Z | verificado | contraseña incorrecta → mensaje genérico
+2026-12-05T19:33:17.568Z | captura | 02_login_credenciales_incorrectas.png ← /Cuenta/Login
+2026-12-05T19:33:17.655Z | ingreso | secretario → /Cuenta/Login
+2026-12-05T19:33:17.745Z | ingreso | secretario → /Cuenta/Login
+2026-12-05T19:33:17.836Z | ingreso | secretario → /Cuenta/Login
+2026-12-05T19:33:17.856Z | verificado | 3 intentos fallidos → cuenta bloqueada
+2026-12-05T19:33:17.895Z | captura | 03_login_cuenta_bloqueada.png ← /Cuenta/Login
+2026-12-05T19:33:18.126Z | ingreso | admin → /
+2026-12-05T19:33:18.155Z | verificado | el administrador ve el panel
+2026-12-05T19:33:18.186Z | captura | 04_admin_panel.png ← /
+2026-12-05T19:33:18.358Z | verificado | el administrador desbloquea al secretario
+2026-12-05T19:33:18.396Z | captura | 05_admin_desbloqueo.png ← /Cuenta/Desbloquear
+2026-12-05T19:33:18.519Z | verificado | RF-04: cliente registrado con su contrato
+2026-12-05T19:33:18.552Z | captura | 06_admin_cliente_registrado.png ← /Clientes
+2026-12-05T19:33:18.586Z | verificado | RF-06: la búsqueda devuelve solo el cliente nuevo
+2026-12-05T19:33:18.613Z | captura | 07_admin_busqueda_cliente.png ← /Clientes?q=Demostraci
+2026-12-05T19:33:18.703Z | captura | 08_admin_contratos_del_cliente.png ← /Clientes/Contratos/4
+2026-12-05T19:33:18.819Z | verificado | RF-07: contrato suspendido y servicio sincronizado
+2026-12-05T19:33:18.848Z | captura | 09_admin_contrato_suspendido.png ← /Clientes/Contratos/4
+2026-12-05T19:33:18.950Z | verificado | RF-09: plan registrado
+2026-12-05T19:33:18.989Z | captura | 10_admin_planes.png ← /Planes
+2026-12-05T19:33:19.109Z | verificado | RF-11: equipo registrado
+2026-12-05T19:33:19.146Z | captura | 11_admin_equipos.png ← /Equipos
+2026-12-05T19:33:19.212Z | captura | 12_admin_facturas.png ← /Facturas
+2026-12-05T19:33:19.379Z | verificado | RF-18: PDF exportado (37879 bytes)
+2026-12-05T19:33:19.449Z | captura | 13_admin_estado_del_servicio.png ← /Servicios
+2026-12-05T19:33:19.548Z | verificado | RF-21: solicitud registrada
+2026-12-05T19:33:19.588Z | captura | 14_admin_soporte.png ← /Soporte
+2026-12-05T19:33:19.624Z | verificado | RF-23: QR de WhatsApp generado
+2026-12-05T19:33:19.656Z | captura | 15_contacto_qr_whatsapp.png ← /Contacto
+2026-12-05T19:33:19.893Z | ingreso | gerente → /
+2026-12-05T19:33:19.963Z | captura | 16_gerente_panel.png ← /
+2026-12-05T19:33:20.003Z | verificado | el gerente no ve «Registrar cliente»
+2026-12-05T19:33:20.032Z | captura | 17_gerente_clientes_solo_consulta.png ← /Clientes
+2026-12-05T19:33:20.067Z | verificado | RNF-04: el gerente recibe 403 al forzar la URL
+2026-12-05T19:33:20.100Z | captura | 18_gerente_acceso_denegado.png ← /Cuenta/AccesoDenegado?ReturnUrl=%2FClientes%2FCrear
+2026-12-05T19:33:20.326Z | ingreso | secretario → /
+2026-12-05T19:33:20.326Z | verificado | el secretario ingresa después del desbloqueo
+2026-12-05T19:33:20.395Z | captura | 19_secretario_inicio.png ← /
+2026-12-05T19:33:20.485Z | verificado | RF-22: la solicitud avanza de estado
+2026-12-05T19:33:20.522Z | captura | 20_secretario_soporte_avanzado.png ← /Soporte
+2026-12-05T19:33:20.751Z | ingreso | cajero → /
+2026-12-05T19:33:20.817Z | captura | 21_cajero_inicio.png ← /
+2026-12-05T19:33:20.957Z | verificado | RF-13: factura emitida
+2026-12-05T19:33:20.989Z | captura | 22_cajero_factura_emitida.png ← /Facturas
+2026-12-05T19:33:21.070Z | captura | 23_cajero_formulario_pago.png ← /Facturas/Pagar/3
+2026-12-05T19:33:21.129Z | verificado | RF-15/RF-16: pago registrado y factura Pagada
+2026-12-05T19:33:21.161Z | captura | 24_cajero_historial_pagos.png ← /Facturas/Pagos
+2026-12-05T19:33:21.194Z | verificado | el cajero no entra a Clientes
+2026-12-05T19:33:21.227Z | captura | 25_cajero_acceso_denegado.png ← /Cuenta/AccesoDenegado?ReturnUrl=%2FClientes
+2026-12-05T19:33:21.436Z | ingreso | tecnico → /
+2026-12-05T19:33:21.495Z | captura | 26_tecnico_inicio.png ← /
+2026-12-05T19:33:21.582Z | verificado | RF-10: plan desactivado
+2026-12-05T19:33:21.621Z | captura | 27_tecnico_plan_desactivado.png ← /Planes
+2026-12-05T19:33:21.766Z | verificado | RN-03: equipo sin contrato no puede quedar Asignado
+2026-12-05T19:33:21.799Z | captura | 28_tecnico_rn03.png ← /Equipos/CambiarEstado/1
+2026-12-05T19:33:21.836Z | verificado | página 404 amigable
+2026-12-05T19:33:21.871Z | captura | 29_pagina_404.png ← /NoExiste/Pagina
+2026-12-05T19:33:21.906Z | verificado | RF-03: cierre de sesión
+2026-12-05T19:33:21.962Z | captura | 30_cierre_de_sesion.png ← /Cuenta/Login
+2026-12-05T19:33:21.962Z | fin | recorrido terminado sin errores

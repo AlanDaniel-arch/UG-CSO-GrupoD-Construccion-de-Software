@@ -1,0 +1,67 @@
+@* Archivo: Views/Facturas/Index.cshtml · Propósito: facturas por estado y cliente (RF-14), acceso a emitir, pagar y exportar a PDF. *@
+@model FacturasViewModel
+@{
+    ViewData["Title"] = "Facturas";
+    bool editar = User.PuedeEditar(Modulo.Facturacion);
+}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Facturación</h1>
+    <div>
+        <a class="btn btn-outline-secondary" asp-action="Pagos">Historial de pagos</a>
+        <a class="btn btn-outline-secondary" asp-action="ExportarPdf" asp-route-estado="@Model.Estado" asp-route-idCliente="@Model.IdCliente" id="btn-exportar-pdf">Exportar PDF</a>
+        @if (editar)
+        {
+            <a class="btn btn-primary" asp-action="Emitir" id="btn-emitir">Emitir factura</a>
+        }
+    </div>
+</div>
+<form method="get" asp-action="Index" class="row g-2 mb-3" id="form-filtro-facturas">
+    <div class="col-sm-4 col-md-3">
+        <select name="estado" class="form-select" aria-label="Estado">
+            <option value="">Todos los estados</option>
+            @foreach (var o in Opciones.DeEnum(Model.Estado ?? (EstadoFactura)(-1)))
+            {
+                <option value="@o.Value" selected="@o.Selected">@o.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-sm-6 col-md-5">
+        <select name="idCliente" asp-items="Model.Clientes" class="form-select" aria-label="Cliente">
+            <option value="">Todos los clientes</option>
+        </select>
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-outline-primary">Filtrar</button></div>
+</form>
+<div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table mb-0" id="tabla-facturas">
+        <thead class="table-light">
+            <tr><th>Factura</th><th>Cliente</th><th>Contrato</th><th>Emisión</th><th>Vencimiento</th><th class="text-end">Valor</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody>
+            @if (Model.Facturas.Count == 0)
+            {
+                <tr><td colspan="8" class="text-center text-muted py-4">No hay facturas para este filtro.</td></tr>
+            }
+            @foreach (var f in Model.Facturas)
+            {
+                <tr>
+                    <td>@f.CodigoFactura</td>
+                    <td>@f.NombreCliente</td>
+                    <td>@f.CodigoContrato</td>
+                    <td>@Opciones.Fecha(f.FechaEmision)</td>
+                    <td>@Opciones.Fecha(f.FechaVencimiento)</td>
+                    <td class="text-end">@Opciones.Moneda(f.ValorTotal)</td>
+                    <td>
+                        <span class="badge @(f.Estado switch { EstadoFactura.Pagada => "text-bg-success", EstadoFactura.Vencida => "text-bg-danger", _ => "text-bg-warning" })">@f.Estado.ATexto()</span>
+                    </td>
+                    <td>
+                        @if (editar && f.Estado != EstadoFactura.Pagada)
+                        {
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Pagar" asp-route-id="@f.IdFactura">Registrar pago</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,25 @@
+@* Archivo: Views/Contacto/Index.cshtml · Propósito: canal de contacto con código QR hacia WhatsApp (RF-23). *@
+@model ConfiguracionContacto
+@{
+    ViewData["Title"] = "Contacto";
+    string enlace = Model.EnlaceWhatsApp();
+}
+<h1 class="h3 mb-3">Atención al cliente</h1>
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="bg-white p-4 rounded shadow-sm h-100">
+            <dl class="mb-0" id="datos-contacto">
+                <dt>Teléfono</dt><dd>@Model.TelefonoVisible</dd>
+                <dt>Correo de soporte</dt><dd><a href="mailto:@Model.CorreoSoporte">@Model.CorreoSoporte</a></dd>
+                <dt>Horario</dt><dd>@Model.HorarioAtencion</dd>
+                <dt>WhatsApp</dt><dd><a href="@enlace" target="_blank" rel="noopener noreferrer" id="enlace-whatsapp">Abrir chat</a></dd>
+            </dl>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="bg-white p-4 rounded shadow-sm text-center h-100">
+            <img src="@CodigoQr.ComoDataUri(enlace)" alt="Código QR para escribir por WhatsApp" width="198" height="198" id="qr-whatsapp" />
+            <p class="small text-muted mt-2 mb-0">Escanee el código con el teléfono para escribir por WhatsApp.</p>
+        </div>
+    </div>
+</div>

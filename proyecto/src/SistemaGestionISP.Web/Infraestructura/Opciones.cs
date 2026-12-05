@@ -41,6 +41,16 @@ namespace SistemaGestionISP.Web.Infraestructura
             contratos.Select(c => new SelectListItem($"{c.CodigoContrato} — {c.NombreCliente}",
                 c.IdContrato.ToString(CultureInfo.InvariantCulture), c.IdContrato == seleccionado));
 
+        /// <summary>Clientes (una opción por cliente, aunque tenga varios contratos).</summary>
+        /// <param name="clientes">Filas del listado de clientes.</param>
+        /// <param name="seleccionado">Cliente seleccionado.</param>
+        /// <returns>Opciones «nombre — identificación».</returns>
+        public static IEnumerable<SelectListItem> DeClientes(IEnumerable<ClienteResumen> clientes, int? seleccionado = null) =>
+            clientes.GroupBy(c => c.IdCliente).Select(g => g.First())
+                .OrderBy(c => c.NombresApellidos, StringComparer.Create(Cultura, ignoreCase: true))
+                .Select(c => new SelectListItem($"{c.NombresApellidos} — {c.Identificacion}",
+                    c.IdCliente.ToString(CultureInfo.InvariantCulture), c.IdCliente == seleccionado));
+
         /// <summary>Formatea un valor en dólares con la cultura de la aplicación.</summary>
         /// <param name="valor">Valor en USD.</param>
         /// <returns>Texto como «$ 1,234.50».</returns>

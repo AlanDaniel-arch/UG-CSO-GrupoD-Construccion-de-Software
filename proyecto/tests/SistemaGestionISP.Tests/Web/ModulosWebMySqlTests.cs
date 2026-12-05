@@ -13,7 +13,7 @@ namespace SistemaGestionISP.Tests.Web
     /// </summary>
     [Collection(ColeccionBaseDatos.Nombre)]
     [Trait("Categoria", "Integracion")]
-    public partial class ModulosWebMySqlTests
+    public class ModulosWebMySqlTests
     {
         private readonly BaseDatosPruebaFixture bd;
 
@@ -75,6 +75,68 @@ namespace SistemaGestionISP.Tests.Web
             });
             Assert.Equal(HttpStatusCode.Redirect, equipo.StatusCode);
             Assert.Equal("Asignado", bd.Escalar("SELECT estado_equipo FROM equipos WHERE numero_serie = @s", ("@s", serie)));
+        }
+
+        [HechoIntegracion]
+        public async Task M3_Web_EmitirPagarYExportarPdf()
+        {
+            using var fabrica = new FabricaWebMySql(bd);
+            using var sesion = await Ingresar(fabrica, "cajero");
+            string hoy = DateTime.Today.ToString("yyyy-MM-dd");
+
+            var emision = await sesion.Enviar("/Facturas/Emitir", "/Facturas/Emitir", new Dictionary<string, string>
+            {
+                ["IdContrato"] = "3", ["Valor"] = "58.75", ["FechaEmision"] = hoy, ["FechaVencimiento"] = DateTime.Today.AddDays(10).ToString("yyyy-MM-dd")
+            });
+            Assert.Equal(HttpStatusCode.Redirect, emision.StatusCode);
+            int idFactura = Convert.ToInt32(bd.Escalar("SELECT MAX(id_factura) FROM facturas WHERE id_contrato = 3 AND valor_total = 58.75"));
+            Assert.Equal("Pendiente", bd.Escalar("SELECT estado_factura FROM facturas WHERE id_factura = @f", ("@f", idFactura)));
+
+            var pago = await sesion.Enviar($"/Facturas/Pagar/{idFactura}", $"/Facturas/Pagar/{idFactura}",
+                new Dictionary<string, string> { ["FechaPago"] = hoy, ["Metodo"] = "Deposito" });
+            Assert.Equal(HttpStatusCode.Redirect, pago.StatusCode);
+            Assert.Equal("Pagada", bd.Escalar("SELECT estado_factura FROM facturas WHERE id_factura = @f", ("@f", idFactura)));
+            Assert.Equal("Depósito", bd.Escalar("SELECT metodo_pago FROM pagos WHERE id_factura = @f", ("@f", idFactura)));
+
+            var pdf = await sesion.Get("/Facturas/ExportarPdf");
+            Assert.Equal("application/pdf", pdf.Content.Headers.ContentType!.MediaType);
+            Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString((await pdf.Content.ReadAsByteArrayAsync())[..4]));
+        }
+
+        [HechoIntegracion]
+        public async Task M4_Web_SuspenderServicioYAtenderUnaSolicitud()
+        {
+            using var fabrica = new FabricaWebMySql(bd);
+            using var sesion = await Ingresar(fabrica, "tecnico");
+            int idServicio = Convert.ToInt32(bd.Escalar("SELECT MIN(id_servicio) FROM servicios"));
+            int idContrato = Convert.ToInt32(bd.Escalar("SELECT id_contrato FROM servicios WHERE id_servicio = @s", ("@s", idServicio)));
+
+            await sesion.Enviar("/Servicios", $"/Servicios/CambiarEstado/{idServicio}", new Dictionary<string, string> { ["estado"] = "Pendiente" });
+            Assert.Equal("Pendiente", bd.Escalar("SELECT estado_servicio FROM servicios WHERE id_servicio = @s", ("@s", idServicio)));
+            Assert.Equal("Suspendido", bd.Escalar("SELECT estado_contrato FROM contratos WHERE id_contrato = @c", ("@c", idContrato))); // RN-07
+            await sesion.Enviar("/Servicios", $"/Servicios/CambiarEstado/{idServicio}", new Dictionary<string, string> { ["estado"] = "Activo" });
+
+            string descripcion = $"Solicitud web {DatosUnicos.Siguiente()}";
+            var alta = await sesion.Enviar("/Soporte/Crear", "/Soporte/Crear", new Dictionary<string, string> { ["IdCliente"] = "1", ["Descripcion"] = descripcion });
+            Assert.Equal(HttpStatusCode.Redirect, alta.StatusCode);
+            int idSoporte = Convert.ToInt32(bd.Escalar("SELECT id_soporte FROM soporte_tecnico WHERE descripcion_inconveniente = @d", ("@d", descripcion)));
+            await sesion.Enviar("/Soporte", $"/Soporte/Avanzar/{idSoporte}", new Dictionary<string, string>());
+            Assert.Equal("En proceso", bd.Escalar("SELECT estado_solicitud FROM soporte_tecnico WHERE id_soporte = @s", ("@s", idSoporte)));
+        }
+
+        [HechoIntegracion]
+        public async Task Rf23Rf24_Web_PanelYContactoConDatosReales()
+        {
+            using var fabrica = new FabricaWebMySql(bd);
+            using var sesion = await Ingresar(fabrica, "gerente");
+
+            string panel = await sesion.Html("/");
+            string contacto = await sesion.Html("/Contacto");
+
+            int clientes = Convert.ToInt32(bd.Escalar("SELECT COUNT(*) FROM clientes"));
+            Assert.Contains($" de {clientes}<", panel);
+            Assert.Contains("src=\"data:image/png;base64,", contacto);
+            Assert.Matches(@"https://wa\.me/\d{8,15}\?text=", contacto);
         }
     }
 }
