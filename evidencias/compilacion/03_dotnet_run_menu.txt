@@ -1,0 +1,216 @@
+﻿# Entrada usada (una linea por respuesta):
+2 listar | 3 planes | 4 servicios | 5 cambiar SRV id 3 a Activo | 4 | 1 registrar 0102030405 plan 1 | 2 | 1 registrar duplicado (RN-01) | 5 id 999 | 5 estado invalido | 9 opcion invalida | 6 salir
+# Codigo de salida: 0
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- CLIENTES ---
+0924815201 | Carlos Mendoza Vera | CTR-2026-001 | Fibra Plus 250 | Activo
+0918743310 | María Fernanda Paredes | CTR-2026-002 | Fibra Pro PyME 500 | Activo
+0951209844 | Luis Eduardo Zambrano | CTR-2026-003 | Fibra Hogar 100 | Suspendido
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- PLANES DE INTERNET ---
+ID: 1 | PLN-01 | Fibra Hogar 100 (100 Mbps) - $25,00 | Activo
+ID: 2 | PLN-02 | Fibra Plus 250 (250 Mbps) - $35,00 | Activo
+ID: 3 | PLN-03 | Fibra Pro PyME 500 (500 Mbps) - $58,00 | Activo
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | CTR-2026-003 | Suspendido | 2026-11-18
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | CTR-2026-003 | Suspendido | 2026-11-18
+
+ID del servicio: Nuevo estado (Activo / Suspendido / Pendiente): 
+[OK] Estado del servicio actualizado y contrato sincronizado.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | CTR-2026-003 | Activo | 2026-12-03
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- PLANES DE INTERNET ---
+ID: 1 | PLN-01 | Fibra Hogar 100 (100 Mbps) - $25,00 | Activo
+ID: 2 | PLN-02 | Fibra Plus 250 (250 Mbps) - $35,00 | Activo
+ID: 3 | PLN-03 | Fibra Pro PyME 500 (500 Mbps) - $58,00 | Activo
+
+Cédula o RUC: Nombres y apellidos: Dirección de instalación: Teléfono: Correo electrónico: ID del plan contratado: 
+[OK] Cliente registrado con el contrato CTR-2026-004.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- CLIENTES ---
+0924815201 | Carlos Mendoza Vera | CTR-2026-001 | Fibra Plus 250 | Activo
+0918743310 | María Fernanda Paredes | CTR-2026-002 | Fibra Pro PyME 500 | Activo
+0951209844 | Luis Eduardo Zambrano | CTR-2026-003 | Fibra Hogar 100 | Activo
+0102030405 | Cliente QA Consola | CTR-2026-004 | Fibra Hogar 100 | Activo
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- PLANES DE INTERNET ---
+ID: 1 | PLN-01 | Fibra Hogar 100 (100 Mbps) - $25,00 | Activo
+ID: 2 | PLN-02 | Fibra Plus 250 (250 Mbps) - $35,00 | Activo
+ID: 3 | PLN-03 | Fibra Pro PyME 500 (500 Mbps) - $58,00 | Activo
+
+Cédula o RUC: Nombres y apellidos: Dirección de instalación: Teléfono: Correo electrónico: ID del plan contratado: 
+[ERROR] Ya existe un cliente con esa identificación (RN-01).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | CTR-2026-003 | Activo | 2026-12-03
+ID: 4 | SRV-004 | Cliente QA Consola | CTR-2026-004 | Activo | 2026-12-03
+
+ID del servicio: Nuevo estado (Activo / Suspendido / Pendiente): 
+[ERROR] No existe un servicio con ese ID.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | CTR-2026-003 | Activo | 2026-12-03
+ID: 4 | SRV-004 | Cliente QA Consola | CTR-2026-004 | Activo | 2026-12-03
+
+ID del servicio: Nuevo estado (Activo / Suspendido / Pendiente): 
+[ERROR] Estado no válido. Use Activo, Suspendido o Pendiente.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 
+[AVISO] Opción no válida. Elija un número del menú.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Salir
+
+Seleccione una opción: 

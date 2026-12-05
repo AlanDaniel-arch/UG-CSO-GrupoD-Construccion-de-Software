@@ -1,3 +1,7 @@
+// Archivo:   Data/ConexionBD.cs
+// Propósito: Fábrica de conexiones MySQL; toma la cadena de la variable de entorno ISP_DB_CONNECTION.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System;
 using MySql.Data.MySqlClient;
 

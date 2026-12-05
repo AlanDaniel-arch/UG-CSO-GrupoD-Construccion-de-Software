@@ -14,7 +14,7 @@
 
 Debe quedar el esquema `isp_gestion_db` con 10 tablas: `usuarios`, `clientes`, `planes`, `contratos`, `equipos`, `facturas`, `pagos`, `servicios`, `soporte_tecnico`, `configuracion_contacto`.
 
-> El script **no es repetible**: vuelve a insertar los datos y falla por las restricciones `UNIQUE`. Para reiniciar, ejecutar antes `DROP DATABASE isp_gestion_db;`.
+> El script **es repetible** desde el 03/12/2026: empieza con `DROP DATABASE IF EXISTS isp_gestion_db;` y recrea todo. **Cada ejecución borra los datos registrados** y deja solo los de demostración. Evidencia: [`evidencias/compilacion/`](../../evidencias/compilacion/).
 
 ## Historia (por qué hay un solo script)
 

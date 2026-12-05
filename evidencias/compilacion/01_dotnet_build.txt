@@ -1,0 +1,9 @@
+﻿  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  SistemaGestionISP -> C:\Users\Alan Daniel\Documents\UG-CSO-GrupoD-Construccion-de-Software\proyecto\src\SistemaGestionISP\bin\Debug\net8.0\SistemaGestionISP.dll
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:01.40

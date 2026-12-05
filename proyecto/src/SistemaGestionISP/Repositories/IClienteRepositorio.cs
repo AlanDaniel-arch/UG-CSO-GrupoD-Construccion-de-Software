@@ -1,3 +1,7 @@
+// Archivo:   Repositories/IClienteRepositorio.cs
+// Propósito: Contrato de acceso a datos de clientes y contratos (M1).
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System.Collections.Generic;
 using SistemaGestionISP.Models;
 

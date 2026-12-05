@@ -1,3 +1,7 @@
+// Archivo:   Repositories/PlanRepositorioMySql.cs
+// Propósito: Implementación MySQL del repositorio de planes.
+// Proyecto:  ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
+
 using System;
 using System.Collections.Generic;
 using MySql.Data.MySqlClient;
