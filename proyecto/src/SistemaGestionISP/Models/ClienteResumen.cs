@@ -20,6 +20,8 @@ namespace SistemaGestionISP.Models
         public string Telefono { get; set; } = string.Empty;
         /// <summary>Correo electrónico de contacto.</summary>
         public string Correo { get; set; } = string.Empty;
+        /// <summary>Identificador del contrato o <c>null</c> si el cliente no tiene contrato.</summary>
+        public int? IdContrato { get; set; }
         /// <summary>Código visible del contrato (CTR-AAAA-NNN).</summary>
         public string CodigoContrato { get; set; } = "Sin contrato";
         /// <summary>Nombre comercial del plan.</summary>

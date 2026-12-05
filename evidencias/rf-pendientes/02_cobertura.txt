@@ -1,0 +1,13 @@
+# Cobertura de C# (coverlet, XPlat Code Coverage) de la ejecución de 01_dotnet_test.txt, por carpeta.
+# Generado con: python docs/herramientas/resumir_cobertura.py <resultados>
+
+Carpeta                                                  Líneas             Ramas
+SistemaGestionISP/(raíz)                         0/46     0.0 %    0/8      0.0 %
+SistemaGestionISP/Consola                        0/337    0.0 %    0/78     0.0 %
+SistemaGestionISP/Data                         120/127   94.5 %   43/46    93.5 %
+SistemaGestionISP/Excepciones                   86/146   58.9 %    0/0        —  
+SistemaGestionISP/Infraestructura               35/38    92.1 %    6/8     75.0 %
+SistemaGestionISP/Models                       136/142   95.8 %   29/30    96.7 %
+SistemaGestionISP/Repositories                 670/693   96.7 %   42/52    80.8 %
+SistemaGestionISP/Servicios                    388/391   99.2 %  197/224   87.9 %
+TOTAL                                         1435/1920  74.7 %  317/446   71.1 %

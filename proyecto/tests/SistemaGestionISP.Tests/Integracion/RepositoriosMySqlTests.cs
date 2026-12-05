@@ -89,7 +89,8 @@ namespace SistemaGestionISP.Tests.Integracion
         public void Listados_DevuelvenLosDatosIniciales()
         {
             Assert.True(new ClienteRepositorioMySql(bd.Conexion).Listar().Count >= 3);
-            Assert.Equal(3, new PlanRepositorioMySql(bd.Conexion).Listar().Count);
+            var planes = new PlanRepositorioMySql(bd.Conexion).Listar(); // otras pruebas pueden agregar planes (RF-09)
+            Assert.All(new[] { "PLN-01", "PLN-02", "PLN-03" }, codigo => Assert.Contains(planes, p => p.CodigoPlan == codigo));
             Assert.True(new ServicioRepositorioMySql(bd.Conexion).Listar().Count >= 3);
         }
 
