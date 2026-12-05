@@ -277,7 +277,7 @@ def generar(edicion):
     # 6 enfoque
     d.titulo("6. Enfoque", 1)
     d.tabla(["Nivel", "Objetivo", "Técnica", "Herramienta", "Ejecución"], [
-        ("Unitarias (prototipo)", "Funciones aisladas de auth.js, app.js y forms.js", "Caja blanca con DOM y almacenamiento simulados", "Node.js · node:test", "node --test proyecto/tests/"),
+        ("Unitarias (prototipo)", "Funciones aisladas de auth.js, app.js y forms.js", "Caja blanca con DOM y almacenamiento simulados", "Node.js · node:test", "node --test proyecto/tests/prototipo.test.cjs"),
         ("Unitarias (C#)", "Servicios, validación, reintentos, excepciones, permisos", "Caja blanca con dobles en memoria (fakes) de las interfaces", "xUnit 2.5 · coverlet", "dotnet test proyecto/SistemaGestionISP.sln"),
         ("Integración (C#)", "Repositorios y AuthService contra MySQL real", "Caja gris sobre una base de prueba creada con el script oficial", "xUnit · MySQL 8.0 (isp_gestion_test)", "Trait Categoria=Integracion; variable ISP_DB_CONNECTION_PRUEBAS"),
         ("Funcionales (sistema)", "Flujos completos de cada módulo y matriz de permisos", "Caja negra: partición de equivalencias (datos válidos y campos vacíos)", "Google Chrome (y Edge)", "Manual / Chrome sin interfaz"),
