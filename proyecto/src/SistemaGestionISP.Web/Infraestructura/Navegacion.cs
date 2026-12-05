@@ -26,6 +26,10 @@ namespace SistemaGestionISP.Web.Infraestructura
             new(Modulo.Clientes, "Clientes", "Clientes", "Registrar, buscar y editar clientes y sus contratos (RF-04 a RF-08)."),
             new(Modulo.PlanesEquipos, "Planes", "Planes", "Catálogo de planes: alta, edición y estado (RF-09, RF-10)."),
             new(Modulo.PlanesEquipos, "Equipos", "Equipos", "Inventario de equipos y su asignación (RF-11, RF-12)."),
+            new(Modulo.Facturacion, "Facturas", "Facturas", "Emisión, consulta, pagos, historial y PDF (RF-13 a RF-18)."),
+            new(Modulo.Soporte, "Servicios", "Servicios", "Estado del servicio de cada contrato (RF-19, RF-20)."),
+            new(Modulo.Soporte, "Soporte", "Soporte", "Solicitudes de soporte técnico (RF-21, RF-22)."),
+            new(null, "Contacto", "Contacto", "Canal de atención con código QR hacia WhatsApp (RF-23)."),
         };
 
         /// <summary>Entradas que el usuario de la sesión puede ver.</summary>

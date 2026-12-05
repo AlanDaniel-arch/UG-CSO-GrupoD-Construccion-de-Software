@@ -1,0 +1,28 @@
+@* Archivo: Views/Facturas/Pagar.cshtml · Propósito: registro del pago de una factura por su valor total (RF-15, RF-16, RN-05). *@
+@model PagoViewModel
+@{
+    ViewData["Title"] = "Registrar pago";
+}
+<h1 class="h3 mb-1">Registrar pago de @Model.CodigoFactura</h1>
+<p class="text-muted">@Model.NombreCliente · valor total <strong>@Opciones.Moneda(Model.Valor)</strong></p>
+<form asp-action="Pagar" asp-route-id="@Model.IdFactura" method="post" class="bg-white p-4 rounded shadow-sm" id="form-pago">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="FechaPago" class="form-label"></label>
+            <input asp-for="FechaPago" class="form-control" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="FechaPago" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Metodo" class="form-label"></label>
+            <select asp-for="Metodo" asp-items="Opciones.DeEnum(Model.Metodo)" class="form-select"></select>
+            <span asp-validation-for="Metodo" class="text-danger small"></span>
+        </div>
+    </div>
+    <p class="small text-muted mt-3">El pago se registra por el valor total y la factura queda Pagada en la misma operación (RN-05).</p>
+    <button type="submit" class="btn btn-primary">Registrar pago</button>
+    <a class="btn btn-link" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
