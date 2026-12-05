@@ -1,0 +1,15 @@
+@* Archivo: Views/Equipos/_Asignacion.cshtml · Propósito: estado y contrato asignado de un equipo (RN-03). *@
+@model EquipoFormViewModel
+<div class="row g-3 mt-1">
+    <div class="col-md-6">
+        <label asp-for="IdContrato" class="form-label"></label>
+        <select asp-for="IdContrato" asp-items="Model.Contratos" class="form-select">
+            <option value="">— En bodega (sin contrato) —</option>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" asp-items="Opciones.DeEnum(Model.Estado)" class="form-select"></select>
+    </div>
+</div>
+<p class="small text-muted mt-2">RN-03: un equipo sin contrato no puede quedar Asignado; el número de serie es único.</p>

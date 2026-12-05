@@ -1,0 +1,34 @@
+@* Archivo: Views/Equipos/Crear.cshtml · Propósito: registro de un equipo (RF-11). *@
+@model EquipoFormViewModel
+@{
+    ViewData["Title"] = "Registrar equipo";
+}
+<h1 class="h3 mb-3">Registrar equipo</h1>
+<form asp-action="Crear" method="post" class="bg-white p-4 rounded shadow-sm" id="form-equipo">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="TipoEquipo" class="form-label"></label>
+            <input asp-for="TipoEquipo" class="form-control" maxlength="60" placeholder="ONT" />
+            <span asp-validation-for="TipoEquipo" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="MarcaModelo" class="form-label"></label>
+            <input asp-for="MarcaModelo" class="form-control" maxlength="100" />
+            <span asp-validation-for="MarcaModelo" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="NumeroSerie" class="form-label"></label>
+            <input asp-for="NumeroSerie" class="form-control" maxlength="80" />
+            <span asp-validation-for="NumeroSerie" class="text-danger small"></span>
+        </div>
+    </div>
+    <partial name="_Asignacion" model="Model" />
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Registrar</button>
+        <a class="btn btn-link" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

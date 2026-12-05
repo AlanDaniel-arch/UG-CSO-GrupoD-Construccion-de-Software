@@ -1,0 +1,15 @@
+@* Archivo: Views/Equipos/CambiarEstado.cshtml · Propósito: cambio de estado y asignación de un equipo (RF-12). *@
+@model EquipoFormViewModel
+@{
+    ViewData["Title"] = "Cambiar estado del equipo";
+}
+<h1 class="h3 mb-1">Equipo @Model.CodigoEquipo</h1>
+<p class="text-muted">@Model.TipoEquipo · @Model.MarcaModelo · serie @Model.NumeroSerie</p>
+<form asp-action="CambiarEstado" asp-route-id="@Model.IdEquipo" method="post" class="bg-white p-4 rounded shadow-sm" id="form-estado-equipo">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+    <partial name="_Asignacion" model="Model" />
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-link" asp-action="Index">Cancelar</a>
+    </div>
+</form>

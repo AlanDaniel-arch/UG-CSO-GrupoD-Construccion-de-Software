@@ -1,0 +1,42 @@
+@* Archivo: Views/Planes/Index.cshtml · Propósito: catálogo de planes con alta, edición y cambio de estado (RF-09, RF-10). *@
+@model List<PlanInternet>
+@{
+    ViewData["Title"] = "Planes";
+    bool editar = User.PuedeEditar(Modulo.PlanesEquipos);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Planes de Internet</h1>
+    @if (editar)
+    {
+        <a class="btn btn-primary" asp-action="Crear" id="btn-nuevo-plan">Nuevo plan</a>
+    }
+</div>
+<div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table mb-0" id="tabla-planes">
+        <thead class="table-light">
+            <tr><th>Código</th><th>Nombre</th><th>Velocidad</th><th>Precio mensual</th><th>Descripción</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.CodigoPlan</td>
+                    <td>@p.NombrePlan</td>
+                    <td>@p.Velocidad</td>
+                    <td>@Opciones.Moneda(p.PrecioMensual)</td>
+                    <td class="small">@p.Descripcion</td>
+                    <td><span class="badge @(p.Estado == EstadoPlan.Activo ? "text-bg-success" : "text-bg-secondary")">@p.Estado.ATexto()</span></td>
+                    <td class="text-nowrap">
+                        @if (editar)
+                        {
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Editar" asp-route-id="@p.IdPlan">Editar</a>
+                            <form asp-action="AlternarEstado" asp-route-id="@p.IdPlan" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">@(p.Estado == EstadoPlan.Activo ? "Desactivar" : "Activar")</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
