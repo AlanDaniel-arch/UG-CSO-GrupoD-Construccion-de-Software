@@ -15,6 +15,7 @@ namespace SistemaGestionISP.Repositories
     {
         private readonly IConexionBD db;
 
+        /// <summary>Recibe el proveedor de conexiones por constructor (inyección de dependencias).</summary>
         /// <param name="db">Proveedor de conexiones a la base de datos.</param>
         public ServicioRepositorioMySql(IConexionBD db)
         {
@@ -25,8 +26,7 @@ namespace SistemaGestionISP.Repositories
         public List<ServicioResumen> Listar()
         {
             var lista = new List<ServicioResumen>();
-            using var conn = db.ObtenerConexion();
-            conn.Open();
+            using var conn = db.AbrirConexion(); // reintentos + tiempo límite (tolerancia a fallos)
 
             using var cmd = AyudanteSql.Crear(conn, null,
                 @"SELECT s.id_servicio, s.codigo_servicio, c.nombres_apellidos, ct.codigo_contrato,
@@ -55,35 +55,43 @@ namespace SistemaGestionISP.Repositories
         /// <inheritdoc />
         public bool CambiarEstado(int idServicio, EstadoServicio nuevoEstado)
         {
-            using var conn = db.ObtenerConexion();
-            conn.Open();
+            using var conn = db.AbrirConexion(); // reintentos + tiempo límite (tolerancia a fallos)
             using var tx = conn.BeginTransaction();
-
-            int filas;
-            using (var cmd = AyudanteSql.Crear(conn, tx,
-                "UPDATE servicios SET estado_servicio = @estado, fecha_actualizacion = CURDATE() WHERE id_servicio = @id",
-                ("@estado", nuevoEstado.ToString()),
-                ("@id", idServicio)))
+            try
             {
-                filas = cmd.ExecuteNonQuery();
-            }
-            if (filas == 0)
-            {
-                return false; // no existe el servicio: se descarta la transacción sin cambios
-            }
+                int filas;
+                using (var cmd = AyudanteSql.Crear(conn, tx,
+                    "UPDATE servicios SET estado_servicio = @estado, fecha_actualizacion = CURDATE() WHERE id_servicio = @id",
+                    ("@estado", nuevoEstado.ToString()),
+                    ("@id", idServicio)))
+                {
+                    filas = cmd.ExecuteNonQuery();
+                }
+                if (filas == 0)
+                {
+                    tx.Rollback();
+                    return false; // no existe el servicio: no hay nada que confirmar
+                }
 
-            // RN-07: el contrato de este servicio queda en el estado que corresponde.
-            using (var cmd = AyudanteSql.Crear(conn, tx,
-                @"UPDATE contratos SET estado_contrato = @estadoContrato
-                  WHERE id_contrato = (SELECT id_contrato FROM servicios WHERE id_servicio = @id)",
-                ("@estadoContrato", nuevoEstado.AEstadoContrato().ToString()),
-                ("@id", idServicio)))
-            {
-                cmd.ExecuteNonQuery();
-            }
+                // RN-07: el contrato de este servicio queda en el estado que corresponde.
+                using (var cmd = AyudanteSql.Crear(conn, tx,
+                    @"UPDATE contratos SET estado_contrato = @estadoContrato
+                      WHERE id_contrato = (SELECT id_contrato FROM servicios WHERE id_servicio = @id)",
+                    ("@estadoContrato", nuevoEstado.AEstadoContrato().ToString()),
+                    ("@id", idServicio)))
+                {
+                    cmd.ExecuteNonQuery();
+                }
 
-            tx.Commit();
-            return true;
+                tx.Commit();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                // Si falla la sincronización del contrato (RN-07) tampoco queda cambiado el servicio.
+                AyudanteSql.Deshacer(tx, ex);
+                throw;
+            }
         }
     }
 }

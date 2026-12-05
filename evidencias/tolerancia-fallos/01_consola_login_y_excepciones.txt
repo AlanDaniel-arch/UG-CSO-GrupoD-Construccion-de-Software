@@ -1,0 +1,446 @@
+﻿# Demostracion de inicio de sesion, permisos, validacion, transacciones y captura por niveles
+# Entradas: 2 | 6 | noexiste | cualquiera | 6 | cajero | mala1 | 6 | cajero | mala2 | 6 | cajero | mala3 | 6 | cajero | cajero123 | 6 | tecnico | tecnico123 | 2 | 7 | cajero | 8 | 6 | admin | admin123 | 7 | cajero | 1 | 1234567890 | Cliente QA Invalido | Av. QA 1 | 0990000000 | qa.invalido@ejemplo.ec | 1 | 1 | 0912345675 | Cliente QA Valido | Av. QA 2 | 0990000002 | qa.valido@ejemplo.ec | 1 | 1 | 0912345675 | Cliente QA Duplicado | Av. QA 3 | 0990000003 | qa.dup@ejemplo.ec | 1 | 1 | 1700000019 | Cliente QA Plan Inexistente | Av. QA 4 | 0990000004 | qa.plan@ejemplo.ec | 99 | 2 | 5 | 3 | Suspendido | 4 | 8 | 6 | cajero | cajero123 | 0
+# Codigo de salida: 0
+
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+[ACCESO DENEGADO] Inicie sesión primero (opción 6).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[ERROR] Usuario o contraseña incorrectos.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[ERROR] Usuario o contraseña incorrectos.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[ERROR] Usuario o contraseña incorrectos.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[CUENTA BLOQUEADA] La cuenta 'cajero' está bloqueada por tres intentos fallidos. Solicite el desbloqueo al Administrador.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[CUENTA BLOQUEADA] La cuenta 'cajero' está bloqueada por tres intentos fallidos. Solicite el desbloqueo al Administrador.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[OK] Bienvenido, Soporte Técnico (Tecnico).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Tecnico)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+[ACCESO DENEGADO] El rol Tecnico no puede consultar el módulo Clientes.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Tecnico)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Cuenta a desbloquear: 
+[ACCESO DENEGADO] Solo el Administrador puede desbloquear cuentas.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: tecnico (Tecnico)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+[OK] Sesión de 'tecnico' cerrada.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[OK] Bienvenido, Administrador del Sistema (Administrador).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Cuenta a desbloquear: 
+[OK] La cuenta 'cajero' quedó desbloqueada y su contador en cero.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+--- PLANES DE INTERNET ---
+ID: 1 | PLN-01 | Fibra Hogar 100 (100 Mbps) - $25,00 | Activo
+ID: 2 | PLN-02 | Fibra Plus 250 (250 Mbps) - $35,00 | Activo
+ID: 3 | PLN-03 | Fibra Pro PyME 500 (500 Mbps) - $58,00 | Activo
+
+Cédula o RUC: Nombres y apellidos: Dirección de instalación: Teléfono (solo dígitos): Correo electrónico: ID del plan contratado: 
+[DATO INVÁLIDO] [Cédula o RUC] La identificación no es válida.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+--- PLANES DE INTERNET ---
+ID: 1 | PLN-01 | Fibra Hogar 100 (100 Mbps) - $25,00 | Activo
+ID: 2 | PLN-02 | Fibra Plus 250 (250 Mbps) - $35,00 | Activo
+ID: 3 | PLN-03 | Fibra Pro PyME 500 (500 Mbps) - $58,00 | Activo
+
+Cédula o RUC: Nombres y apellidos: Dirección de instalación: Teléfono (solo dígitos): Correo electrónico: ID del plan contratado: 
+[OK] Cliente registrado con el contrato CTR-2026-004.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+--- PLANES DE INTERNET ---
+ID: 1 | PLN-01 | Fibra Hogar 100 (100 Mbps) - $25,00 | Activo
+ID: 2 | PLN-02 | Fibra Plus 250 (250 Mbps) - $35,00 | Activo
+ID: 3 | PLN-03 | Fibra Pro PyME 500 (500 Mbps) - $58,00 | Activo
+
+Cédula o RUC: Nombres y apellidos: Dirección de instalación: Teléfono (solo dígitos): Correo electrónico: ID del plan contratado: 
+[DUPLICADO] Ya existe un cliente registrado con la identificación 0912345675 (RN-01).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+--- PLANES DE INTERNET ---
+ID: 1 | PLN-01 | Fibra Hogar 100 (100 Mbps) - $25,00 | Activo
+ID: 2 | PLN-02 | Fibra Plus 250 (250 Mbps) - $35,00 | Activo
+ID: 3 | PLN-03 | Fibra Pro PyME 500 (500 Mbps) - $58,00 | Activo
+
+Cédula o RUC: Nombres y apellidos: Dirección de instalación: Teléfono (solo dígitos): Correo electrónico: ID del plan contratado: 
+[NO ENCONTRADO] No se encontró el plan con ID 99.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+--- CLIENTES ---
+0924815201 | Carlos Mendoza Vera | CTR-2026-001 | Fibra Plus 250 | Activo
+0918743310 | María Fernanda Paredes | CTR-2026-002 | Fibra Pro PyME 500 | Activo
+0951209844 | Luis Eduardo Zambrano | CTR-2026-003 | Fibra Hogar 100 | Suspendido
+0912345675 | Cliente QA Valido | CTR-2026-004 | Fibra Hogar 100 | Activo
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | CTR-2026-003 | Suspendido | 2026-11-18
+ID: 4 | SRV-004 | Cliente QA Valido | CTR-2026-004 | Activo | 2026-12-03
+
+ID del servicio: Nuevo estado (Activo / Suspendido / Pendiente): 
+[OK] Estado del servicio actualizado y contrato sincronizado (RN-07).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+--- ESTADO DE LOS SERVICIOS ---
+ID: 1 | SRV-001 | Carlos Mendoza Vera | CTR-2026-001 | Activo | 2026-11-20
+ID: 2 | SRV-002 | María Fernanda Paredes | CTR-2026-002 | Activo | 2026-11-22
+ID: 3 | SRV-003 | Luis Eduardo Zambrano | CTR-2026-003 | Suspendido | 2026-12-03
+ID: 4 | SRV-004 | Cliente QA Valido | CTR-2026-004 | Activo | 2026-12-03
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: admin (Administrador)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+[OK] Sesión de 'admin' cerrada.
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: (ninguna)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 
+Usuario: Contraseña: 
+[OK] Bienvenido, Caja y Cobranza (Cajero).
+
+Presione cualquier tecla para continuar...
+================================================
+   ISP MANAGER - GRUPO D (consola de verificación)
+================================================
+Sesión: cajero (Cajero)
+1. [M1] Registrar cliente con contrato
+2. [M1] Listar clientes
+3. [M2] Consultar planes de Internet
+4. [M4] Ver estado de los servicios
+5. [M4] Cambiar estado de un servicio
+6. Iniciar sesión
+7. Desbloquear cuenta (Administrador)
+8. Cerrar sesión
+0. Salir
+
+Seleccione una opción: 

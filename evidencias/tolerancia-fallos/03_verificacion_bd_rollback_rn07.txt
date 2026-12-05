@@ -1,0 +1,27 @@
+﻿# Estado de la base despues de la demostracion (consultas de verificacion)
+# 1700000019 (plan 99 inexistente) NO debe existir: la transaccion se deshizo (rollback).
+# RN-07: servicio SRV-003 Suspendido => contrato CTR-2026-003 Suspendido.
++----------------+-------------------+
+| identificacion | nombres_apellidos |
++----------------+-------------------+
+| 0912345675     | Cliente QA Valido |
++----------------+-------------------+
++---------------------+
+| contratos_huerfanos |
++---------------------+
+|                   0 |
++---------------------+
++------------+-------------------+-----------+
+| usuario    | intentos_fallidos | bloqueada |
++------------+-------------------+-----------+
+| admin      |                 0 |         0 |
+| gerente    |                 0 |         0 |
+| secretario |                 0 |         0 |
+| cajero     |                 0 |         0 |
+| tecnico    |                 0 |         0 |
++------------+-------------------+-----------+
++-----------------+-----------------+-----------------+-----------------+
+| codigo_servicio | estado_servicio | codigo_contrato | estado_contrato |
++-----------------+-----------------+-----------------+-----------------+
+| SRV-003         | Suspendido      | CTR-2026-003    | Suspendido      |
++-----------------+-----------------+-----------------+-----------------+

@@ -7,13 +7,21 @@ using MySql.Data.MySqlClient;
 namespace SistemaGestionISP.Data
 {
     /// <summary>
-    /// Contrato para obtener conexiones a la base de datos. Los repositorios dependen de esta
-    /// interfaz y no de la clase concreta (principio D, V2 §7.2), lo que permite sustituirla
-    /// en las pruebas.
+    /// Abstracción del acceso a la base de datos (principio de inversión de dependencias, V2 §7.2).
+    /// Los repositorios dependen de esta interfaz y no de la clase concreta <see cref="ConexionBD"/>.
     /// </summary>
     public interface IConexionBD
     {
-        /// <summary>Crea una conexión nueva, aún sin abrir. Quien la use debe liberarla (using).</summary>
+        /// <summary>Crea una conexión nueva sin abrirla.</summary>
+        /// <returns>Conexión cerrada; quien la usa debe liberarla.</returns>
         MySqlConnection ObtenerConexion();
+
+        /// <summary>
+        /// Crea y abre una conexión aplicando la política de reintentos y el tiempo límite
+        /// (tolerancia a fallos, V2 §9.4: «pérdida de conexión con MySQL»).
+        /// </summary>
+        /// <returns>Conexión abierta; quien la usa debe liberarla.</returns>
+        /// <exception cref="Excepciones.ConexionBDException">Si MySQL no responde tras los reintentos.</exception>
+        MySqlConnection AbrirConexion();
     }
 }
