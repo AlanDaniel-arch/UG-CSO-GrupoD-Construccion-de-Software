@@ -1,0 +1,13 @@
+# node --test proyecto/tests/prototipo.test.cjs  (06/12/2026 17:05)
+✔ auth: si sessionStorage falla, se registra el fallo y la sesión sigue funcionando (1.0521ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.5764
+
+# dotnet test proyecto/SistemaGestionISP.sln (sin ISP_DB_CONNECTION_PRUEBAS: las 26 de integración se omiten; el CI las ejecuta contra MySQL 8.0)
+Passed!  - Failed:     0, Passed:   200, Skipped:    26, Total:   226, Duration: 6 s - SistemaGestionISP.Tests.dll (net8.0)

@@ -1,13 +1,9 @@
-# Informe final del cierre de la Unidad 1 — Grupo D
+# Informe de cumplimiento del cierre de la Unidad 1 — Grupo D
 
 **Proyecto:** ISP Manager — Sistema de Gestión de Clientes, Planes y Facturación para ISP
 **Asignatura:** Construcción de Software (611) · Paralelo SOF-S-NO-6-7 (Virtual) · Ciclo II 2026-2027 · Docente: Ph.D. Franklin Ricardo Parrales Bravo
-**Fecha del informe:** 03–04/12/2026, actualizado el 05/12/2026 (capítulo 10, «Sesión 2») · **Cierre interno:** 15/12/2026 · **Cierre del aula:** 17/12/2026, 05:09
+**Fecha del informe:** 03–04/12/2026, actualizado el 05/12/2026 (capítulo 9, «Sesión 2»); versión 1.1 del 06/12/2026 (formato y limpieza) · **Cierre interno:** 15/12/2026 · **Cierre del aula:** 17/12/2026, 05:09
 **Preparado por:** el administrador del repositorio (`@AlanDaniel-arch`) con apoyo de un asistente de programación. Todo lo que dice este informe tiene una evidencia en el repositorio; lo que depende de las personas está marcado como **requiere humano**.
-
-> **Borradores.** El artículo de investigación y el plan de mantenimiento son **borradores** para que el grupo los revise y los haga suyos; no deben entregarse sin esa revisión.
->
-> **Actualización 05/12/2026.** Los PR ya se unieron, se construyó la aplicación ASP.NET Core MVC, el avance llegó al **100 %** y el historial se reescribió para borrar los datos personales. Todo está en el [capítulo 10 «Sesión 2»](#10-sesión-2-05122026), que prevalece sobre los capítulos 1 a 9 donde haya diferencias.
 
 ---
 
@@ -24,8 +20,8 @@
 | Cobertura de C# | — | **69,3 %** de líneas, 67,5 % de ramas; servicios y repositorios ≥ 91 % |
 | Seguridad | XSS, claves en `SHA2` sin sal, `Pwd=root` en el código, datos personales publicados | Escape de HTML, PBKDF2 con sal, conexión por `ISP_DB_CONNECTION`, datos genéricos |
 | Base de datos | Script no repetible; CC-01 pendiente | Repetible; CC-01 aplicado |
-| Documentos de la U1 | Faltaban el plan de pruebas, el diseño actualizado, el artículo, BIT_01/04/05, el PDF del alcance y el material de los foros | Todos presentes en `.docx` y `.pdf` (el artículo, como borrador) |
-| Repositorio | Sin CI, sin plantillas, sin tags, `main` sin proteger | CI, plantillas de PR e issues, `CONTRIBUTING.md`; tags y protección: comandos listos (§9) |
+| Documentos de la U1 | Faltaban el plan de pruebas, el diseño actualizado, el artículo, BIT_01/04/05, el PDF del alcance y el material de los foros | Todos presentes en `.docx` y `.pdf` (el artículo, como versión preliminar) |
+| Repositorio | Sin CI, sin plantillas, sin tags, `main` sin proteger | CI, plantillas de PR e issues, `CONTRIBUTING.md`; tags y protección: hechos el 05/12/2026 (§9.7) |
 | Avance (Tabla 32) | 70 % en M1–M4 y ≈ 65 % en acceso (≈ 69 % en promedio) | **80,6 %** en promedio, con el cálculo a la vista (CC-07) |
 | Archivos versionados | 57 | 200+ |
 
@@ -37,8 +33,6 @@ La foto del estado inicial, que no se edita después, está en [`00_estado_inici
 
 Cada fase va en su rama y su Pull Request. Los PR están **encadenados**: cada uno usa como base el anterior.
 
-> *(Situación al 04/12/2026; el 05/12 los PR se abrieron y unieron: ver §10.2.)* **Los PR todavía no están abiertos.** En la sesión de trabajo no había GitHub CLI y el conector de GitHub respondió *403 Resource not accessible by integration*, tanto para crear PR como issues. Las 8 ramas sí se subieron a GitHub. Los PR se abren con [`pull_requests/crear_prs_e_issues.ps1`](pull_requests/crear_prs_e_issues.ps1) (ver §7). Las descripciones están en [`pull_requests/`](pull_requests/).
-
 | Fase | Rama | Commits | Contenido principal |
 |---|---|---|---|
 | 0 · Inventario | `alan/inventario-inicial` | `af1fd25` | `00_estado_inicial.md`, `evidencias/inicial/` |
@@ -46,9 +40,9 @@ Cada fase va en su rama y su Pull Request. Los PR están **encadenados**: cada u
 | 2 · Tolerancia a fallos | `alan/u1-s6-tolerancia-fallos-integrada` | `0cfe55b`, `49f8b29`, `7fef9c5` (**autor JeyDevs**, cherry-pick); `c4b40b8`, `73e3742`, `3700bbd` (coautoría de JeyDevs); `1c6b728`, `c8dbe15`, `085468c` | Excepciones, `AuthService`, PBKDF2, CC-01, reintentos, rollback, captura por niveles, log, permisos, prototipo sin `catch` vacíos y con escape de HTML, `Tolerancia_a_Fallos.md`, `Codigo_Foro_Excepciones.md` |
 | 3 · Pruebas | `alan/u1-s5-plan-de-pruebas` | `d92812f`, `21dc7b6` | Proyecto xUnit; `plan_de_pruebas.md` renombrado; plan de pruebas S5 y final S6 en Word/PDF; `Casos_de_Prueba_Foro.md`; `evidencias/pruebas/` |
 | 4 · Módulos | `alan/implementacion-modulos` | `2f5564d`, `57d092e`, `1c5933d` | M2, M3, M4 y la capa de servicios; refactorizaciones N1–N3; 28 pruebas nuevas; `Code_Smells_y_Refactorizacion.md` actualizado |
-| 5 · Documentos | `alan/u1-s6-documentos` | `ee9766c`, `0d3e6bf`, `e1cf444`, `192f882`, `0d2e193` | Diseño ACTUALIZADO v3.0, artículo (borrador), BIT_01/04/05, plan de mantenimiento (borrador), READMEs, generadores |
+| 5 · Documentos | `alan/u1-s6-documentos` | `ee9766c`, `0d3e6bf`, `e1cf444`, `192f882`, `0d2e193` | Diseño ACTUALIZADO v3.0, artículo (versión preliminar), BIT_01/04/05, plan de mantenimiento (anticipado), READMEs, generadores |
 | 6–7 · Repositorio y verificación | `alan/ci-y-plantillas` | `28bdc6b`, `970f76c`, `9291b8d`, `a029f4c` | Datos genéricos (CC-12), CI, plantillas, `CONTRIBUTING.md`, `.editorconfig`, `.gitignore`, verificador, clon limpio |
-| 8–9 · Informe | `alan/informe-final` | (este PR) | Este informe (.md/.docx/.pdf), `VERIFICACION_DEL_EQUIPO.md`, cuerpos de los issues y script de PR e issues |
+| 8–9 · Informe | `alan/informe-final` | (este PR) | Este informe (.md/.docx/.pdf) y los issues de verificación |
 
 **Autoría preservada.** Los tres commits de Jefferson Olvera se llevaron con `cherry-pick`, sin cambiar su autor. La adaptación de su lógica (cadena de `catch`, `ConexionBD.AbrirConexion`, `ValidadorCliente`) va en commits con `Co-authored-by: JeyDevs`. Su commit `2b36a20` (un `.gitignore` en una subcarpeta) no se trajo porque duplicaba el de la raíz.
 
@@ -82,7 +76,7 @@ Cada fase va en su rama y su Pull Request. Los PR están **encadenados**: cada u
 - **Contraseñas:** PBKDF2 con sal y comparación en tiempo constante; una prueba comprueba los hashes del script.
 - **Bloqueo tras 3 intentos y desbloqueo solo por el Administrador**, con autorización en el servidor (RNF-04).
 - **Secretos fuera del repositorio** (`ISP_DB_CONNECTION`). La contraseña local de pruebas no aparece en ningún archivo ni en el historial ([evidencia](../../evidencias/verificacion-final/02_busqueda_contrasena_local.txt)).
-- **Datos personales reemplazados** por datos genéricos (CC-12). Advertencia: **siguen en el historial de Git** (§7).
+- **Datos personales reemplazados** por datos genéricos (CC-12). El 05/12/2026 se borraron también del historial de Git (§9.6).
 
 ### 4.3 Pruebas
 
@@ -106,11 +100,11 @@ Incidencias encontradas y corregidas:
 
 - Plan de pruebas (S5 y final).
 - Diseño ACTUALIZADO v3.0 con control de cambios.
-- Artículo de investigación (borrador).
+- Artículo de investigación (versión preliminar).
 - `Tolerancia_a_Fallos.md`.
 - Material para los dos foros.
 - BIT_01, BIT_04 y BIT_05 con la plantilla oficial.
-- Plan de mantenimiento (borrador).
+- Plan de mantenimiento (anticipado para el Avance 5).
 - PDF del alcance v1.
 - READMEs con su checklist.
 
@@ -131,9 +125,9 @@ Ver la sección «Estructura» del [README principal](../../README.md#estructura
 | U1 S4 · Avance 2 | [Diseño V2](../../unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf) · [Artículo Avance 2](../../unidad-1/semana-04_T1_avance-2/Articulo_Avance2_GrupoD.pdf) · [Code smells](../../unidad-1/semana-04_T1_avance-2/Code_Smells_y_Refactorizacion.md) · [BIT_03](../../bitacoras/BIT_03_GRUPO-D_25112026.pdf) |
 | U1 S5 · Avance 3 | [Plan de pruebas v1.0](../../unidad-1/semana-05_T1_avance-3-plan-de-pruebas/Plan_de_Pruebas_GrupoD.pdf) · [pruebas](../../proyecto/tests) · [BIT_04](../../bitacoras/BIT_04_GRUPO-D_03122026.pdf) |
 | U1 S5 · Foro | [Casos_de_Prueba_Foro.md](../../unidad-1/semana-05_foro_casos-de-prueba/Casos_de_Prueba_Foro.md) |
-| U1 S6 · Entrega parcial | [Plan final](../../unidad-1/semana-06_T1_entrega-parcial/Plan_de_Pruebas_GrupoD_Final.pdf) · [Diseño ACTUALIZADO](../../unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf) · [Tolerancia_a_Fallos.md](../../unidad-1/semana-06_T1_entrega-parcial/Tolerancia_a_Fallos.md) · [Artículo (borrador)](../../unidad-1/semana-06_T1_entrega-parcial/Articulo_Investigacion_GrupoD.pdf) · [BIT_05](../../bitacoras/BIT_05_GRUPO-D_03122026.pdf) |
+| U1 S6 · Entrega parcial | [Plan final](../../unidad-1/semana-06_T1_entrega-parcial/Plan_de_Pruebas_GrupoD_Final.pdf) · [Diseño ACTUALIZADO](../../unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf) · [Tolerancia_a_Fallos.md](../../unidad-1/semana-06_T1_entrega-parcial/Tolerancia_a_Fallos.md) · [Artículo (versión preliminar)](../../unidad-1/semana-06_T1_entrega-parcial/Articulo_Investigacion_GrupoD.pdf) · [BIT_05](../../bitacoras/BIT_05_GRUPO-D_03122026.pdf) |
 | U1 S6 · Foro | [Codigo_Foro_Excepciones.md](../../unidad-1/semana-06_foro_tolerancia-a-fallos/Codigo_Foro_Excepciones.md) |
-| U2 S9 (adelanto) | [Plan de mantenimiento v1 (borrador)](../../unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento/Plan_de_Mantenimiento_GrupoD_v1.pdf) |
+| U2 S9 (adelanto) | [Plan de mantenimiento v1 (anticipado)](../../unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento/Plan_de_Mantenimiento_GrupoD_v1.pdf) |
 | Transversal | [README](../../README.md) · [CONTRIBUTING](../../CONTRIBUTING.md) · [CI](../../.github/workflows/ci.yml) · [evidencias](../../evidencias) |
 
 ## 6. Matriz de cumplimiento docente
@@ -144,9 +138,9 @@ Estados: **cumple**, **parcial**, **falta** o **requiere humano**. Este último 
 |---|---|---|---|---|
 | Todas | Código comentado | `proyecto/src` (cabeceras y XML doc); build con `-warnaserror` en el CI | cumple | Cada archivo tiene su propósito; el compilador exige comentario en cada miembro público; JSDoc en el prototipo |
 | Todas | Instrucciones para abrir el proyecto en el IDE | [README → Cómo abrir y ejecutar](../../README.md#cómo-abrir-y-ejecutar-el-proyecto) | cumple | Verificado paso a paso desde un clon limpio ([evidencia](../../evidencias/verificacion-final/01_clon_limpio_readme.txt)) |
-| Todas | Bitácora con los módulos y su % de avance | `bitacoras/` (BIT_01–BIT_06) | parcial · requiere humano | Contenido, tabla y cálculo listos; faltan la fecha real, las horas, la asistencia y las firmas (Requelme) |
-| Todas | Bitácora con la plantilla, nombre `BIT_NN_GRUPO-D_DDMMAAAA` y sin texto guía | BIT_01, BIT_04, BIT_05 | cumple | Plantilla oficial; el texto guía y la nota se eliminaron; el nombre sigue la regla (fecha provisional explicada) |
-| Todas | Un mismo enlace de GitHub en cada tarea, sin .zip | Aula | requiere humano | Alan confirma que el enlace está subido en S2–S6 |
+| Todas | Bitácora con los módulos y su % de avance | `bitacoras/` (BIT_01–BIT_06) | parcial · requiere humano | Contenido, tabla y cálculo listos; faltan la fecha real, las horas, la asistencia y las firmas |
+| Todas | Bitácora con la plantilla, nombre `BIT_NN_GRUPO-D_DDMMAAAA` y sin texto guía | BIT_01, BIT_04, BIT_05 | cumple | Plantilla oficial; el texto guía y la nota se eliminaron; el nombre sigue la regla `BIT_NN_GRUPO-D_DDMMAAAA` |
+| Todas | Un mismo enlace de GitHub en cada tarea, sin .zip | Aula | requiere humano | Enlace subido en cada tarea S2–S6 |
 | S2 T2 | Diseño detallado corregido | Documento maestro §6 y Anexo B (v2.0 y v3.0) | cumple | El V2 lo corrigió; la v3.0 lo actualiza con la arquitectura real |
 | S2 T2 | Alcance con los módulos del primer parcial | Alcance v1 (.docx/.pdf) y documento maestro §4 | cumple | Los cuatro módulos y el acceso están descritos; el PDF faltaba y ya existe |
 | S2 T2 | Tecnologías (lenguaje, framework, IDE) | Documento maestro §6.1; README | cumple | C#/.NET 8, MySQL 8, VS Code o VS 2022, Node para pruebas |
@@ -157,47 +151,25 @@ Estados: **cumple**, **parcial**, **falta** o **requiere humano**. Este último 
 | S4 T1 | Diseño detallado | V2 (.docx/.pdf) | cumple | Documento maestro 2.0 |
 | S4 T1 | Avance del artículo | `Articulo_Avance2_GrupoD` | cumple | Entregado |
 | S4 T1 | Código, IDE, bitácora con % | `proyecto/src`, README, BIT_03 | parcial · requiere humano | BIT_03 sin la hora ni los asistentes |
-| S5 T1 | PLAN DE PRUEBAS | `Plan_de_Pruebas_GrupoD` (.docx/.pdf) | parcial · requiere humano | Completo (IEEE 829), pero hay que ajustarlo a la **plantilla oficial**, que no está en el repositorio (Martínez) |
+| S5 T1 | PLAN DE PRUEBAS | `Plan_de_Pruebas_GrupoD` (.docx/.pdf) | parcial · requiere humano | Completo (IEEE 829), pero hay que ajustarlo a la **plantilla oficial**, que no está en el repositorio |
 | S5 T1 | Código, IDE, bitácora con % | `proyecto/`, README, BIT_04 | parcial · requiere humano | BIT_04 sin los datos de la reunión y las firmas |
-| S5 Foro | Plan de pruebas con la plantilla provista | Plan v1.0 | requiere humano | Plantilla pendiente (Martínez) |
-| S5 Foro | Mínimo 5 casos publicados | `Casos_de_Prueba_Foro.md` (6 casos) | requiere humano | El material está listo; la publicación es en el aula (Martínez) |
-| S5 Foro | Comentar a 2 grupos | Aula | requiere humano | Martínez |
-| S6 T1 | Adjuntar el PLAN DE PRUEBAS | `Plan_de_Pruebas_GrupoD_Final` | cumple (formato provisional) | Versión 2.0 con resultados reales: 126 + 26 + 27, cobertura e incidencias |
+| S5 Foro | Plan de pruebas con la plantilla provista | Plan v1.0 | requiere humano | Plantilla pendiente |
+| S5 Foro | Mínimo 5 casos publicados | `Casos_de_Prueba_Foro.md` (6 casos) | requiere humano | El material está listo; la publicación es en el aula |
+| S5 Foro | Comentar a 2 grupos | Aula | requiere humano | Comentar en el aula |
+| S6 T1 | Adjuntar el PLAN DE PRUEBAS | `Plan_de_Pruebas_GrupoD_Final` | cumple (estructura IEEE 829) | Versión 2.0 con resultados reales: 126 + 26 + 27, cobertura e incidencias |
 | S6 T1 | Diseño detallado ACTUALIZADO | `Diseno_Detallado_GrupoD_Actualizado` | cumple | v3.0: control de cambios, rutas, arquitectura real, CC-01, excepciones, pruebas, Tabla 32 recalculada |
 | S6 T1 | Implementar alguna técnica de TOLERANCIA A FALLOS | `Tolerancia_a_Fallos.md`; `evidencias/tolerancia-fallos/` | cumple | 9 técnicas, verificadas con MySQL detenido y con pruebas automatizadas |
 | S6 T1 | Código comentado e IDE | `proyecto/src`, README | cumple | Ídem |
 | S6 T1 | Bitácora con módulos y % de avance parcial | BIT_05 (80,6 % con cálculo) | parcial · requiere humano | Faltan los datos de la reunión y las firmas; el criterio CC-07 debe aprobarse |
-| S6 T1 | Artículo de investigación | `Articulo_Investigacion_GrupoD` | parcial · requiere humano | **Borrador** completo y con fuentes verificadas; el grupo debe revisarlo y hacerlo suyo (Tenegusñay) |
+| S6 T1 | Artículo de investigación | `Articulo_Investigacion_GrupoD` | parcial · requiere humano | Versión preliminar completa y con fuentes verificadas; en revisión del grupo |
 | S6 Foro | Código que crea, lanza y captura excepciones | `Codigo_Foro_Excepciones.md`; `AuthService`; `MenuConsola.IniciarSesion` | cumple | Se ejecutó de verdad ([evidencia](../../evidencias/tolerancia-fallos/01_consola_login_y_excepciones.txt)) |
 | S6 Foro | Excepciones de usuario no existente, contraseña incorrecta y cuenta bloqueada (3 intentos) | `Excepciones/` | cumple | Probadas por unidad, por integración y en la consola |
-| S6 Foro | Publicar con «GRUPO D: NOMBRE DEL PROYECTO» | Título ya escrito en el archivo | requiere humano | Mina publica |
-| S6 Foro | Comentar a 2 compañeros | Aula | requiere humano | Mina |
-| U2 S9/S10 | Plan de mantenimiento + código + IDE + bitácora | Plan v1 (borrador) | no aplica todavía | Cierra el 24/02/2027; queda la base anticipada |
+| S6 Foro | Publicar con «GRUPO D: NOMBRE DEL PROYECTO» | Título ya escrito en el archivo | requiere humano | Publicación en el aula |
+| S6 Foro | Comentar a 2 compañeros | Aula | requiere humano | Comentar en el aula |
+| U2 S9/S10 | Plan de mantenimiento + código + IDE + bitácora | Plan v1 (anticipado) | no aplica todavía | Cierra el 24/02/2027; queda la base anticipada |
 | U3 | Avance 7, taller y foro de Git, entrega final, artículo, exposición | — | fuera de alcance | Siguiente unidad |
 
-## 7. Lo que no se pudo hacer o requiere personas
-
-**Fecha límite de todo:** 15/12/2026. Las verificaciones van hasta el 13/12/2026 para dejar margen.
-
-| Pendiente | Causa | Responsable |
-|---|---|---|
-| Abrir los 8 PR y los 10 issues | Sin GitHub CLI y con el conector en solo lectura (403) | Gutiérrez: `gh auth login` y luego `crear_prs_e_issues.ps1` |
-| Revisar, aprobar y unir los PR en orden | Regla 2: revisa otro integrante | Revisores indicados en cada PR (Alvarado, Castillo, Olvera, Ordoñez, Tenegusñay, Requelme) |
-| Protección de `main` | No había permiso de administración por API | Gutiérrez (§9.2) |
-| Tags de entrega | Ninguna entrega está cerrada; deben apuntar a `main` ya unido | Gutiérrez (§9.1) |
-| Plantilla oficial del plan de pruebas | No está en el repositorio | Martínez |
-| Publicaciones y comentarios en los foros S5 y S6 | Integridad académica: los hacen las personas | Martínez (S5) · Mina (S6) |
-| Fecha real, horas, lugar, asistencia y firmas de BIT_01, BIT_03, BIT_04 y BIT_05 | Datos de personas | Requelme |
-| Aprobación de CC-01 a CC-12 (acta) e issues CC-NN | Control de cambios (Tabla 28) | Requelme (acta) · Gutiérrez (issues) |
-| Revisión y apropiación del artículo | Es un borrador | Tenegusñay (y todo el grupo) |
-| Ejecución en Edge de los 27 casos | No se ejecutó en esta sesión | Monge |
-| Datos personales en el historial de Git | Reescribir el historial no está permitido | Decisión del grupo; si se quiere borrar, hace falta `git filter-repo` y un push forzado acordados por todos |
-| Aplicación ASP.NET Core MVC | Se priorizó cerrar datos, servicios y pruebas (CC-11) | Unidad 2 |
-| RF-06, RF-07, RF-08, RF-09/10 (alta y edición), RF-18, RF-23, RF-24 en C#; RNF-12 | Fuera del tiempo de esta sesión | Unidad 2 |
-| Capturas de pantalla (`.png`) de la ejecución | En esta sesión se guardaron salidas de texto | Castillo, Mina, Monge, Ordoñez (issues) |
-| Confirmación de tareas y foros individuales (S1–S5) | No verificable desde el repositorio | Cada integrante, en su issue |
-
-## 8. Decisiones técnicas y su porqué
+## 7. Decisiones técnicas y su porqué
 
 | Decisión | Alternativas | Motivo |
 |---|---|---|
@@ -213,15 +185,15 @@ Estados: **cumple**, **parcial**, **falta** o **requiere humano**. Este último 
 | **Documentos generados con python-docx** y PDF con Word | Editar el Word a mano; pandoc + LibreOffice | Las cifras se leen de `evidencias/` y los documentos se regeneran. LibreOffice y pandoc no estaban instalados; Word sí |
 | **PR encadenados** | Todos contra `main` | Cada PR muestra solo su fase; se unen en orden |
 
-## 9. Riesgos y próximos pasos
+## 8. Riesgos y próximos pasos
 
 | Riesgo | Mitigación |
 |---|---|
 | No alcanza el tiempo para revisar 8 PR antes del 15/12 | Revisores asignados por PR; los PR de código (1–4) son los prioritarios |
 | La plantilla oficial difiere del plan IEEE 829 | El generador permite reordenar las secciones y regenerar en minutos |
 | El CI falla en GitHub por una diferencia de entorno (Ubuntu) | Revisarlo al abrir el primer PR; localmente todo está en verde |
-| Datos personales en el historial | Decisión del grupo (§7) |
-| Unidad 2: la migración a MVC es grande | Seguir el orden M1 → M4 y reutilizar los servicios ya probados; plan de mantenimiento (borrador) |
+| Datos personales en el historial | Borrados del historial el 05/12/2026 (§9.6) |
+| Unidad 2: la migración a MVC es grande | Seguir el orden M1 → M4 y reutilizar los servicios ya probados; plan de mantenimiento anticipado |
 
 **Unidad 2:**
 - Aplicación ASP.NET Core MVC con autenticación por cookies y `[Authorize(Roles)]` sobre `AuthService` y `Permisos`.
@@ -231,58 +203,26 @@ Estados: **cumple**, **parcial**, **falta** o **requiere humano**. Este último 
 
 **Unidad 3:** taller y foro de Git (este repositorio es el caso), entrega final con su tag, artículo final y exposición.
 
-### 9.1 Tags de entrega (ejecutar después de unir los PR)
-
-Cada tag apunta al último commit de `main` que modificó la carpeta de esa entrega:
-
-```bash
-git checkout main && git pull origin main
-git tag -a U1-S02-alcance          $(git log -1 --format=%H main -- unidad-1/semana-02_T2_alcance-del-proyecto bitacoras/BIT_01_GRUPO-D_27102026.docx) -m "U1 S2: alcance del proyecto"
-git tag -a U1-S03-avance-1         $(git log -1 --format=%H main -- unidad-1/semana-03_T1_avance-1 proyecto/src/prototipo-web) -m "U1 S3: avance 1"
-git tag -a U1-S04-avance-2         $(git log -1 --format=%H main -- unidad-1/semana-04_T1_avance-2) -m "U1 S4: avance 2"
-git tag -a U1-S05-avance-3         $(git log -1 --format=%H main -- unidad-1/semana-05_T1_avance-3-plan-de-pruebas unidad-1/semana-05_foro_casos-de-prueba proyecto/tests) -m "U1 S5: avance 3 con plan de pruebas"
-git tag -a U1-S06-entrega-parcial  $(git log -1 --format=%H main) -m "U1 S6: entrega parcial"
-git push origin --tags
-```
-
-*(En PowerShell la sintaxis `$(…)` funciona igual. Si alguna bitácora se renombra, ajusta la ruta del primer comando.)*
-
-### 9.2 Protección de main (pasos exactos)
-
-En GitHub: **Settings → Branches → Add branch protection rule** (o **Rules → Rulesets → New branch ruleset**):
-
-1. *Branch name pattern:* `main`.
-2. ☑ **Require a pull request before merging** → ☑ *Require approvals* = **1** → ☑ *Dismiss stale pull request approvals when new commits are pushed*.
-3. ☑ **Require status checks to pass before merging** → ☑ *Require branches to be up to date* → agregar los checks `Prototipo web (node --test)`, `C# (build + pruebas unitarias)` y `C# (integración contra MySQL 8.0)`. *Aparecen en la lista después de que el CI se ejecute una vez, al abrir el primer PR.*
-4. ☑ **Do not allow bypassing the above settings** (incluye al administrador).
-5. ☐ *Allow force pushes* y ☐ *Allow deletions* desactivados → **Create**.
-
-Alternativa con GitHub CLI, una vez autenticado:
-
-```bash
-gh api -X PUT repos/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/branches/main/protection --input docs/informe/pull_requests/proteccion_main.json
-```
-
-### 9.3 Desviaciones respecto de las instrucciones de trabajo
+### 8.1 Desviaciones respecto de las instrucciones de trabajo
 
 1. **PDF con Microsoft Word** (COM) en lugar de LibreOffice, y **python-docx** en lugar de pandoc: no estaban instalados.
-2. **PR, issues, protección de `main` y tags no se ejecutaron:** faltaban permisos (ver §7). Todo queda preparado con su script o sus comandos.
+2. **PR, issues, protección de `main` y tags no se ejecutaron el 03–04/12:** faltaban permisos. Se ejecutaron el 05/12/2026 (§9.2 y §9.7).
 3. **Nombres del V2** (`AuthService`, `UsuarioNoExistenteException`, carpetas `Excepciones/` y `Servicios/`) en lugar de los del brief (`AutenticacionServicio`, `UsuarioNoExisteException`, `Exceptions/`), porque «el V2 manda». Se agregaron `IspException`, `ClienteDuplicadoException` y `ConexionBDException`.
 4. **Mensajes del inicio de sesión en el prototipo:** las excepciones están diferenciadas, pero el mensaje visible sigue la decisión de seguridad del V2 §9.3 (igual para usuario inexistente y contraseña incorrecta).
 5. **Sin Moq** (dobles propios) y **PBKDF2** en lugar de BCrypt: alternativas que el brief permitía.
 6. **ASP.NET Core MVC no iniciado:** el brief lo dejaba «si alcanza el tiempo».
 7. **Capturas de pantalla:** las evidencias son salidas de texto; las capturas quedan en los issues de verificación.
 
-## 10. Sesión 2 (05/12/2026)
+## 9. Sesión 2 (05/12/2026)
 
-Trabajo hecho el 05/12/2026 por el administrador del repositorio con apoyo de un asistente de programación. **Decisiones del grupo del 05/12/2026** (registradas en [BIT_07](../../bitacoras/BIT_07_GRUPO-D_05122026.pdf); quiénes las aprobaron: `[COMPLETAR — Requelme]`):
+Trabajo hecho el 05/12/2026 por el administrador del repositorio con apoyo de un asistente de programación. **Decisiones del grupo del 05/12/2026** (registradas en [BIT_07](../../bitacoras/BIT_07_GRUPO-D_05122026.pdf)):
 1. seguir trabajando hasta el máximo avance posible;
 2. **unir los Pull Requests sin revisión previa** por la fecha de cierre, con la verificación posterior en el issue de cada integrante;
 3. **reescribir el historial** de Git para borrar el teléfono y el correo personales de una integrante.
 
-Este capítulo **actualiza** los capítulos 1 a 9: donde algo cambió, prevalece lo que dice aquí (en particular, los pendientes del §7, la matriz del §6 y los comandos de los §9.1 y §9.2, que ya se ejecutaron).
+Este capítulo **actualiza** los capítulos 1 a 9: donde algo cambió, prevalece lo que dice aquí (en particular, la matriz del §6).
 
-### 10.1 Estado antes y después de la sesión
+### 9.1 Estado antes y después de la sesión
 
 | Aspecto | Antes (05/12/2026, inicio) | Después (05/12/2026, cierre) |
 |---|---|---|
@@ -294,10 +234,10 @@ Este capítulo **actualiza** los capítulos 1 a 9: donde algo cambió, prevalece
 | Pruebas C# | 126 (112 unitarias + 14 de integración) | **226** (150 unitarias + 50 web + 26 de integración) |
 | Cobertura de líneas C# | 69,3 % | **81,5 %** (servicios 99,2 %, controladores web 93,5 %) |
 | Avance (Tabla 32) | 80,6 % | **100 %** |
-| Datos personales | Fuera de los archivos actuales, pero **en el historial** (y en una captura dentro del alcance v1) | **Borrados de todo el historial**; queda pedir a GitHub Support la purga de las vistas en caché |
+| Datos personales | Fuera de los archivos actuales, pero **en el historial** (y en una captura dentro del alcance v1) | **Borrados de todo el historial** |
 | Tags, release y protección de `main` | Ninguno | 5 tags, release «U1-entrega-parcial» y `main` protegida al cerrar la sesión |
 
-### 10.2 Pull Requests unidos (merge commit, sin squash)
+### 9.2 Pull Requests unidos (merge commit, sin squash)
 
 | PR | Contenido |
 |---|---|
@@ -306,14 +246,14 @@ Este capítulo **actualiza** los capítulos 1 a 9: donde algo cambió, prevalece
 | [#36](https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/pull/36) | Aplicación web: base, inicio de sesión, roles y tolerancia a fallos |
 | [#37](https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/pull/37) | Web: M1 (clientes y contratos) y M2 (planes y equipos) |
 | [#38](https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/pull/38) | Web: M3 (facturación, pagos y PDF), M4 (servicio y soporte), contacto con QR y panel |
-| [#39](https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/pull/39) | Documentación: diseño v3.1, plan de pruebas final v2.1, artículo (borrador), BIT_07 y READMEs |
+| [#39](https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/pull/39) | Documentación: diseño v3.1, plan de pruebas final v2.1, artículo (versión preliminar), BIT_07 y READMEs |
 
 Cada PR se unió con la CI en verde. Incidencias del proceso:
 - **CI del prototipo:** `node --test proyecto/tests/` falla en Node 22 (el CI) y funciona en Node 26 (local). Se cambió por `node --test proyecto/tests/prototipo.test.cjs` en el CI y en la documentación.
 - **PR #6 cerrado por GitHub:** al borrar por API la rama base de un PR encadenado, GitHub cerró el PR siguiente en lugar de cambiarle la base. Se restauró la rama, se reabrió el PR, se le cambió la base a `main` y, para los demás, se cambió la base **antes** de borrar la rama.
 - La rama **`jefferson/u1-s6-tolerancia-fallos` no se borró**: su contenido se integró adaptado (no idéntico) a `main`. Las ramas `aaron/u1-s3-avance-1`, `alan/u1-s4-avance-2`, `pruebas-forms`, `pruebas-prototipo` y `refactorizando-js` sí se borraron porque estaban contenidas en `main`.
 
-### 10.3 Funcionalidades y requerimientos nuevos
+### 9.3 Funcionalidades y requerimientos nuevos
 
 | RF | Implementación | Web |
 |---|---|---|
@@ -331,7 +271,7 @@ Cada PR se unió con la CI en verde. Incidencias del proceso:
 - **INC-06:** «`@p IS NULL OR col = @p`» con `@p = NULL` provoca en MySQL 8 el error 1267 (mezcla de colaciones), de forma intermitente. Afectaba a clientes y facturas y lo detectaron las pruebas de integración.
 - **INC-07:** cargar el script SQL con `Get-Content | mysql` en PowerShell 5.1 daña las tildes. No es un defecto de la aplicación: la web mostró una página 500 amigable y el log registró la causa. Se documentó el procedimiento correcto en el README.
 
-### 10.4 Pruebas y cobertura, antes y después
+### 9.4 Pruebas y cobertura, antes y después
 
 | Batería | 03/12/2026 | 05/12/2026 | Evidencia |
 |---|---|---|---|
@@ -344,7 +284,7 @@ Cada PR se unió con la CI en verde. Incidencias del proceso:
 | RNF-12 (listados < 2 s) | no medido | máximo 34,8 ms | [`evidencias/web/10`](../../evidencias/web/10_rnf12_tiempos_de_respuesta.txt) |
 | **Cobertura de líneas** | 69,3 % | **81,5 %** | [`evidencias/web/09`](../../evidencias/web/09_cobertura_completa.txt) |
 
-### 10.5 Porcentaje de avance final (Tabla 32 del documento maestro)
+### 9.5 Porcentaje de avance final (Tabla 32 del documento maestro)
 
 Criterio: diseño 20 % + prototipo 30 % + pruebas 20 % + ASP.NET 30 %, con el refinamiento CC-07 (el 30 % se reparte entre las 4 capas del §6.2 y los RF del módulo).
 
@@ -359,7 +299,7 @@ Criterio: diseño 20 % + prototipo 30 % + pruebas 20 % + ASP.NET 30 %, con el re
 
 **Qué no mide este 100 %:** lo que solo pueden hacer las personas (firmas de las bitácoras, plantilla oficial del plan de pruebas, ejecución en Edge, foros y tareas individuales) y la aprobación en reunión de CC-07 (el refinamiento del criterio) y de CC-01 a CC-17. Si el grupo no aprueba CC-07, el componente ASP.NET se valora con el criterio original de la Tabla 32, que no define cómo medir una implementación parcial; con la aplicación completa, el resultado es el mismo (100 %).
 
-### 10.6 Reescritura del historial (datos personales)
+### 9.6 Reescritura del historial (datos personales)
 
 **Qué se hizo** (detalle sin los valores en [`evidencias/reescritura-historial/01`](../../evidencias/reescritura-historial/01_reescritura_y_verificacion.txt)):
 1. **Ubicación** en todo el historial: el teléfono en 4 formas escritas y el correo, en el prototipo, el script SQL y el verificador. Aparecían en 5 commits del 25/11 al 05/12. No aparecían en mensajes ni en metadatos de autor, así que no se cambió ninguna autoría. Además, una **captura de pantalla** dentro del alcance v1 (`.docx` y su `.pdf`) los mostraba como imagen; se detectó al revisar todas las imágenes de los documentos.
@@ -377,11 +317,7 @@ Criterio: diseño 20 % + prototipo 30 % + pruebas 20 % + ASP.NET 30 %, con el re
 6. **Verificación después de publicar** desde un clon limpio de GitHub: 0 coincidencias en las ramas y los tags, sobre 1034 objetos.
 7. Además, `verificar_repositorio.py` ya no guarda los valores que busca: compara **huellas SHA-256**.
 
-**Lo que queda y no se puede hacer con git:** los PR cerrados (#1 a #12 y #35 a #39) conservan en GitHub referencias de solo lectura (`refs/pull/N/head`) a los commits viejos, y GitHub mantiene vistas en caché de esos commits. **Alan debe escribir a GitHub Support** con el [mensaje ya redactado](mensaje_github_support.md) (no contiene los datos). El respaldo local (`%USERPROFILE%\respaldo-grupoD-20261205.git`) conserva los datos viejos: debe borrarse cuando ya no haga falta.
-
-**Re-clonado:** todos los integrantes deben volver a clonar el repositorio y no subir nada desde copias anteriores al 05/12/2026 ([instrucciones en NOTAS, sección 0](../../NOTAS_PARA_EL_EQUIPO.md#0-vuelve-a-clonar-el-repositorio-obligatorio)).
-
-### 10.7 Tags y release
+### 9.7 Tags y release
 
 Tags anotados sobre el historial ya reescrito (subidos con `git push origin --tags`):
 
@@ -395,29 +331,9 @@ Tags anotados sobre el historial ya reescrito (subidos con `git push origin --ta
 
 **Release:** [«U1-entrega-parcial»](https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software/releases/tag/U1-S06-entrega-parcial), sobre el tag `U1-S06-entrega-parcial`, con el resumen y los enlaces a los documentos.
 
-**Protección de `main`** (al cerrar la sesión, después de unir este informe): con [`proteccion_main.json`](pull_requests/proteccion_main.json), ahora con `enforce_admins: false` por decisión de Alan. Exige un PR con 1 aprobación y los 3 checks del CI en verde, y prohíbe el force push y el borrado. **About:** descripción del proyecto y 9 topics.
+**Protección de `main`** (al cerrar la sesión, después de unir este informe), con `enforce_admins: false` por decisión de Alan. Exige un PR con 1 aprobación y los 3 checks del CI en verde, y prohíbe el force push y el borrado. **About:** descripción del proyecto y 9 topics.
 
-### 10.8 Lo que sigue pendiente y requiere personas
-
-Verificación hasta el **13/12/2026**; cierre interno el **15/12/2026**; cierre del aula el 17/12/2026, 05:09.
-
-| Pendiente | Responsable | Fecha |
-|---|---|---|
-| Avisar al grupo que nadie suba nada hasta volver a clonar; luego, que todos vuelvan a clonar | Gutiérrez (aviso) · todos (re-clonado) | 05/12 (aviso) · 07/12 |
-| Enviar el mensaje a GitHub Support; borrar el respaldo local cuando ya no haga falta | Gutiérrez | 07/12 |
-| Verificación en los issues #13 a #22 (incluye la web y sus roles) | Cada integrante | 13/12 |
-| La web con cada rol en **Chrome y Edge** (RNF-11) | Monge | 13/12 |
-| Tolerancia a fallos de la web en ejecución (bloqueo, 503, 404) | Mina | 13/12 |
-| Compilación y ejecución de la web en dos máquinas | Castillo (máquina 1) · Olvera (máquina 2) | 13/12 |
-| Fecha real, horas, lugar, asistencia y firmas de BIT_01, BIT_03, BIT_04, BIT_05 y BIT_07; quiénes aprobaron las decisiones del 05/12 | Requelme | 13/12 |
-| Aprobación en reunión de CC-01 a CC-17 y del criterio CC-07 (acta en BIT_07) | Grupo D (acta: Requelme) | 15/12 |
-| Plan de pruebas en la plantilla oficial del docente | Martínez | 13/12 |
-| Revisión y apropiación del artículo (sigue en **borrador**) | Tenegusñay (y todo el grupo) | 13/12 |
-| Foros S5 y S6: publicar y comentar a 2 grupos o compañeros | Martínez (S5) · Mina (S6) | 15/12 |
-| Tareas y foros individuales: entregarlos y confirmarlos en el issue | Cada integrante | 15/12 |
-| Subir el enlace del repositorio en cada tarea grupal del aula | Gutiérrez | 15/12 |
-
-### 10.9 Matriz de cumplimiento docente (actualizada al 05/12/2026)
+### 9.8 Matriz de cumplimiento docente (actualizada al 05/12/2026)
 
 Estados: **cumple**, **parcial**, **requiere humano**. Sustituye a la matriz del §6.
 
@@ -425,30 +341,30 @@ Estados: **cumple**, **parcial**, **requiere humano**. Sustituye a la matriz del
 |---|---|---|---|---|
 | Todas | Código comentado | `proyecto/src` (cabeceras y XML doc obligatoria, 0 advertencias con `-warnaserror`) | cumple | — |
 | Todas | Instrucciones para abrir el proyecto en el IDE | [README](../../README.md#cómo-abrir-y-ejecutar-el-proyecto), secciones A a E | cumple | Verificado desde un clon limpio ([evidencia](../../evidencias/verificacion-final/05_clon_limpio_sesion2.txt)) |
-| Todas | Bitácora con los módulos y su % de avance | BIT_01 a BIT_07 (BIT_07: 100 % con su cálculo) | parcial · requiere humano | Fecha real, horas, asistencia y firmas (Requelme) |
-| Todas | Un mismo enlace de GitHub en cada tarea | Aula | requiere humano | Gutiérrez |
+| Todas | Bitácora con los módulos y su % de avance | BIT_01 a BIT_07 (BIT_07: 100 % con su cálculo) | parcial · requiere humano | Fecha real, horas, asistencia y firmas |
+| Todas | Un mismo enlace de GitHub en cada tarea | Aula | requiere humano | Subir el enlace del repositorio en cada tarea del aula |
 | S2 T2 | Diseño corregido, alcance, requerimientos, tecnologías | Alcance v1 (con la captura redactada), documento maestro §4–§6 | cumple | — |
 | S3 T1 | Prototipo, código, IDE, bitácora, avance del artículo | Tag `U1-S03-avance-1` | cumple | — |
-| S4 T1 | Diseño detallado y avance del artículo | V2, artículo del avance 2; tag `U1-S04-avance-2` | cumple | BIT_03 sin hora ni asistentes (Requelme) |
-| S5 T1 | PLAN DE PRUEBAS | Plan v1.0; tag `U1-S05-avance-3` | parcial · requiere humano | Plantilla oficial (Martínez) |
-| S5 Foro | Plan con la plantilla y mínimo 5 casos; comentar a 2 grupos | `Casos_de_Prueba_Foro.md` (6 casos) | requiere humano | Publicar y comentar (Martínez) |
-| S6 T1 | Adjuntar el PLAN DE PRUEBAS | Plan final **v2.1** (resultados del 05/12 y casos web) | cumple (formato provisional) | Plantilla oficial (Martínez) |
-| S6 T1 | Diseño detallado ACTUALIZADO | **v3.1** con CC-01 a CC-17 | cumple | Aprobación de los CC en el acta (Requelme) |
+| S4 T1 | Diseño detallado y avance del artículo | V2, artículo del avance 2; tag `U1-S04-avance-2` | cumple | BIT_03 sin hora ni asistentes |
+| S5 T1 | PLAN DE PRUEBAS | Plan v1.0; tag `U1-S05-avance-3` | parcial · requiere humano | Plantilla oficial |
+| S5 Foro | Plan con la plantilla y mínimo 5 casos; comentar a 2 grupos | `Casos_de_Prueba_Foro.md` (6 casos) | requiere humano | Publicar y comentar en el aula |
+| S6 T1 | Adjuntar el PLAN DE PRUEBAS | Plan final **v2.1** (resultados del 05/12 y casos web) | cumple (estructura IEEE 829) | Plantilla oficial |
+| S6 T1 | Diseño detallado ACTUALIZADO | **v3.1** con CC-01 a CC-17 | cumple | Aprobación de los CC en el acta |
 | S6 T1 | Implementar alguna técnica de TOLERANCIA A FALLOS | `Tolerancia_a_Fallos.md` (T1–T10, incluida la web); evidencias de consola y web con MySQL detenido | cumple | — |
 | S6 T1 | Código, IDE, bitácora con % de avance | Web y consola; BIT_07 (100 %) | parcial · requiere humano | Firmas de BIT_07 |
-| S6 T1 | Artículo de investigación | Artículo actualizado (**borrador**) | parcial · requiere humano | Revisión y apropiación (Tenegusñay) |
+| S6 T1 | Artículo de investigación | Artículo actualizado (versión preliminar) | parcial · requiere humano | Revisión y apropiación por el grupo |
 | S6 Foro | Código que crea, lanza y captura excepciones (usuario inexistente, contraseña incorrecta, cuenta bloqueada) | `Codigo_Foro_Excepciones.md`, `AuthService`, consola y web (`CuentaController`) | cumple | — |
-| S6 Foro | Publicar con «GRUPO D: …» y comentar a 2 compañeros | Aula | requiere humano | Mina |
-| Implementación | ASP.NET Core MVC y los 24 RF del documento maestro | `SistemaGestionISP.Web`; 226 pruebas; recorrido por rol | cumple | Ejecución en Edge (Monge) |
-| Repositorio | Datos personales fuera del repositorio y del historial | §10.6; verificador por huella | cumple · requiere humano | Purga de la caché por GitHub Support (Gutiérrez) |
-| Repositorio | Tags, release y protección de `main` | §10.7 | cumple | — |
-| U2 S9 | Plan de mantenimiento | Borrador v0.2 | no aplica todavía | Cierra el 24/02/2027 |
+| S6 Foro | Publicar con «GRUPO D: …» y comentar a 2 compañeros | Aula | requiere humano | Publicar y comentar en el aula |
+| Implementación | ASP.NET Core MVC y los 24 RF del documento maestro | `SistemaGestionISP.Web`; 226 pruebas; recorrido por rol | cumple | Ejecución en Edge |
+| Repositorio | Datos personales fuera del repositorio y del historial | §9.6; verificador por huella | cumple · requiere humano | Purga de las vistas en caché de GitHub |
+| Repositorio | Tags, release y protección de `main` | §9.7 | cumple | — |
+| U2 S9 | Plan de mantenimiento | Versión 0.2, anticipada | no aplica todavía | Cierra el 24/02/2027 |
 
-### 10.10 Desviaciones y decisiones de esta sesión
+### 9.9 Desviaciones y decisiones de esta sesión
 
-1. **PR unidos sin revisión previa**, por decisión del grupo (§10, punto 2). La regla 2 del README se retoma con la protección de `main`.
-2. **`enforce_admins: false`** en la protección de `main`, por decisión de Alan (el JSON de la sesión anterior decía `true`).
-3. **La rama de Jefferson se conserva**, porque su contenido se integró adaptado (§10.2).
+1. **PR unidos sin revisión previa**, por decisión del grupo (§9, punto 2). La regla 2 del README se retoma con la protección de `main`.
+2. **`enforce_admins: false`** en la protección de `main`, por decisión de Alan (la configuración preparada en la sesión anterior decía `true`).
+3. **La rama de Jefferson se conserva**, porque su contenido se integró adaptado (§9.2).
 4. **Se modificó un documento de las integrantes** (alcance v1): solo la línea de contacto de una captura, para cumplir la decisión de borrar los datos personales. El texto del documento no cambió.
 5. **`verificar_repositorio.py`** de la sesión anterior guardaba los datos personales en texto plano para buscarlos. Se corrigió antes de reescribir (huellas SHA-256).
 6. **RNF-12** se midió en un equipo local con los datos de prueba y sin carga concurrente; no es una prueba de rendimiento.

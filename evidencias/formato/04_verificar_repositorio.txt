@@ -1,0 +1,29 @@
+# python docs/herramientas/verificar_repositorio.py  (06/12/2026 17:05)
+1. Enlaces relativos revisados: 290 · rotos: 0
+2. Documentos .docx sin .pdf: 0
+3. Bloques catch vacíos (C# y JS): 0
+4. Coincidencias de 'pwd=|password': 22 · marcadores de ejemplo: 22 · a revisar: 0
+   · (ejemplo) .github/workflows/ci.yml:55:          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+   · (ejemplo) README.md:136:   $env:ISP_DB_CONNECTION = "Server=localhost;Database=isp_gestion_db;Uid=TU_USUARIO;Pwd=TU_CLAVE;"
+   · (ejemplo) README.md:163:   $env:ISP_DB_CONNECTION_PRUEBAS = "Server=localhost;Uid=TU_USUARIO;Pwd=TU_CLAVE;"
+   · (ejemplo) docs/herramientas/generar_diseno_actualizado.py:331:             "Conexión: definir ISP_DB_CONNECTION, por ejemplo en PowerShell: $env:ISP_DB_CONNECTI
+   · (ejemplo) docs/informe/00_estado_inicial.md:64:- `ConexionBD.cs:16` cae a una cadena fija con `Pwd=root` si falta la variable.
+   · (ejemplo) docs/informe/INFORME_FINAL_GrupoD.md:21:| Seguridad | XSS, claves en `SHA2` sin sal, `Pwd=root` en el código, datos personales publicados | Escape de 
+   · (ejemplo) docs/informe/INFORME_FINAL_GrupoD.md:63:| E2 Secreto en el código | Variable de entorno | Se eliminó también la cadena por defecto con `Pwd=root` |
+   · (ejemplo) proyecto/src/SistemaGestionISP.Web/Models/LoginViewModel.cs:21:        [DataType(DataType.Password)]
+   · (ejemplo) proyecto/src/SistemaGestionISP.Web/Views/Cuenta/Login.cshtml:21:                        <input asp-for="Clave" class="form-control" autocomplete="curr
+   · (ejemplo) proyecto/src/SistemaGestionISP/Data/ConexionBD.cs:59:                    "Ejemplo (PowerShell): $env:ISP_DB_CONNECTION = \"Server=localhost;Database=i
+   · (ejemplo) proyecto/src/prototipo-web/index.html:381:            <input id="login-pass" type="password" autocomplete="current-password" required class="w-full px
+   · (ejemplo) proyecto/tests/README.md:31:$env:ISP_DB_CONNECTION_PRUEBAS = "Server=localhost;Uid=USUARIO;Pwd=CLAVE;"
+   · (ejemplo) proyecto/tests/SistemaGestionISP.Tests/Unitarias/ConexionBDTests.cs:33:            using var conexion = new ConexionBD("Server=127.0.0.1;Database=x;Ui
+   · (ejemplo) proyecto/tests/SistemaGestionISP.Tests/Unitarias/ConexionBDTests.cs:41:            using var conexion = new ConexionBD("Server=127.0.0.1;Database=x;Ui
+   · (ejemplo) proyecto/tests/SistemaGestionISP.Tests/Unitarias/ConexionBDTests.cs:52:            var conexion = new ConexionBD("Server=127.0.0.1;Port=1;Database=x;U
+   · (ejemplo) proyecto/tests/prototipo.test.cjs:91:  function login(user, password) {
+   · (ejemplo) proyecto/tests/prototipo.test.cjs:93:    app.element('login-pass').value = password;
+   · (ejemplo) proyecto/tests/prototipo.test.cjs:115:  for (const [user, password] of [['admin', 'incorrecta'], ['desconocido', 'admin123']]) {
+   · (ejemplo) proyecto/tests/prototipo.test.cjs:117:    login(user, password);
+   · (ejemplo) unidad-1/semana-04_T1_avance-2/Code_Smells_y_Refactorizacion.md:37:| E2 | Secreto en el código (`Pwd=root`) | Variable de entorno | ✅ Completo: se eli
+   · (ejemplo) unidad-1/semana-04_T1_avance-2/Code_Smells_y_Refactorizacion.md:122:// Antes: private const string CadenaPorDefecto = "Server=localhost;...;Uid=root;P
+   · (ejemplo) unidad-1/semana-06_T1_entrega-parcial/Tolerancia_a_Fallos.md:171:$env:ISP_DB_CONNECTION = "Server=localhost;Database=isp_gestion_db;Uid=USUARIO;Pwd=CL
+5. Datos personales conocidos en archivos versionados: 0
+RESULTADO: OK, sin hallazgos

@@ -1,0 +1,57 @@
+1. Colores y resaltados prohibidos (#B01E1E, #FF0000, #0000FF; sin hipervínculos)
+   ✓ bitacoras/BIT_01_GRUPO-D_27102026.docx · censo: #000000×46
+   ✓ bitacoras/BIT_02_GRUPO-D_25112026.docx · censo: #000000×47
+   ✓ bitacoras/BIT_03_GRUPO-D_25112026.docx · censo: #000000×25
+   ✓ bitacoras/BIT_04_GRUPO-D_03122026.docx · censo: #000000×47
+   ✓ bitacoras/BIT_05_GRUPO-D_03122026.docx · censo: #000000×46
+   ✓ bitacoras/BIT_06_GRUPO-D_25112026.docx · censo: #000000×199
+   ✓ bitacoras/BIT_07_GRUPO-D_05122026.docx · censo: #000000×47
+   ✓ docs/informe/INFORME_FINAL_GrupoD.docx · censo: #FFFFFF×58, #1F2A37×17, #1B3D6F×16, #168DB5×11, #18B7DE×10, #5B6B7B×4, #0560A6×2, #BFE9F6×1, #1E3A5F×1
+   ✓ unidad-1/semana-02_T2_alcance-del-proyecto/SISTEMA_DE_GESTION_ISP.docx · censo: #1F2A37×17, #1B3D6F×16, #168DB5×11, #18B7DE×10, #475569×6, #5B6B7B×4, #0560A6×2, #BFE9F6×1, #FFFFFF×1, #000000×1
+   ✓ unidad-1/semana-03_T1_avance-1/Articulo_Avance1_GrupoD.docx · censo: #1F2A37×17, #1B3D6F×16, #168DB5×11, #18B7DE×10, #5B6B7B×4, #0560A6×2, #BFE9F6×1, #FFFFFF×1
+   ✓ unidad-1/semana-04_T1_avance-2/Articulo_Avance2_GrupoD.docx · censo: #1F2A37×17, #1B3D6F×16, #168DB5×11, #18B7DE×10, #5B6B7B×4, #0560A6×2, #BFE9F6×1, #FFFFFF×1
+   ✓ unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.docx · censo: #1B3D6F×420, #FFFFFF×173, #8A2C0D×160, #0000C8×83, #168DB5×66, #0F7A4D×52, #5B6B7B×46, #1C7C8C×31, #18B7DE×24, #2E7D32×18, #B42318×13, #A31515×9, #A8610A×5, #0560A6×4, #BFE9F6×1
+   ✓ unidad-1/semana-05_T1_avance-3-plan-de-pruebas/Plan_de_Pruebas_GrupoD.docx · censo: #FFFFFF×63, #1B3D6F×42, #1F2A37×17, #168DB5×13, #18B7DE×10, #5B6B7B×8, #0560A6×2, #BFE9F6×1, #1E3A5F×1
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Articulo_Investigacion_GrupoD.docx · censo: #1F2A37×17, #1B3D6F×16, #168DB5×11, #18B7DE×10, #FFFFFF×5, #1E3A5F×5, #5B6B7B×4, #0560A6×2, #BFE9F6×1
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.docx · censo: #1B3D6F×422, #FFFFFF×203, #8A2C0D×154, #0000C8×83, #168DB5×66, #0F7A4D×63, #5B6B7B×46, #1C7C8C×31, #18B7DE×24, #2E7D32×18, #A31515×9, #A8610A×5, #0560A6×4, #B42318×2, #BFE9F6×1
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Plan_de_Pruebas_GrupoD_Final.docx · censo: #FFFFFF×75, #1B3D6F×42, #1F2A37×17, #168DB5×13, #18B7DE×10, #5B6B7B×8, #0560A6×2, #BFE9F6×1, #1E3A5F×1
+   ✓ unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento/Plan_de_Mantenimiento_GrupoD_v1.docx · censo: #1F2A37×17, #1B3D6F×16, #FFFFFF×14, #168DB5×11, #18B7DE×10, #5B6B7B×4, #0560A6×2, #BFE9F6×1, #1E3A5F×1
+   ✓ bitacoras/BIT_01_GRUPO-D_27102026.pdf
+   ✓ bitacoras/BIT_02_GRUPO-D_25112026.pdf
+   ✓ bitacoras/BIT_03_GRUPO-D_25112026.pdf
+   ✓ bitacoras/BIT_04_GRUPO-D_03122026.pdf
+   ✓ bitacoras/BIT_05_GRUPO-D_03122026.pdf
+   ✓ bitacoras/BIT_06_GRUPO-D_25112026.pdf
+   ✓ bitacoras/BIT_07_GRUPO-D_05122026.pdf
+   ✓ docs/informe/INFORME_FINAL_GrupoD.pdf
+   ✓ unidad-1/semana-02_T2_alcance-del-proyecto/SISTEMA_DE_GESTION_ISP.pdf
+   ✓ unidad-1/semana-03_T1_avance-1/Articulo_Avance1_GrupoD.pdf
+   ✓ unidad-1/semana-04_T1_avance-2/Articulo_Avance2_GrupoD.pdf
+   ✓ unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf
+   ✓ unidad-1/semana-05_T1_avance-3-plan-de-pruebas/Plan_de_Pruebas_GrupoD.pdf
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Articulo_Investigacion_GrupoD.pdf
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Plan_de_Pruebas_GrupoD_Final.pdf
+   ✓ unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento/Plan_de_Mantenimiento_GrupoD_v1.pdf
+   Hallazgos: 0
+2. Marcadores de relleno ([COMPLETAR], por completar, TODO, XXX, borrador, provisional) y textos de VERSIÓN reservados
+   Revisados: 17 .docx, 17 .pdf y los .md · hallazgos: 0
+3. Documentos .docx sin .pdf: 0
+4. Carátula oficial en la página 1 de cada PDF (las bitácoras usan la plantilla del docente)
+   ✓ docs/informe/INFORME_FINAL_GrupoD.pdf: carátula completa en la página 1 (17 páginas)
+   ✓ unidad-1/semana-02_T2_alcance-del-proyecto/SISTEMA_DE_GESTION_ISP.pdf: carátula completa en la página 1 (16 páginas)
+   ✓ unidad-1/semana-03_T1_avance-1/Articulo_Avance1_GrupoD.pdf: carátula completa en la página 1 (4 páginas)
+   ✓ unidad-1/semana-04_T1_avance-2/Articulo_Avance2_GrupoD.pdf: carátula completa en la página 1 (4 páginas)
+   ✓ unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf: carátula completa en la página 1 (52 páginas)
+   ✓ unidad-1/semana-05_T1_avance-3-plan-de-pruebas/Plan_de_Pruebas_GrupoD.pdf: carátula completa en la página 1 (15 páginas)
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Articulo_Investigacion_GrupoD.pdf: carátula completa en la página 1 (7 páginas)
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf: carátula completa en la página 1 (60 páginas)
+   ✓ unidad-1/semana-06_T1_entrega-parcial/Plan_de_Pruebas_GrupoD_Final.pdf: carátula completa en la página 1 (19 páginas)
+   ✓ unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento/Plan_de_Mantenimiento_GrupoD_v1.pdf: carátula completa en la página 1 (5 páginas)
+   Hallazgos: 0
+   Imágenes: 02_portadas.png (página 1 de cada PDF) y 03_comparacion_con_el_modelo.png (modelo | documento | diferencias en rojo)
+5. Enlaces relativos revisados: 290 · rotos: 0
+   Referencias a los archivos internos borrados (permitidas solo en evidencias/, en la foto inicial y en BIT_03):
+   Hallazgos: 0
+
+TOTAL DE HALLAZGOS: 0

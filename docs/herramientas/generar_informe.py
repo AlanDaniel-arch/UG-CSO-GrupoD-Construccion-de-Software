@@ -1,13 +1,14 @@
 """
-generar_informe.py — Versión Word del informe final (docs/informe/INFORME_FINAL_GrupoD.md).
+generar_informe.py — Versión Word del informe de cumplimiento (docs/informe/INFORME_FINAL_GrupoD.md).
 
 Propósito: entregar el informe en .docx y .pdf además de Markdown, sin copiarlo a mano. Convierte el
 Markdown con un intérprete pequeño (títulos, párrafos, listas, tablas, bloques de código y citas) y
-le antepone la carátula institucional común.
+le antepone la carátula oficial del grupo (caratula.py).
 Uso: python docs/herramientas/generar_informe.py
 Proyecto: ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
 """
 import re
+from datetime import date
 
 from comun import RAIZ, Documento
 
@@ -35,10 +36,9 @@ def filas_tabla(lineas):
 
 def generar():
     lineas = ORIGEN.read_text(encoding="utf-8").splitlines()
-    d = Documento("Informe final U1")
-    d.caratula("Informe final del cierre de la Unidad 1",
-               "Lo que había, lo que se hizo, lo que se mejoró, lo que hay ahora y la matriz de cumplimiento",
-               "1.0", "04 de diciembre de 2026")
+    d = Documento("Informe de cumplimiento U1")
+    d.caratula("Informe de cumplimiento del cierre de la Unidad 1", "Unidad 1 · Cierre",
+               "1.1", date.today().strftime("%d/%m/%Y"))
     d.indice()
     i = 0
     while i < len(lineas):

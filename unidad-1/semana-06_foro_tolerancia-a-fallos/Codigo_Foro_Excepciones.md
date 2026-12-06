@@ -133,7 +133,3 @@ Evidencia: `evidencias/tolerancia-fallos/01_consola_login_y_excepciones.txt` y `
 - **Relación con la teoría.** Es tolerancia a fallos por detección y manejo de excepciones (Sommerville, 2011). Se combina con la prevención: la contraseña se guarda con hash PBKDF2 y sal, nunca en texto plano.
 
 **Referencia:** Sommerville, I. (2011). *Ingeniería del software* (9.ª ed.). Pearson Educación.
-
----
-
-> **Nota interna del grupo (no pegar en el foro).** Este archivo es material de apoyo. La publicación en el foro de la semana 6, con el título «GRUPO D: …», y los **comentarios a 2 compañeros** los hace una persona del grupo desde su propia cuenta del aula. Responsable: [COMPLETAR: integrante que publica — propuesto en el plan de verificación: Mina Guacho Andrea Rosario].

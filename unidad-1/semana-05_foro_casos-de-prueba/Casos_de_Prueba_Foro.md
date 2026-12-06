@@ -88,5 +88,3 @@ Los seis casos cubren el inicio de sesión con sus tres excepciones propias, el 
 - **Pruebas automatizadas:** xUnit para C# y node:test para el prototipo.
 
 Resultados al 03/12/2026: 98/98 pruebas de C# y 26/26 del prototipo aprobadas, más 27/27 casos funcionales.
-
-> **Nota interna del grupo (no pegar en el foro).** Este archivo es material de apoyo preparado en el repositorio. La publicación en el foro de la semana 5 y los **comentarios a 2 grupos distintos** los hace una persona del grupo desde su cuenta del aula. Responsable propuesto: Martínez Tomalá Marcos Williams (V2 §12.1). Si el docente publica una plantilla de plan de pruebas, primero se ajusta el formato.

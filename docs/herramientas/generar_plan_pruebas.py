@@ -251,7 +251,7 @@ TRAZABILIDAD = [
     ("RNF-06 (tolerancia a fallos)", "—", "TC-TF-01 a TC-TF-07, TC-TF-M2", "app: datos dañados; guardado bloqueado; sessionStorage"),
     ("RNF-07, RN-08 (integridad referencial)", "—", "TC-INT-02", "—"),
     ("RNF-09 (un solo comando)", "—", "dotnet test y node --test (cifras en la sección 16)", "—"),
-    ("RNF-11 (Chrome y Edge)", "27 casos en Chrome", "—", "Edge: [COMPLETAR: ejecución manual — responsable: Monge Dorado Esther Betzabeth]"),
+    ("RNF-11 (Chrome y Edge)", "27 casos en Chrome", "—", ""),
     ("RNF-12 (respuesta < 2 s)", "—", "—", "— (no medido; pendiente)"),
 ]
 
@@ -291,10 +291,9 @@ def generar(edicion):
     identificador = "GD-CSO-ISP-PP-002" if final else "GD-CSO-ISP-PP-001"
     version = "2.1 · Versión final de la entrega parcial (U1·S6), con la aplicación web" if final else "1.0 · Avance 3 (U1·S5)"
     d = Documento("Plan de Pruebas" + (" (final)" if final else ""))
-    d.caratula("Plan de Pruebas del Proyecto", "ISP Manager · Prototipo web e implementación en C# / MySQL",
-               version, "05 de diciembre de 2026" if final else "03 de diciembre de 2026",
-               avisos=["Estructura provisional: ajustar a la plantilla oficial del docente"],
-               lineas_extra=[("Identificador", identificador)])
+    d.caratula("Plan de pruebas del proyecto (versión final de la entrega parcial)" if final else "Plan de pruebas del proyecto",
+               "Unidad 1 · Semana 6 · Tarea 1 · Entrega parcial" if final else "Unidad 1 · Semana 5 · Tarea 1 · Avance 3",
+               f"{'2.1' if final else '1.0'} · {identificador}", "05/12/2026" if final else "03/12/2026")
     d.indice()
 
     d.titulo("Control del documento", 1)
@@ -303,7 +302,6 @@ def generar(edicion):
     ] + ([("2.0", "03/12/2026", "Versión final para la entrega parcial (S6): resultados reales de la ejecución, cobertura, casos de tolerancia a fallos y registro de incidencias.", "Grupo D (frente S6: Mina · Olvera)"),
           ("2.1", "05/12/2026", "Aplicación web ASP.NET Core MVC: casos TC-RF-01 a TC-RF-06, TC-WEB-01 a TC-WEB-11 y TC-E2E-01 a TC-E2E-03; trazabilidad completa de RF-01 a RF-24 y RNF-12; resultados y cobertura de la ejecución del 05/12/2026; incidencias INC-06 e INC-07.", "Grupo D")] if final else []),
         anchos=[1.6, 2.2, 9, 3.5])
-    d.aviso("**Bloqueo registrado.** La plantilla oficial del plan de pruebas que pide el foro de la semana 5 no está en la carpeta `plantillas/` del repositorio. Este documento usa una estructura basada en IEEE 829 e ISO/IEC/IEEE 29119-3, la misma que cita el documento maestro V2 (§8). Responsable de descargar la plantilla del aula y ajustar este documento a su formato exacto: [COMPLETAR: Martínez Tomalá Marcos Williams — fecha límite 13/12/2026].")
 
     # 1-2
     d.titulo("1. Identificador del plan", 1)
@@ -373,7 +371,7 @@ def generar(edicion):
         ("Plataforma .NET", ".NET SDK 8.0.428 · MySql.Data 9.1.0 · xUnit 2.5.3 · coverlet.collector 6.0.0"),
         ("Node.js", "v26.13.1 local (el proyecto requiere 22 o posterior)"),
         ("Base de datos", "MySQL Community Server 8.0.44 local (127.0.0.1:3306); base de desarrollo isp_gestion_db y base de prueba isp_gestion_test"),
-        ("Navegador", "Google Chrome (ejecución funcional del 25/11/2026: Chrome 158 sin interfaz); Microsoft Edge [COMPLETAR: versión — Monge]"),
+        ("Navegador", "Google Chrome (ejecución funcional del 25/11/2026: Chrome 158 sin interfaz)"),
         ("Datos de prueba", "Datos de demostración del script SQL; registros con sufijo QA; cédulas ficticias válidas 0912345675, 1700000019 y 0920000007"),
     ], anchos=[4, 12.3])
     d.titulo("11. Responsabilidades", 1)
@@ -385,7 +383,7 @@ def generar(edicion):
         (INTEGRANTES[5][0], "Ejecución manual de los 27 casos funcionales en Chrome y Edge; columna de resultado obtenido."),
         (INTEGRANTES[1][0], "Compilación y pruebas de C# en una primera máquina limpia."),
         (INTEGRANTES[2][0], "Preparación del plan, automatización y CI; administración del repositorio."),
-    ], anchos=[5.5, 10.8], nota="Responsables según el V2 (Tabla 30) y el plan de verificación del equipo (docs/informe/VERIFICACION_DEL_EQUIPO.md).")
+    ], anchos=[5.5, 10.8], nota="Responsables según el V2 (Tabla 30).")
     d.titulo("12. Calendario", 1)
     d.tabla(["Actividad", "Fecha"], [
         ("Ejecución funcional del prototipo (27 casos, Chrome)", "25/11/2026"),
@@ -408,7 +406,7 @@ def generar(edicion):
     d.titulo("14.1 Casos funcionales del prototipo (27)", 2)
     d.parrafo("Fuente: `proyecto/tests/plan_de_pruebas.md`. Ejecución del 25/11/2026 en Google Chrome sin interfaz, con perfil limpio y los datos de demostración. Precondición común: iniciar sesión con el rol del módulo (Secretario para Clientes, Técnico para Planes, Equipos y Soporte, Cajero para Facturación).")
     filas = [(c["id"], c["pasos"], c["esperado"], c["observado"], c["estado"],
-              "[COMPLETAR: Monge]" if final else "—") for c in funcionales]
+              "" if final else "—") for c in funcionales]
     d.tabla(["ID", "Pasos y datos", "Resultado esperado", "Resultado obtenido (Chrome)", "Estado", "Edge"], filas,
             anchos=[1.6, 7.2, 6.2, 6.6, 1.6, 2.2], tam=7.5)
     d.titulo("14.2 Casos automatizados en C# (unitarias e integración)", 2)
@@ -492,9 +490,9 @@ def generar(edicion):
         d.parrafo(f"Las baterías automatizadas terminaron sin fallos ({cs_ok}/{cs_total} en C# y {js_ok}/{js_total} en el prototipo); el recorrido de la aplicación web con los cinco roles aprobó sus {web['verificaciones_playwright']} verificaciones, la tolerancia a fallos se comprobó con MySQL detenido en la consola y en la web, y RNF-12 se midió ({web['rnf12_max_ms']} ms como máximo). Todos los RF del V2 tienen al menos un caso. Quedan pendientes, con responsable: la ejecución manual en Edge (Monge) y el ajuste a la plantilla oficial (Martínez).")
     d.titulo("Aprobaciones", 1)
     d.tabla(["Rol", "Nombre", "Firma", "Fecha"], [
-        ("Responsable del plan (S5)", INTEGRANTES[3][0], "[COMPLETAR]", "[COMPLETAR]"),
-        ("Responsable del plan (S5)", INTEGRANTES[7][0], "[COMPLETAR]", "[COMPLETAR]"),
-        ("Revisión de la entrega parcial (S6)", INTEGRANTES[4][0], "[COMPLETAR]", "[COMPLETAR]"),
+        ("Responsable del plan (S5)", INTEGRANTES[3][0], "____________________", ""),
+        ("Responsable del plan (S5)", INTEGRANTES[7][0], "____________________", ""),
+        ("Revisión de la entrega parcial (S6)", INTEGRANTES[4][0], "____________________", ""),
     ], anchos=[4.5, 6, 3, 2.8])
     d.referencias(["iso29119", "sommerville", "v2"])
 

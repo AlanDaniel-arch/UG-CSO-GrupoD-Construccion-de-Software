@@ -6,7 +6,8 @@ labels: verificacion
 ---
 
 ## Qué verificar
-<!-- Checklist concreto (ver docs/informe/VERIFICACION_DEL_EQUIPO.md). -->
+<!-- Checklist concreto. Para compilar y ejecutar, sigue la sección «Cómo abrir y ejecutar el proyecto» del README:
+     https://github.com/AlanDaniel-arch/UG-CSO-GrupoD-Construccion-de-Software#cómo-abrir-y-ejecutar-el-proyecto -->
 - [ ]
 - [ ]
 

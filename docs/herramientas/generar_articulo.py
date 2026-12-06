@@ -1,12 +1,12 @@
 """
-generar_articulo.py — Artículo de investigación de la entrega parcial (BORRADOR para revisión del grupo).
+generar_articulo.py — Artículo de investigación de la entrega parcial (versión preliminar, en revisión del grupo).
 
 Propósito: entregable de la U1·S6 («artículo de investigación»), construido sobre los avances 1 y 2 del
 artículo. Los resultados se leen de evidencias/ (no se escriben a mano) y las referencias son solo obras
 verificables: los libros que ya citaban los avances y dos artículos cuyo DOI se comprobó en Crossref
 (10.1109/TDSC.2004.2 y 10.1109/PROC.1980.11805) el 03/12/2026. Actualizado el 05/12/2026 con la aplicación
 web ASP.NET Core MVC y sus resultados (evidencias/web/).
-Es un BORRADOR: el grupo debe revisarlo, completarlo y hacerlo suyo antes de entregarlo.
+Versión preliminar: el grupo la revisa y la hace suya antes de la versión final.
 
 Uso: python docs/herramientas/generar_articulo.py
 Proyecto: ISP Manager · Grupo D · Construcción de Software · Universidad de Guayaquil
@@ -20,6 +20,8 @@ from docx.shared import Pt
 from comun import RAIZ, Documento, INTEGRANTES, AZUL, resultados_web
 
 EVID = RAIZ / "evidencias"
+TITULO = ("Construcción de un sistema de gestión de clientes, planes y facturación para un proveedor de servicios de Internet: "
+          "arquitectura en capas, refactorización, pruebas automatizadas y tolerancia a fallos")
 DESTINO = RAIZ / "unidad-1" / "semana-06_T1_entrega-parcial" / "Articulo_Investigacion_GrupoD.docx"
 
 REFS = [
@@ -48,10 +50,8 @@ def encabezado(d):
                                 ("CARRERA DE SOFTWARE", 10, True)):
         p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         r = p.add_run(texto); r.bold = negrita; r.font.size = Pt(tam); r.font.color.rgb = AZUL
-    d.aviso("BORRADOR PARA REVISIÓN DEL GRUPO — no entregar sin la revisión y aprobación de los autores (ver issue de verificación de Tenegusñay Tiban Belinda Elizabeth).")
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("Construcción de un sistema de gestión de clientes, planes y facturación para un proveedor de servicios de Internet: "
-                  "arquitectura en capas, refactorización, pruebas automatizadas y tolerancia a fallos")
+    r = p.add_run(TITULO)
     r.bold = True; r.font.size = Pt(15); r.font.color.rgb = AZUL
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = p.add_run("; ".join(n for n, _, _ in INTEGRANTES)); r.font.size = Pt(9.5)
@@ -63,7 +63,8 @@ def encabezado(d):
 
 def generar():
     n = datos()
-    d = Documento("Artículo de investigación (borrador)")
+    d = Documento("Artículo de investigación")
+    d.caratula(TITULO, "Unidad 1 · Semana 6 · Tarea 1 · Entrega parcial", "Preliminar, en revisión del grupo", "05/12/2026")
     encabezado(d)
 
     d.titulo("Resumen", 2)
@@ -80,7 +81,6 @@ def generar():
     d.titulo("2. Trabajos relacionados y marco teórico", 2)
     d.parrafo("Martin (2008) sostiene que el código se lee muchas más veces de las que se escribe, por lo que la legibilidad determina su costo de mantenimiento; de ahí las convenciones de nombres, funciones pequeñas y ausencia de errores silenciados que adoptó el proyecto. Fowler (2018) define la refactorización como un cambio en la estructura interna que no altera el comportamiento observable, y ofrece un catálogo de olores (*code smells*) con la técnica que corresponde a cada uno; ese catálogo guió la revisión del código.")
     d.parrafo("Avizienis et al. (2004) proponen una taxonomía de la confiabilidad que distingue la prevención, la tolerancia, la eliminación y la predicción de fallos, y separan el fallo (causa), el error (estado incorrecto) y la falla (desvío del servicio observable). Sommerville (2016) aplica esas ideas a la ingeniería de sistemas confiables mediante la detección de errores, la recuperación hacia atrás y hacia adelante y la redundancia. Pressman y Maxim (2021) sitúan las pruebas en niveles (unidad, integración, sistema) y recomiendan estrategias incrementales. Por último, Lehman (1980) formuló las leyes de evolución del software: un sistema en uso debe cambiar continuamente y su complejidad crece salvo que se trabaje para reducirla, lo que justifica la refactorización y la política de mantenimiento prevista para la Unidad 2.")
-    d.aviso("[COMPLETAR: si el grupo agrega estudios previos sobre sistemas de gestión para ISP o sobre sistemas similares, deben ser artículos con DOI verificable — responsable: Tenegusñay Tiban Belinda Elizabeth.]")
 
     d.titulo("3. Metodología", 2)
     d.parrafo("El trabajo siguió un proceso incremental en seis entregas semanales (alcance, avances 1 a 3 y entrega parcial), con un documento maestro como fuente única de requerimientos (24 RF, 12 RNF y 9 reglas de negocio). Diez integrantes trabajaron en un repositorio común con ramas por tarea, *Pull Requests* revisados por otro integrante y un registro de cambios (CC-NN) para todo cambio de alcance o de diseño. La Tabla 1 resume las herramientas.")
@@ -134,7 +134,6 @@ def generar():
              "El siguiente paso es el plan de mantenimiento de la Unidad 2, guiado por las leyes de evolución de Lehman (1980)."])
 
     d.referencias(REFS, titulo="Referencias")
-    d.aviso("Nota del borrador: las referencias son las de los avances 1 y 2 (corregidas al formato APA 7) y dos artículos con DOI verificado en Crossref el 03/12/2026. Antes de entregar, el grupo debe confirmar cada referencia y que todas las citas del texto aparezcan en la lista y viceversa.")
     return d.guardar(DESTINO)
 
 

@@ -25,7 +25,6 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 AZUL = RGBColor(0x1E, 0x3A, 0x5F)
 GRIS = RGBColor(0x55, 0x55, 0x55)
-ROJO = RGBColor(0xB0, 0x1E, 0x1E)
 
 UNIVERSIDAD = "UNIVERSIDAD DE GUAYAQUIL"
 FACULTAD = "FACULTAD DE CIENCIAS MATEMÁTICAS Y FÍSICAS"
@@ -130,7 +129,7 @@ class Documento:
         for lado in ("left_margin", "right_margin"):
             setattr(seccion, lado, Cm(2.5))
         seccion.top_margin = seccion.bottom_margin = Cm(2.2)
-        self._pie()
+        self._caratula = None
 
     @classmethod
     def abrir(cls, ruta, titulo_corto):
@@ -138,63 +137,17 @@ class Documento:
         obj = cls.__new__(cls)
         obj.doc = Document(str(ruta))
         obj.titulo_corto = titulo_corto
+        obj._caratula = None
         return obj
 
     # ------------------------------------------------------------------ estructura
-    def _pie(self):
-        seccion = self.doc.sections[0]
-        seccion.different_first_page_header_footer = True
-        p = seccion.footer.paragraphs[0]
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run(f"{self.titulo_corto} · Grupo D · Construcción de Software · Página ")
-        r.font.size = Pt(8); r.font.color.rgb = GRIS
-        _campo(p, "PAGE")
-        r2 = p.add_run(" de "); r2.font.size = Pt(8); r2.font.color.rgb = GRIS
-        _campo(p, "NUMPAGES")
-
-    def caratula(self, titulo, subtitulo, version, fecha, avisos=(), lineas_extra=()):
-        """Carátula institucional: universidad, facultad, carrera, asignatura, paralelo, docente,
-        Grupo D, integrantes y fecha (requisito de todos los documentos)."""
-        d = self.doc
-        for texto, tam, negrita in ((UNIVERSIDAD, 16, True), (FACULTAD, 12, True), (CARRERA, 12, True)):
-            p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = p.add_run(texto); r.bold = negrita; r.font.size = Pt(tam); r.font.color.rgb = AZUL
-        d.add_paragraph()
-        p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run(titulo.upper()); r.bold = True; r.font.size = Pt(18); r.font.color.rgb = AZUL
-        if subtitulo:
-            p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = p.add_run(subtitulo); r.italic = True; r.font.size = Pt(12)
-        for aviso in avisos:
-            p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = p.add_run(aviso); r.bold = True; r.font.size = Pt(11); r.font.color.rgb = ROJO
-        d.add_paragraph()
-        p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run("GRUPO D"); r.bold = True; r.font.size = Pt(14)
-        datos = [("Proyecto", PROYECTO), ("Asignatura", ASIGNATURA), ("Paralelo", PARALELO),
-                 ("Período", PERIODO), ("Docente", DOCENTE), ("Versión", version), ("Fecha", fecha)]
-        datos.extend(lineas_extra)
-        t = d.add_table(rows=0, cols=2); t.alignment = WD_TABLE_ALIGNMENT.CENTER
-        for clave, valor in datos:
-            fila = t.add_row().cells
-            fila[0].text = clave.upper(); fila[1].text = valor
-            fila[0].paragraphs[0].runs[0].bold = True
-            for c in fila:
-                for par in c.paragraphs:
-                    for run in par.runs:
-                        run.font.size = Pt(9.5)
-            fila[0].width, fila[1].width = Cm(3.5), Cm(11.5)
-        d.add_paragraph()
-        p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run("INTEGRANTES"); r.bold = True; r.font.size = Pt(10)
-        for i, (nombre, _, _) in enumerate(INTEGRANTES, 1):
-            p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.space_after = Pt(0)
-            r = p.add_run(f"{i:02d}  {nombre}"); r.font.size = Pt(9.5)
-        d.add_paragraph()
-        p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run("Guayaquil – Ecuador · 2026"); r.font.size = Pt(10)
-        self.salto_pagina()
+    def caratula(self, titulo, actividad, version, fecha, anio="2026"):
+        """
+        Carátula oficial del Grupo D (anexo de formato, §1): se monta al guardar, a partir de
+        docs/herramientas/caratula_modelo.docx, con el título, la actividad, la versión, la fecha y el año.
+        El encabezado y el pie del cuerpo también salen del modelo.
+        """
+        self._caratula = dict(titulo=titulo, actividad=actividad, version=version, fecha=fecha, anio=anio)
 
     def indice(self):
         """Tabla de contenido (Word la actualiza al exportar con docx_a_pdf.ps1)."""
@@ -247,9 +200,12 @@ class Documento:
         return self._texto_con_marcado(p, texto, tam, color)
 
     def aviso(self, texto):
-        """Párrafo destacado en rojo (borradores, bloqueos y datos por completar)."""
+        """Nota destacada (citas del Markdown): cursiva, con el color automático del documento."""
         p = self.doc.add_paragraph()
-        return self._texto_con_marcado(p, texto, color=ROJO)
+        resultado = self._texto_con_marcado(p, texto)
+        for r in p.runs:
+            r.italic = True
+        return resultado
 
     def lista(self, elementos, numerada=False):
         estilo = self._estilo("List Number" if numerada else "List Bullet")
@@ -341,9 +297,13 @@ class Documento:
     def guardar(self, ruta):
         ruta = Path(ruta)
         ruta.parent.mkdir(parents=True, exist_ok=True)
-        self.doc.core_properties.author = "Grupo D — Construcción de Software (UG)"
-        self.doc.core_properties.title = self.titulo_corto
-        self.doc.save(str(ruta))
+        doc = self.doc
+        if self._caratula:
+            from caratula import aplicar
+            doc = aplicar(doc, **self._caratula)
+        doc.core_properties.author = "Grupo D — Construcción de Software (UG)"
+        doc.core_properties.title = self.titulo_corto
+        doc.save(str(ruta))
         print("Generado:", ruta.relative_to(RAIZ))
         return ruta
 
