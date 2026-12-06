@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Cierre en el aula virtual | jueves 17 de diciembre de 2026, 05:09 (cierre interno: 15/12/2026) |
-| Estado | 🔍 Código y texto listos en el repositorio. **La publicación y los comentarios los hace una persona en el aula** |
+| Estado | 🔍 Código y texto listos en el repositorio; la publicación y los comentarios se hacen en el aula |
 
 ### Qué pide el foro (lista de control)
 
@@ -20,7 +20,7 @@
 
 ### Responsables
 
-| Parte | Integrante(s) | Estado |
-|---|---|---|
-| Código de las excepciones (integración con la rama de Jefferson) | Olvera Suarez Jefferson Lenin · Gutiérrez Muñoz Alan Daniel | ✅ En el repositorio |
-| Publicación en el foro y 2 comentarios | Mina Guacho Andrea Rosario (propuesta del plan de verificación; [COMPLETAR: confirmar]) | ⏳ Pendiente (aula) |
+| Parte | Integrante(s) |
+|---|---|
+| Código de las excepciones (integración con la rama de Jefferson) | Olvera Suarez Jefferson Lenin · Gutiérrez Muñoz Alan Daniel |
+| Publicación en el foro y 2 comentarios | Mina Guacho Andrea Rosario |

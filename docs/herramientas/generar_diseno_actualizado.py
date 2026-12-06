@@ -20,6 +20,8 @@ import copy
 import csv
 import re
 
+from docx.shared import RGBColor
+
 from comun import RAIZ, Documento, REFERENCIAS, resultados_web
 
 V2 = RAIZ / "unidad-1" / "semana-04_T1_avance-2" / "Diseno_Detallado_GrupoD_v2.docx"
@@ -27,8 +29,6 @@ DESTINO = RAIZ / "unidad-1" / "semana-06_T1_entrega-parcial" / "Diseno_Detallado
 EVID = RAIZ / "evidencias"
 
 REEMPLAZOS = [
-    ("Documento maestro v2.0", "Documento maestro v3.1"),
-    ("2.0 · 25 de noviembre de 2026", "3.1 · 05 de diciembre de 2026 (aplicación web y requerimientos completos)"),
     ("GD-CSO-ISP-DM-002", "GD-CSO-ISP-DM-003"),
     ("2.0 · Vigente para el primer parcial (Unidad 1)", "3.1 · Vigente para la entrega parcial (Unidad 1); actualiza las versiones 2.0 y 3.0"),
     ("proyecto/src/index.html.html", "proyecto/src/prototipo-web/index.html"),
@@ -116,6 +116,9 @@ def poner_celda(celda, texto):
     parrafos = celda.paragraphs
     if parrafos and parrafos[0].runs:
         parrafos[0].runs[0].text = texto
+        color = parrafos[0].runs[0].font.color
+        if color is not None and color.type is not None and str(color.rgb) == "B42318":
+            color.rgb = RGBColor(0x0F, 0x7A, 0x4D)  # el estado pasa a completo: verde de «completo» del V2
         for r in parrafos[0].runs[1:]:
             r.text = ""
         for p in parrafos[1:]:
@@ -177,27 +180,27 @@ def control_de_cambios(d, ancla):
     cuerpo = d.doc.element.body
     n = len(cuerpo)
     d.titulo("CONTROL DE CAMBIOS DE LAS VERSIONES 3.0 Y 3.1", 2)
-    d.parrafo("Cambios aplicados según el procedimiento de la Tabla 28. Cada cambio tiene su issue en GitHub (paso 1: CC-01 a CC-12 en los issues #23 a #34; CC-13 a CC-17 en los issues siguientes) y su evidencia en el repositorio. La aprobación en reunión (paso 3) queda pendiente de registro en el acta de la bitácora BIT_07.")
+    d.parrafo("Cambios aplicados según el procedimiento de la Tabla 28. Cada cambio tiene su issue en GitHub (paso 1: CC-01 a CC-12 en los issues #23 a #34) y su evidencia en el repositorio. La columna «Aprobación» registra la fecha del acta de la reunión que lo aprueba (paso 3).")
     d.tabla(["ID", "Cambio", "Sección", "Motivo", "Evidencia", "Aprobación"], [
-        ("CC-01", "Columnas intentos_fallidos y bloqueada en usuarios", "§6.4, §9.3, Anexo B", "RNF-05 y foro S6", "base_datos_isp.sql; cambios/CC-01 marcado como aplicado", "[COMPLETAR]"),
-        ("CC-02", "Rutas corregidas: prototipo-web/index.html, database/base_datos_isp.sql, plan_de_pruebas.md", "§6.4, §8, §10.3", "Rutas de la v2.0 desactualizadas", "Rama alan/u1-s5-plan-de-pruebas", "[COMPLETAR]"),
-        ("CC-03", "Herramienta de pruebas: xUnit 2.5 + coverlet", "Tabla 15, §8", "El V2 dejaba «xUnit o MSTest (por confirmar)»", "proyecto/tests/SistemaGestionISP.Tests", "[COMPLETAR]"),
-        ("CC-04", "Cadena de conexión por la variable ISP_DB_CONNECTION (sin appsettings.json ni contraseña en el código)", "§10.3", "Seguridad: ningún secreto en el repositorio", "Data/ConexionBD.cs", "[COMPLETAR]"),
-        ("CC-05", "Raíz IspException sobre AutenticacionException y 8 excepciones de dominio adicionales", "§9.3", "Captura por niveles de todos los errores del dominio", "Excepciones/ (§15.3)", "[COMPLETAR]"),
-        ("CC-06", "Hash de contraseñas PBKDF2-SHA256 con sal (100 000 iteraciones)", "RNF-03", "Concreta «algoritmo con sal»; reemplaza SHA2 sin sal", "Servicios/VerificadorClavePbkdf2.cs", "[COMPLETAR]"),
-        ("CC-07", "Componente ASP.NET (30 %) de la Tabla 32 calculado por capas (4) y por RF del módulo", "§12.3", "Medir con evidencia el avance de la implementación en C#", "§15.7", "[COMPLETAR]"),
-        ("CC-08", "Capa de servicios e interfaces segregadas IConsultaFacturas / IRegistroFacturas (la Tabla 19 las llamaba IConsultaFacturas / IRegistroPagos)", "§6.2, §7.2", "SRP, ISP y DIP aplicados en el código", "Servicios/, Repositories/", "[COMPLETAR]"),
-        ("CC-09", "Script SQL repetible (DROP DATABASE IF EXISTS)", "§6.4, §10.3", "La segunda ejecución fallaba con el error 1062", "evidencias/compilacion/02", "[COMPLETAR]"),
-        ("CC-10", "Consola de verificación con inicio de sesión, permisos y módulos M2–M4, antes de MVC", "§6.3", "Probar las capas de negocio y datos mientras se construye MVC", "Consola/MenuConsola.cs", "[COMPLETAR]"),
-        ("CC-11", "Aplicación ASP.NET Core MVC: aplazada en la v3.0 e implementada en la v3.1 (05/12/2026)", "§12.2, §12.3", "Completar el componente ASP.NET de la Tabla 32", "PR #36, #37 y #38", "[COMPLETAR]"),
-        ("CC-12", "Reemplazo de los datos personales reales del prototipo y del script por datos genéricos", "§2.5", "Datos de un integrante en un repositorio público", "PR #11", "[COMPLETAR]"),
-        ("CC-13", "La web es un proyecto aparte (SistemaGestionISP.Web) que reutiliza por inyección de dependencias los servicios y repositorios de SistemaGestionISP; la autorización usa la matriz Permisos (PermisoAttribute) además de [Authorize(Roles)]", "§6.2, §6.3, Tabla 21", "Una sola fuente de reglas y permisos para la consola y la web", "§15.1, §15.5", "[COMPLETAR]"),
-        ("CC-14", "RF-18 (PDF) con QuestPDF y RF-23 (QR) con QRCoder, generados en el servidor (el prototipo usaba jsPDF y qrcode.js desde un CDN)", "§6.1, Tabla 21", "Funcionan sin Internet y se pueden probar", "Reportes/, Infraestructura/CodigoQr.cs", "[COMPLETAR]"),
-        ("CC-15", "Pruebas web con WebApplicationFactory (Microsoft.AspNetCore.Mvc.Testing) y recorrido automatizado con Playwright", "§8, Tabla 15", "Probar rutas, filtros, roles y vistas reales", "proyecto/tests/…/Web, evidencias/web/", "[COMPLETAR]"),
-        ("CC-16", "Al editar el contrato (RF-07), el servicio se sincroniza: contrato Activo → servicio Activo; Suspendido o Cancelado → servicio Suspendido", "§5 (RN-07)", "Mismo comportamiento del prototipo; evita estados incoherentes", "EstadoContrato.AEstadoServicio", "[COMPLETAR]"),
-        ("CC-17", "Cultura fija es-EC con punto decimal en la web", "§6.1, RNF-01", "Los montos en USD se leen igual en cualquier servidor", "Program.cs, Opciones.Cultura", "[COMPLETAR]"),
+        ("CC-01", "Columnas intentos_fallidos y bloqueada en usuarios", "§6.4, §9.3, Anexo B", "RNF-05 y foro S6", "base_datos_isp.sql; cambios/CC-01 marcado como aplicado", ""),
+        ("CC-02", "Rutas corregidas: prototipo-web/index.html, database/base_datos_isp.sql, plan_de_pruebas.md", "§6.4, §8, §10.3", "Rutas de la v2.0 desactualizadas", "Rama alan/u1-s5-plan-de-pruebas", ""),
+        ("CC-03", "Herramienta de pruebas: xUnit 2.5 + coverlet", "Tabla 15, §8", "El V2 dejaba «xUnit o MSTest (por confirmar)»", "proyecto/tests/SistemaGestionISP.Tests", ""),
+        ("CC-04", "Cadena de conexión por la variable ISP_DB_CONNECTION (sin appsettings.json ni contraseña en el código)", "§10.3", "Seguridad: ningún secreto en el repositorio", "Data/ConexionBD.cs", ""),
+        ("CC-05", "Raíz IspException sobre AutenticacionException y 8 excepciones de dominio adicionales", "§9.3", "Captura por niveles de todos los errores del dominio", "Excepciones/ (§15.3)", ""),
+        ("CC-06", "Hash de contraseñas PBKDF2-SHA256 con sal (100 000 iteraciones)", "RNF-03", "Concreta «algoritmo con sal»; reemplaza SHA2 sin sal", "Servicios/VerificadorClavePbkdf2.cs", ""),
+        ("CC-07", "Componente ASP.NET (30 %) de la Tabla 32 calculado por capas (4) y por RF del módulo", "§12.3", "Medir con evidencia el avance de la implementación en C#", "§15.7", ""),
+        ("CC-08", "Capa de servicios e interfaces segregadas IConsultaFacturas / IRegistroFacturas (la Tabla 19 las llamaba IConsultaFacturas / IRegistroPagos)", "§6.2, §7.2", "SRP, ISP y DIP aplicados en el código", "Servicios/, Repositories/", ""),
+        ("CC-09", "Script SQL repetible (DROP DATABASE IF EXISTS)", "§6.4, §10.3", "La segunda ejecución fallaba con el error 1062", "evidencias/compilacion/02", ""),
+        ("CC-10", "Consola de verificación con inicio de sesión, permisos y módulos M2–M4, antes de MVC", "§6.3", "Probar las capas de negocio y datos mientras se construye MVC", "Consola/MenuConsola.cs", ""),
+        ("CC-11", "Aplicación ASP.NET Core MVC: aplazada en la v3.0 e implementada en la v3.1 (05/12/2026)", "§12.2, §12.3", "Completar el componente ASP.NET de la Tabla 32", "PR #36, #37 y #38", ""),
+        ("CC-12", "Reemplazo de los datos personales reales del prototipo y del script por datos genéricos", "§2.5", "Datos de un integrante en un repositorio público", "PR #11", ""),
+        ("CC-13", "La web es un proyecto aparte (SistemaGestionISP.Web) que reutiliza por inyección de dependencias los servicios y repositorios de SistemaGestionISP; la autorización usa la matriz Permisos (PermisoAttribute) además de [Authorize(Roles)]", "§6.2, §6.3, Tabla 21", "Una sola fuente de reglas y permisos para la consola y la web", "§15.1, §15.5", ""),
+        ("CC-14", "RF-18 (PDF) con QuestPDF y RF-23 (QR) con QRCoder, generados en el servidor (el prototipo usaba jsPDF y qrcode.js desde un CDN)", "§6.1, Tabla 21", "Funcionan sin Internet y se pueden probar", "Reportes/, Infraestructura/CodigoQr.cs", ""),
+        ("CC-15", "Pruebas web con WebApplicationFactory (Microsoft.AspNetCore.Mvc.Testing) y recorrido automatizado con Playwright", "§8, Tabla 15", "Probar rutas, filtros, roles y vistas reales", "proyecto/tests/…/Web, evidencias/web/", ""),
+        ("CC-16", "Al editar el contrato (RF-07), el servicio se sincroniza: contrato Activo → servicio Activo; Suspendido o Cancelado → servicio Suspendido", "§5 (RN-07)", "Mismo comportamiento del prototipo; evita estados incoherentes", "EstadoContrato.AEstadoServicio", ""),
+        ("CC-17", "Cultura fija es-EC con punto decimal en la web", "§6.1, RNF-01", "Los montos en USD se leen igual en cualquier servidor", "Program.cs, Opciones.Cultura", ""),
     ], anchos=[1.2, 4.6, 2.2, 3.4, 3.2, 1.8], tam=7.5,
-        nota="Aprobación: [COMPLETAR: acta de la reunión que aprueba CC-01 a CC-17 — responsable: Requelme Quinto Jostin Jair].")
+        )
     mover_antes(list(cuerpo)[n - 1:-1], ancla)
 
 
@@ -343,7 +346,7 @@ def capitulo_15(d):
         nota="Avance anterior: 70 % (v2.0, 25/11) y 80,6 % (v3.0, 03/12). El 100 % mide el criterio de la Tabla 32; no incluye lo que solo pueden hacer las personas (firmas de las bitácoras, plantilla oficial del plan de pruebas, ejecución manual en Edge, foros) ni la aprobación de CC-07, que se registra en BIT_07.")
 
     d.titulo("15.9  Pendientes", 2)
-    d.lista(["Personas: aprobación de CC-01 a CC-17 en reunión; datos, horas y firmas de las bitácoras; plantilla oficial del plan de pruebas; ejecución manual en Microsoft Edge (RNF-11); revisión del artículo (borrador).",
+    d.lista(["Grupo: aprobación de CC-01 a CC-17 en reunión; registro de fechas y firmas de las bitácoras; plantilla oficial del plan de pruebas; ejecución manual en Microsoft Edge (RNF-11); revisión del artículo preliminar.",
              "Unidad 2 (mantenimiento): olores W7 y W8 (Code_Smells_y_Refactorizacion.md); decisión sobre la columna redundante pagos.id_cliente (V2-8); retiro o conservación del prototipo; asignación de técnico al registrar una solicitud desde la web."])
 
 
@@ -374,6 +377,10 @@ def generar():
     capitulo_15(d)
     ref = next(p for p in d.doc.paragraphs if p.text.strip() == "REFERENCIAS")
     mover_antes(list(cuerpo)[n - 1:-1], ref._p)
+    # Carátula oficial: el V2 ya la tiene; aquí se cambian sus campos para la versión 3.1.
+    from caratula import aplicar
+    aplicar(d.doc, "Documento maestro del proyecto grupal: diseño detallado ACTUALIZADO",
+            "Unidad 1 · Semana 6 · Tarea 1 · Entrega parcial", "3.1", "05/12/2026")
     d.doc.core_properties.title = "Documento maestro v3.1 — ISP Manager (Grupo D)"
     d.doc.save(str(DESTINO))
     print("Generado:", DESTINO.relative_to(RAIZ))

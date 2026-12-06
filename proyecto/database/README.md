@@ -18,7 +18,7 @@ Debe quedar el esquema `isp_gestion_db` con 10 tablas: `usuarios`, `clientes`, `
 
 ## Historia (por qué hay un solo script)
 
-Hasta el 25/11/2026 existían dos esquemas: `isp_gestion` (5 tablas, de la primera versión en consola) e `isp_gestion_db` (10 tablas, del prototipo). El documento maestro V2 adoptó el segundo, por lo que el primero se retiró y el código C# se adaptó. Detalle en [`NOTAS_PARA_EL_EQUIPO.md`](../../NOTAS_PARA_EL_EQUIPO.md).
+Hasta el 25/11/2026 existían dos esquemas: `isp_gestion` (5 tablas, de la primera versión en consola) e `isp_gestion_db` (10 tablas, del prototipo). El documento maestro V2 adoptó el segundo, por lo que el primero se retiró y el código C# se adaptó.
 
 ## Usuarios de demostración
 

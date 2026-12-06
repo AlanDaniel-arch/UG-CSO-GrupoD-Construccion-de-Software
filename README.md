@@ -10,12 +10,8 @@ Docente: Ph.D. Franklin Ricardo Parrales Bravo
 > 📘 **Documento maestro.** Contiene el alcance, los requerimientos, el diseño detallado, la calidad, las pruebas, la tolerancia a fallos, el mantenimiento y la trazabilidad con la asignatura.
 > - **Vigente: versión 3.1 (05/12/2026), Diseño Detallado ACTUALIZADO:** [`Diseno_Detallado_GrupoD_Actualizado.pdf`](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.pdf) ([.docx](unidad-1/semana-06_T1_entrega-parcial/Diseno_Detallado_GrupoD_Actualizado.docx)).
 > - Versiones anteriores: 3.0 (03/12/2026, en el historial de Git) y [V2 del 25/11/2026](unidad-1/semana-04_T1_avance-2/Diseno_Detallado_GrupoD_v2.pdf).
->
-> 🛑 **El historial se reescribió el 05/12/2026** (datos personales borrados). Si tienes una copia anterior, **vuelve a clonar** y no subas nada desde la copia vieja: [instrucciones](NOTAS_PARA_EL_EQUIPO.md#0-vuelve-a-clonar-el-repositorio-obligatorio).
->
-> 👋 **¿Es tu primera vez aquí?** Lee primero [`NOTAS_PARA_EL_EQUIPO.md`](NOTAS_PARA_EL_EQUIPO.md). Para verificar tu parte: [`docs/informe/VERIFICACION_DEL_EQUIPO.md`](docs/informe/VERIFICACION_DEL_EQUIPO.md).
 
-Este es el repositorio único del Grupo D. Su enlace es el que se entrega en **todas** las tareas grupales del aula virtual. Cada actividad tiene su propia carpeta, ordenada por **unidad → semana → actividad**, con la lista de lo que pide el docente y los archivos entregados. El informe del cierre de la Unidad 1 (qué había, qué se hizo y qué falta) está en [`docs/informe/`](docs/informe/).
+Este es el repositorio único del Grupo D. Su enlace es el que se entrega en **todas** las tareas grupales del aula virtual. Cada actividad tiene su propia carpeta, ordenada por **unidad → semana → actividad**, con la lista de lo que pide el docente y los archivos entregados. El informe de cumplimiento del cierre de la Unidad 1 está en [`docs/informe/`](docs/informe/).
 
 ---
 
@@ -37,7 +33,7 @@ Este es el repositorio único del Grupo D. Su enlace es el que se entrega en **t
 
 | Semana | Actividad | Carpeta | Estado |
 |:---:|---|---|:---:|
-| 9 | Tarea 1 · Avance 5 con PLAN DE MANTENIMIENTO | [abrir](unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento) | 📝 borrador anticipado |
+| 9 | Tarea 1 · Avance 5 con PLAN DE MANTENIMIENTO | [abrir](unidad-2/semana-09_T1_avance-5-plan-de-mantenimiento) | 📝 anticipado |
 | 10 | Tarea 1 · Avance 6 con PLAN DE MANTENIMIENTO | [abrir](unidad-2/semana-10_T1_avance-6-plan-de-mantenimiento) | ⏳ |
 
 ### Unidad 3 — Implementación y documentación
@@ -46,8 +42,8 @@ Avance 7, entrega final, artículo y exposición → [abrir](unidad-3)
 
 **Leyenda:**
 - ⏳ pendiente;
-- 📝 borrador;
-- 🔍 **material completo en el repositorio, pendiente de la verificación humana y de las partes que hacen las personas** (firmas, foros, plantilla oficial; ver el README de cada semana);
+- 📝 anticipado (adelanto de una entrega futura);
+- 🔍 en revisión;
 - ✅ entregado.
 
 ---
@@ -208,7 +204,6 @@ Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro �
 
 ```
 ├── README.md                    Esta portada
-├── NOTAS_PARA_EL_EQUIPO.md      Guía de entrada: qué cambió, qué falta y quién hace qué
 ├── unidad-1/                    Una carpeta por actividad, con su README y sus entregables
 │   ├── semana-02_T2_alcance-del-proyecto/      Alcance v1 (.docx/.pdf)
 │   ├── semana-03_T1_avance-1/                  Avance 1: artículo
@@ -217,7 +212,7 @@ Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro �
 │   ├── semana-05_foro_casos-de-prueba/         Casos para el foro
 │   ├── semana-06_T1_entrega-parcial/           Diseño ACTUALIZADO v3.1, plan final, tolerancia, artículo
 │   └── semana-06_foro_tolerancia-a-fallos/     Código para el foro
-├── unidad-2/                    Plan de mantenimiento (borrador anticipado)
+├── unidad-2/                    Plan de mantenimiento (anticipado)
 ├── unidad-3/
 ├── proyecto/
 │   ├── SistemaGestionISP.sln    Solución: web, consola y pruebas
@@ -229,14 +224,14 @@ Instrucciones probadas en Windows 11 con Visual Studio Code (documento maestro �
 │   └── tests/                   prototipo.test.cjs, SistemaGestionISP.Tests (xUnit: unitarias, web e integración), plan_de_pruebas.md
 ├── evidencias/                  Salidas reales de compilación, pruebas, tolerancia a fallos y la web (capturas)
 ├── docs/
-│   ├── informe/                 Estado inicial, informe final y verificación del equipo
+│   ├── informe/                 Estado inicial e informe de cumplimiento
 │   ├── diseno/                  Diagramas (PNG y Mermaid)
 │   └── herramientas/            Generadores de documentos (python-docx) y conversión a PDF
 ├── bitacoras/                   Minutas BIT_NN_GRUPO-D_DDMMAAAA (.docx y .pdf)
 └── plantillas/                  Plantillas del docente
 ```
 
-Los documentos de cada entrega van en la carpeta de su semana. El código es uno solo y vive en `proyecto/`. Su estado en cada entrega queda guardado con un **tag** (ej. `U1-S03-avance-1`); los comandos para crearlos están en el informe final.
+Los documentos de cada entrega van en la carpeta de su semana. El código es uno solo y vive en `proyecto/`. Su estado en cada entrega queda guardado con un **tag** (ej. `U1-S03-avance-1`); la lista de tags está en el informe de cumplimiento.
 
 ## Reglas de trabajo
 

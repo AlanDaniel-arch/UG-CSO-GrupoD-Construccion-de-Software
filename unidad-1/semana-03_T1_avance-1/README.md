@@ -6,7 +6,7 @@
 | Cierre en el aula virtual | jueves 17 de diciembre de 2026, 05:09 (cierre interno: 15/12/2026) |
 | Tiempo estimado | 7 horas por integrante |
 | Estado | ✅ Completado |
-| Tag de la entrega | `U1-S03-avance-1` (comando en el [informe final](../../docs/informe/INFORME_FINAL_GrupoD.md)) |
+| Tag de la entrega | `U1-S03-avance-1` (ver el [informe de cumplimiento](../../docs/informe/INFORME_FINAL_GrupoD.md), §9.7) |
 
 **Qué es el Avance 1 según el documento maestro V2 (§12.2):** el **prototipo funcional** del sistema: los cuatro módulos y el control de acceso por roles, ya probado (16 pruebas unitarias y 27 funcionales en su momento; hoy 26 pruebas unitarias tras agregar bloqueo de cuentas, escape de HTML y manejo de errores). Está en [`/proyecto/src/prototipo-web`](../../proyecto/src/prototipo-web).
 
@@ -19,10 +19,10 @@
 
 ### Responsables
 
-| Parte | Integrante(s) | Estado |
-|---|---|---|
-| Avance 1 e integración del repositorio | Castillo Torres Aaron Andrés (`@aa1218-a`) | Completado |
-| Prototipo web: separación en `app.js`, `auth.js` y `forms.js`, pruebas unitarias y funcionales | Monge Dorado Esther Betzabeth (`@esthermonge1515-beep`) — PR #2, #3 y #4 | Completado |
+| Parte | Integrante(s) |
+|---|---|
+| Avance 1 e integración del repositorio | Castillo Torres Aaron Andrés (`@aa1218-a`) |
+| Prototipo web: separación en `app.js`, `auth.js` y `forms.js`, pruebas unitarias y funcionales | Monge Dorado Esther Betzabeth (`@esthermonge1515-beep`) — PR #2, #3 y #4 |
 
 ### Historia y nota de corrección (25/11/2026)
 
@@ -30,7 +30,7 @@ La primera versión de esta entrega describía una **aplicación de consola en C
 
 - El artículo del Avance 1 se **reescribió** para alinearse con el V2 (el original sigue en el historial de Git).
 - El código C# de Aaron **no se perdió**: se adaptó al esquema del V2 y es hoy la base de la implementación objetivo ([`/proyecto/src/SistemaGestionISP`](../../proyecto/src/SistemaGestionISP)).
-- La bitácora `BIT_02` **no se modificó** (es el acta de lo hablado ese día). Sus porcentajes quedan reemplazados por los del V2 (Tabla 32), recogidos en [`BIT_03`](../../bitacoras/BIT_03_GRUPO-D_25112026.pdf).
+- La bitácora `BIT_02` conserva el texto de lo hablado ese día (el 06/12/2026 solo se pasó a la plantilla del docente). Sus porcentajes quedan reemplazados por los del V2 (Tabla 32), recogidos en [`BIT_03`](../../bitacoras/BIT_03_GRUPO-D_25112026.pdf).
 
 ### Nota de corrección (03/12/2026)
 

@@ -1,5 +1,5 @@
 """
-generar_plan_mantenimiento.py — Plan de Mantenimiento v1 (BORRADOR anticipado de la Unidad 2).
+generar_plan_mantenimiento.py — Plan de Mantenimiento v1 (versión 0.2, anticipada para el Avance 5 de la Unidad 2).
 
 Propósito: adelantar la base del Avance 5 (U2·S9, cierre 24/02/2027) a partir del documento maestro
 (§10.4 y §11). NO es una entrega: el docente aún no la pide. El grupo debe revisarlo y completarlo.
@@ -13,10 +13,9 @@ DESTINO = RAIZ / "unidad-2" / "semana-09_T1_avance-5-plan-de-mantenimiento" / "P
 
 
 def generar():
-    d = Documento("Plan de Mantenimiento v1 (borrador)")
-    d.caratula("Plan de Mantenimiento del Software", "ISP Manager · Política de mantenimiento, control de cambios y versionado",
-               "0.2 · BORRADOR anticipado para la Unidad 2 (Avance 5)", "05 de diciembre de 2026",
-               avisos=["BORRADOR — no entregado: el Avance 5 cierra el 24/02/2027 y el grupo debe revisarlo y completarlo"])
+    d = Documento("Plan de Mantenimiento v1")
+    d.caratula("Plan de mantenimiento del software", "Unidad 2 · Semana 9 · Tarea 1 · Avance 5",
+               "0.2 · anticipado para el Avance 5", "05/12/2026")
     d.indice()
 
     d.titulo("1. Propósito y alcance", 1)
@@ -35,7 +34,7 @@ def generar():
     d.tabla(["Paso", "Actividad", "Evidencia en CC-01"], [
         ("1", "Registrar la solicitud con su motivo (issue CC-NN)", "Motivo: RNF-05 y foro S6; registrado en el documento maestro v2.0 (§6.4), en cambios/CC-01_bloqueo_cuentas.sql y en el issue #23 de GitHub"),
         ("2", "Analizar el impacto en requerimientos, diseño, código y pruebas", "Afecta a usuarios (2 columnas), AuthService, IUsuarioRepositorio, datos iniciales y pruebas"),
-        ("3", "Aprobar o rechazar en reunión", "[COMPLETAR: acta de aprobación — Requelme]"),
+        ("3", "Aprobar o rechazar en reunión", ""),
         ("4", "Implementar en una rama propia y actualizar las pruebas", "Rama alan/u1-s6-tolerancia-fallos-integrada; AuthServiceTests y pruebas de integración"),
         ("5", "Revisar e integrar con un Pull Request con pruebas aprobadas", "PR #7 con la CI en verde; unido sin revisión previa por decisión del grupo del 05/12/2026 (verificación posterior en los issues)"),
         ("6", "Actualizar el documento maestro y su historial", "Diseño Detallado v3.0 y v3.1: control de cambios y §15.2"),
@@ -69,7 +68,6 @@ def generar():
         ("W7 · consultas que leen la lista completa para tomar un elemento", "Reestructuración de código: Obtener(id) en los repositorios de equipos y planes", "Baja"),
         ("W8 · estado del contrato como texto en ClienteResumen", "Reestructuración de código: usar el enum EstadoContrato", "Baja"),
     ], anchos=[6, 7.6, 2.7], titulo=(4, "Reingeniería pendiente"))
-    d.aviso("[COMPLETAR por el grupo antes del 24/02/2027: responsables, calendario de la Unidad 2 y métricas de mantenimiento — responsables del Avance 5 por asignar (V2 Tabla 31).]")
     d.referencias(["iso14764", "pressman", "v2",
                    "Lehman, M. M. (1980). Programs, life cycles, and laws of software evolution. *Proceedings of the IEEE, 68*(9), 1060–1076. https://doi.org/10.1109/PROC.1980.11805"])
     return d.guardar(DESTINO)

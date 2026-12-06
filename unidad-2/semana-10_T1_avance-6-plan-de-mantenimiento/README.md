@@ -5,7 +5,7 @@
 |---|---|
 | Cierre en el aula virtual | miércoles 24 de febrero de 2027, 05:09 |
 | Tiempo estimado | 7 horas por integrante |
-| Estado | ⏳ Pendiente |
+| Estado | Anticipado: se entrega en el Avance 6 (cierre 24/02/2027) |
 | Tag de la entrega | _se crea al cerrar la entrega_ |
 
 ### Qué pide la actividad (lista de control)
@@ -17,9 +17,9 @@
 
 ### Responsables
 
-| Parte | Integrante(s) | Estado |
-|---|---|---|
-| | | |
+| Parte | Integrante(s) |
+|---|---|
+| Plan de mantenimiento (actualización) | Grupo D (V2, Tabla 31) |
 
 ### Archivos de esta entrega
 
